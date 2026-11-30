@@ -1,0 +1,1 @@
+KR.detail({"id":"2548","b":[["p","Dřevěný zahradní domek s přípravou na náš systém posuvných křídel. Hliníkové rámy jsme doladily barevně ke zvolené barvě dřeva a proto jsou křídla tak nenápadná. Spodní hranu podlahy jsme opatřili AL oplechováním také v RAL 8001. Sklo samozřejmě bezpečnostní typ ESG 5mm."]],"popis":""});

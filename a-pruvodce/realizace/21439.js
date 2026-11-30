@@ -1,0 +1,1 @@
+KR.detail({"id":"21439","b":[["p","Ukázka realizace posuvného zasklení typu COMBI ve stříbrném provedení „Elox“."],["p","Dodávka byla s kalenými čirými skly ESG 5 mm."],["p","Na delší straně možnost otevření až 3/4 a na kratší možnost otevření 2/3 šířky. Jeden panel je fixovaný."]],"popis":""});

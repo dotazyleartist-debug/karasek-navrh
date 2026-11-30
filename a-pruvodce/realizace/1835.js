@@ -1,0 +1,1 @@
+KR.detail({"id":"1835","b":[["p","Hliníková konstrukce – pergola před vstupem do domu a před garáží. Plní účel ochrany před povětrností, sněhem a dešti. V zimním období se očekává před vstupem a vjezdem do garáže sucho a čisto."]],"popis":""});

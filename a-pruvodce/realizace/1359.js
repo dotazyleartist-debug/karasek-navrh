@@ -1,0 +1,1 @@
+KR.detail({"id":"1359","b":[["p","Oddělení schodiště od obytného interieru posuvnými křídly v hliníkových rámech a mléčným sklem CONEX 6,1 mm. Fígl je v zapuštěné kolejnici v plovoucí podlaze, která je zároveň s rovinou podlahy. Posuvné dveře oddělují schodiště do suterénu domu a do prvního nadzemního patra z bezpečnostních a tepelných důvodů."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"6419","b":[["p","Hliníková sezonní zimní zahrada s polykarbonátem na balkoně s posuvným systémem a zábradlím se špušlemi. Vše v hliníkovém provedení. Také pro Vás zajistíme atypické provedení na míru. Těšíme se na Vaší poptávku."]],"popis":""});

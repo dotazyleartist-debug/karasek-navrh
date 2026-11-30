@@ -1,0 +1,1 @@
+KR.detail({"id":"7863","b":[["p","Realizace a ukázka klasického použití lamelových plastových dveří. Zde instalace do otvoru a s okénky pro docílení lehkého prosvětlení."],["p","Dodáváme dveře na míru. Kontaktujte nás pro více info."]],"popis":""});

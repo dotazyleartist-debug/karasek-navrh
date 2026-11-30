@@ -1,0 +1,1 @@
+KR.detail({"id":"2687","b":[["p","Velké markýzy v elektro provedení – motor RTS SOMFY na dálkové ovládání. Použili jsme TELIS 4 RTS. Každá z markýz je samostatně ovládaná a na společném pátém kanále se markýzy ovládají společně / najednou /. REFERENCE na: Marina LIPNO > KAPITANÁT"]],"popis":""});

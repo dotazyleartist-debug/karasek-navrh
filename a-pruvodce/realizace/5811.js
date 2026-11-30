@@ -1,0 +1,1 @@
+KR.detail({"id":"5811","b":[["p","Zasklení pergoly s podezdívkou a důmyslným otevíráním vchodu pro zajištění maximálního průchodu. Instalace byla také speciální v ohledu montáže kolejnice na horní šikmý strop (v přední části) s různými úrovněmi výšek. Opravdu oříšek. Rámové zasklení je lakované do barvy na přání zákazníka."]],"popis":""});

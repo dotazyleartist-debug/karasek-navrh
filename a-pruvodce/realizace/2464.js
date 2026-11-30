@@ -1,0 +1,1 @@
+KR.detail({"id":"2464","b":[["p","Klasická pergola s průsvitnou střechou a stínění, které funguje. Dodatečná montáž na přání zákazníka pro umožnění pobytu pod pergolou při slunečných dnech. ANO, markýza plní svůj účel."]],"popis":""});

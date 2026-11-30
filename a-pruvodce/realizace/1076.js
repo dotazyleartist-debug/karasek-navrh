@@ -1,0 +1,1 @@
+KR.detail({"id":"1076","b":[["p","Žaluzie do střešních oken VELUX. Speciálně vyvinutá žaluzie pro dokonalou funkčnost v nakloněné rovině. (nepoporučuji experimentovat s obyčejnými žaluziemi ani za cenu nižší pořizovací ceny). Jsme registrovaní prodejci firmy VELUX. Rolety do střešních oken stínící ale i zatemňovací. Venkovní markýzy na VELUX okna."]],"popis":""});

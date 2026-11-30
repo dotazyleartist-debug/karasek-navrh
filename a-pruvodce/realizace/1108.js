@@ -1,0 +1,1 @@
+KR.detail({"id":"1108","b":[["p","Vertikální žaluzii Vám doporučíme použít všude tam. kde požadujete zvýšit pocit soukromí. Oddělit prostor nebo se chránit před paprsky slunečního záření. Dnes je na výběr mnoho typů látek pro vertikální žaluzie v šířce 127 nebo 89 mm. Nabízíme také velice jemné dekory vhodné do domácností."]],"popis":""});

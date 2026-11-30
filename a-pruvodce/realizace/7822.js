@@ -1,0 +1,1 @@
+KR.detail({"id":"7822","b":[["p","Realizace rozdělení prostoru pomocí plastových lamelových dveří společně se světlíkem s ornamentním sklem. Vše vyrobeno přímo na zakázku danému otvoru."]],"popis":""});

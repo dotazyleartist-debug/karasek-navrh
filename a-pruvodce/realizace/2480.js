@@ -1,0 +1,1 @@
+KR.detail({"id":"2480","b":[["p","Interierová stěna v pokroví rodinného domu. Uzavřený prostor bude skrývat uložný prostor vždy potřebný. Hliníkové rámy povrchové úpravy eloxováním. Sklo lakobel bílý 4mm s bezpečnostní folií. Posuvné dveře se zasouvají za pravou stěnu výklenku."]],"popis":""});

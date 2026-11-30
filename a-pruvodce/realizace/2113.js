@@ -1,0 +1,1 @@
+KR.detail({"id":"2113","b":[["p","Konečné řešení zasklené pergoly. Nová systémová střecha s hliníkovými krokvicemi, polykarbonátová krytina PCD 16mm čiré provedení. Boční zasklení dle dispozice posuvnými křídly a pevnými díly s bezpečnostním sklem. Hliníkové profily v barvě bílé."]],"popis":""});

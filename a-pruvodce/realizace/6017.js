@@ -1,0 +1,1 @@
+KR.detail({"id":"6017","b":[["p","Košová markýza dokáže svým klasickým tvarem vytvořit nezaměnitelný vzhled budov. Slouží jako vysoce funkční reklamní prvek obchodů, hotelů a restaurací. Zde vidíte realizaci pro Vinotéku Kubín v J. Hradci. Výroba je na míru, včetně potisku. Kontaktujte nás pro více info."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"1875","b":[["p","Doposud málo realizované projekty týkající se naší omladiny ve školkách. Tato konstrukce zajišťuje příjemný stín pro nejmenší stavitele. Pokrokové myšlení paní ředitelky bylo odměněno naším řešením zastínění pískoviště. Autor projektu- Karásek Rostislav ©2008"]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"1676","b":[["p","Posuvná křídla rámového systému jsme použili v interieru jako přídavnou izolační stěnu pro zlepšení tepelné pohody v obývacím pokoji. Tato přidaná posuvná křídla vytvořila další třetí vrstvu skla a zákazník docílil výrazného zlepšení tepelné setvačnosti ve vytápěné místnosti."]],"popis":""});

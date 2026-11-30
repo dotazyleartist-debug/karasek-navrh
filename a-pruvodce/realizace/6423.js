@@ -1,0 +1,1 @@
+KR.detail({"id":"6423","b":[["p","Hliníková pergola s baldachýnem – HOTOVO ! Zákaznice může v klidu popít kafíčko v kompletním komfortu krásné skleněné střechy s variabilním zastíněním markýzou LATIN podvěs baldachýnového typu. Realizujeme zakázky také v blízkém pohraničí Rakouska, nebojte se poslat poptávku."]],"popis":""});

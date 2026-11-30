@@ -1,0 +1,1 @@
+KR.detail({"id":"6978","b":[["p","Nová realizace rámového posuvného zasklení zděné pergoly v typu rámu PLUS, nalakované profily do práškové barvy ze vzorníku RAL."],["p","Součástí samozřejmě kalené sklo ESG 5 mm, pro maximální bezpečnost osob a dětí."]],"popis":""});

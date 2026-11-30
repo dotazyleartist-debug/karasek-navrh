@@ -1,0 +1,1 @@
+KR.detail({"id":"5598","b":[["p","Plissé žaluzie jsou vhodné také pro zastínění malých a středně velkých světlíků v domácnostech nebo čistých provozech. Jednoduché ovládání pomcí tyčky zajistí cenovou příznivost a zároveň rychlou montáž. Na výběr je mnoho typů látek až po zatemňovací – vždy však bude kolem boků prosvítat. Krycí lišty k tomuto typu nejsou."]],"popis":""});

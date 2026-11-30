@@ -1,0 +1,1 @@
+KR.detail({"id":"996","b":[["p","Markýza slouží k zastínění ploch od přímého slunečního záření. Je vhodná na balkony, lodžie, výkladní skříně a okna. Dotváří estetický vzhled budov. Max. rozměry 5 m x vyložení 1,8 m. Ovládání klikou nebo elektromotorem."]],"popis":""});

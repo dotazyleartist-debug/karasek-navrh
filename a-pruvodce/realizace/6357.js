@@ -1,0 +1,1 @@
+KR.detail({"id":"6357","b":[["p","Zastínění okna proti ostrému západnímu slunci na terase bytového domu. Látka je „SCREEN“, proto je přes ní vidět ven. Toto je moderní řešení stínění oken a velmi příjemná alternativa lamelových venkovních rolet, protože nemáte v interieru tmu, když potřebujete stínit."]],"popis":""});

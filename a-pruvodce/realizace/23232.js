@@ -1,0 +1,1 @@
+KR.detail({"id":"23232","b":[["p","Zasklení vstupu do domu rámovým zasklením, včetně atypických fixních skel. Dominantou jsou potom velké vstupní celo-hliníkové dveře. Kompletní zasklení v kaleném skle ESG, které volí až 90% zákazníků."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"17268","b":[["p","Hliníková konstrukce pergoly se skrytým žlabem, celý svod je veden v noze stojiny a vytéká těsně nad podlahou mimo terasu. Střecha i skleněné zábradlí jsou zaskleny lepeným bezpečnostním sklem Connex 3.3.2. Barva konstrukce je RAL 9006 (stříbrná)."],["p","Neváhejte nás kontaktovat a najděte řešení přesně na míru."]],"popis":""});

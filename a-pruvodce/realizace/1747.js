@@ -1,0 +1,1 @@
+KR.detail({"id":"1747","b":[["p","Venkovní žaluzie na zimní zahradě rodinného domu. Elektrické ovládání s větrnou a sluneční automatikou SOMFY zajišťuje max. komfort. I v nepřítomnosti obyvatel žaluzií zajišťují stínění skleněných ploch a interieru zimní zahrady."]],"popis":""});

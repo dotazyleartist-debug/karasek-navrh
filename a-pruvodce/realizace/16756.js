@@ -1,0 +1,1 @@
+KR.detail({"id":"16756","b":[["p","Zasklení vchodu do domu pomocí rámového zasklení. Díky tomuto zasklení vznikl chráněný prostor, kam nefouká listí, sníh a déšť."],["p","Realizace proběhla v systému Combi s kaleným sklem ESG. K zasklení na podezdívce jsme doplnili také roletku na řetízek."]],"popis":""});

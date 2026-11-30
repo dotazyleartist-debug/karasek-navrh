@@ -1,0 +1,1 @@
+KR.detail({"id":"6223","b":[["p","Efektivní a vzhledné řešení sítě proti hmyzu na terasové dveře? Jednoznačně typ plissé – tedy skládaná síť do „harmoniky“. Montujeme jak do dveří, tak také do ostění. Velmi spolehlivý výrobek a snadné ovládání."]],"popis":""});

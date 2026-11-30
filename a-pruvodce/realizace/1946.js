@@ -1,0 +1,1 @@
+KR.detail({"id":"1946","b":[["p","Altán – dřevěná kosntrukce a hliníková posuvná křídla. Subtilní hliníkové rámy s výplněmi z kaleného bezp. skla ESG a zajímavé řešení – dělené dveře se spodní částí osazenou palubkami. Tyto pak splývají s podsadou okolních ploch."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"2002","b":[["p","Zasklená pergola je kouzelná, když ji můžete využít za chladných jarních i podzimních večerů. Při dešti a sněžení je pod pergolou sucho. A když vyjde slunce, je uvnitř příjemné teplo i bez vložených energií. Doporučuji investici do zasklení a máte prostor v „teple“ navíc. P.S. ZASKLÍME COKOLIV"]],"popis":""});

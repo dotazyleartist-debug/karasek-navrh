@@ -1,0 +1,1 @@
+KR.detail({"id":"1823","b":[["p","Rozdělní pracovního prostoru v chemickém provozu na čistou a druhou zónu, kde se pracuje s práškovými barvami. Zajistili jsme bezprůvanovou část. Hliníkové profily – systémové, výplň lehký polykarbonát 8mm- čirý. Vyřešíme i komplikace s potrubím k radiátorům viz. foto."]],"popis":""});

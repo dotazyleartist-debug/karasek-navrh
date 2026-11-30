@@ -1,0 +1,1 @@
+KR.detail({"id":"2735","b":[["p","Zákázkové řešení ochrany vstupních dveří do domu – boční FIX díly se sklem a stříška polykarbonát 16mm. Hliníkové profily bílé RAL 9010. Boční díly usazeny na rektifikačních nožičkách z důvodu budoucí opravy podlahy u vstupu. Když se přemýšlí, tek je vše O.K."]],"popis":""});

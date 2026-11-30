@@ -1,0 +1,1 @@
+KR.detail({"id":"7681","b":[["p","Hliníková pergola se skleněnou střechou instalovaná speciálně do střechy – kvůli sklonu a podchozí výšce. Výplň Connex 3.3.2 čiré a konstrukce ve stříbrné Elox variantě."],["p","Do budoucna je plánované boční zasklení, aby vznikla zimní zahrada."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"17064","b":[["p","Firma Karásek s.r.o. je také dodavatelem vnitřních žaluzií. Máme na výběr z velkého množství druhů a barev. Dodáváme jak včetně montáže, tak s montáží vlastní."],["p","Pro více informací a vytvoření nabídky nás kontaktujte formulářem na webových stránkách, emailem nebo telefonicky."]],"popis":""});

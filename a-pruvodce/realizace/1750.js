@@ -1,0 +1,1 @@
+KR.detail({"id":"1750","b":[["p","Zasklená terasa rodinného domu s atypickým horním ukončením. Zákazník získal odpočinkový zavětrovaný prostor s využitím skleníkového efektu. Indidviduální přístup – individuální výsledek. Kvalita nade vše."]],"popis":""});

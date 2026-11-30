@@ -1,0 +1,1 @@
+KR.detail({"id":"6337","b":[["p","Shrnovací stěna Harmonie s koženkou v obecním sále pro oddělení podia od restaurace v případě konání soukromé akce. Stále velmi funkční a pěkné řešení."]],"popis":""});

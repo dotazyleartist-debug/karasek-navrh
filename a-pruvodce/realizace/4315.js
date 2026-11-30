@@ -1,0 +1,1 @@
+KR.detail({"id":"4315","b":[["p","Markýza kazetová typu Aurora je vhodná také pro instalaci do stropu. Díky možnosti nastavení sklonu ve větším rozsahu jsme ji zde využili pro stínění západního slunce, proto takto nastavený sklon. Dálkové ovládání zajistí komfort při potřebě regulovat vysunutí markýzy, ta má možnost zastavit kdekoliv na své dráze."]],"popis":""});

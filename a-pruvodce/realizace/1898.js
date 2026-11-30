@@ -1,0 +1,1 @@
+KR.detail({"id":"1898","b":[["p","Estetické bezúdržbové řešení – hliníková pergola se zastřešením chodníku kolem domu. A to má VÁHU. Náročné, ale řešitelné. Zákazník spokojen s vyprojektovaným řešením."]],"popis":""});

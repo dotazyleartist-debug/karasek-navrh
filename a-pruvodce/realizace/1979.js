@@ -1,0 +1,1 @@
+KR.detail({"id":"1979","b":[["p","Nápady. Řešení. To je naše motto."],["p","A zaslouženě."],["p","Tento systém jsme s precizností nainstalovali našemu spokojenému zákazníkovi. Vyhotovení v hliníku opatřeném povrchovou úpravou ELOX tomu dodal správný „říz“. Polykarbonát s přítlačnými lištami bezšroubů."]],"popis":""});

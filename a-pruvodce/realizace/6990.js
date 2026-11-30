@@ -1,0 +1,1 @@
+KR.detail({"id":"6990","b":[["p","Atypická realizace hliníkové pergoly, kterou jsme nakotvili přímo do střechy. Bylo to z důvodu nízké podchozí výšky u východu z domu."],["p","Do budoucna je možné doplnění o boční pevné zasklení k taškám a přední posuv."],["p","Na střeše použito samozřejmě lepené sklo Connex (VSG 3.3.2)."]],"popis":""});

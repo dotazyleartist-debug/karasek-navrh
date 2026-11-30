@@ -1,0 +1,1 @@
+KR.detail({"id":"10956","b":[["p","Rámové posuvné zasklení Combi je doplněno o rámové křídlové dveře s možností oboustranného zamknutí."],["p","Barva rámů je zvolena ze vzorníku RAL tak aby co nejvíce ladila s barvou dřeva."],["p","Máte zájem o podobnou realizaci? Pošlete nám poptávku, rádi Vám zpracujeme cenovou nabídku."]],"popis":""});

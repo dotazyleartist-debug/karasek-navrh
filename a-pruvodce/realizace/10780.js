@@ -1,0 +1,1 @@
+KR.detail({"id":"10780","b":[["p","Krásná realizace bezrámového zasklení venkovní pergoly v rohu zahrady. Bezrámový systém zajistí nerušený výhled a nenarušený design celé stavby."],["p","Líbí se Vám tato realizace? Pošlete poptávku a splňte si svůj sen."]],"popis":""});

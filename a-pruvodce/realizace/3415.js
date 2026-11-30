@@ -1,0 +1,1 @@
+KR.detail({"id":"3415","b":[["p","Zasklením lodžie jsme vytvořili další prostor pro život, který se zároveň nebude přehřívat díky motorové výklopné markýze. Tato markýza umožní regulaci tepla v uzavřené lodžii a navazující místnosti. Zasklení s tvrzeným ESG sklem o síle 5 mm je pro bezpečnost všech obyvatel bytu."]],"popis":""});

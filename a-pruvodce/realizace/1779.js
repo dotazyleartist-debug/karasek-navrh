@@ -1,0 +1,1 @@
+KR.detail({"id":"1779","b":[["p","Hliníková pergola bezúdržbová v provedení eloxovaný hliník. Střecha polybarbonát 16mm a přítlačné lišty. Systémové řešení, profesiánální přístup již při zaměření je zárukou kvalitního díla."]],"popis":""});

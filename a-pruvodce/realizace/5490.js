@@ -1,0 +1,1 @@
+KR.detail({"id":"5490","b":[["p","Jako ochranu před větrem a západním sluncem jsme zákazníkovi instalovali svislou ZIP markýzu. Je skvělou volbou pro všechny, kteří nechtějí posuvné zasklení, ale pouze občasné zatažení před sluncem. ZIP markýza odolá rychlosti větru až 120 km/h. K dostání v mnoha provedeních látek a také barvách konstrukce."]],"popis":""});

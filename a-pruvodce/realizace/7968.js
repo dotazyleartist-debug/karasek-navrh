@@ -1,0 +1,1 @@
+KR.detail({"id":"7968","b":[["p","Instalace svislé rolety Screen ZIP jako ochrana před sluncem i větrem je vhodným řešením například i pro lodžie."],["p","Zde ukázka instalace svislé markýzy ZIP s bočním vedením v lištách."],["p","Včetně motorického pohonu a dálkového ovladače."]],"popis":""});

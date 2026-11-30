@@ -1,0 +1,1 @@
+KR.detail({"id":"3036","b":[["p","Tato posuvná dělící stěna s výplní z laminované desky 10 mm celá v provedení bílé barvy krásně ladí se zdí a je velice nenápadná. Dělící stěna odděluje obývák od dětského pokoje. V dětském pokoji je díky ní příjemné ticho."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"7986","b":[["p","Realizace 4x baldachýnů pro venkovní učebnu v ZŠ neboli zimní zahrady. Také jsme dodali vertikální žaluzie k bočnímu zasklení."],["p","Omluvte kvalitu fotek, po naší montáži ještě stavba pokračovala."]],"popis":""});

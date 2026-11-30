@@ -1,0 +1,1 @@
+KR.detail({"id":"2134","b":[["p","Tyto sítě slouží pro velkoplošnou ochranu proti hmyzu. Celkový vzhled sítě lze pozitivně ovlivnit výběrem síťoviny – Antracitové barevné provedení síťoviny nabízí lepší průhlednost, je ale také více nápadná. Síťovina v barvě šedé se vyznačuje nižší průhledností při zdrženlivém vzhledu."]],"popis":""});

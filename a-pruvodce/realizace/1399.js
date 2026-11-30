@@ -1,0 +1,1 @@
+KR.detail({"id":"1399","b":[["p","Uzavřený prostor, skleníkový efekt, hliníkový POSUVNÝ SYSTÉM, kalené bezpečnostní sklo – TO JE VÝHRA TÉTO ZAKÁZKY. ELEGANCE A KRÁSA – KOUZLO DOMOVA. Využijte poradenství když ještě není stavba ukonce. Lze nechat vyniknout i detaily."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"2207","b":[["p","V případě, že potřebujete uzavřít část kanceláře např. s kuchyňkou jako na obr. Dveře vyrobíme na míru výškově tak, že nebudete muset lamelyl řezat sami. Podobné výrobky z hypermarketů jsou k prodeji s univerzální výškou, která Vám nebude vyhovovat přesně."]],"popis":""});

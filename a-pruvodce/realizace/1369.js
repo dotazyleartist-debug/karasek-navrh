@@ -1,0 +1,1 @@
+KR.detail({"id":"1369","b":[["p","Hliníková pergola se skleněnou střechou u rodinného domu. Hliníkové profily a čiré bezpečnostní sklo je to pravé, co nesnižuje světelnost v interieru domu. Suchá terasa a pohoda při odpolední kávě to byl záměr investora."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"10910","b":[["p","Posuvné rámové zasklení Combi v provedení barvy RAL speciál bylo použito na zasklení této krásné dřevěné pergoly. Jako výplň bylo použito bezpečnostní kalené sklo ESG bronzové barvy."],["p","Líbí se Vám tato realizace? Neváhejte poslat poptávku, postaráme se také o Vaší terasu."],["p","Vše vyrábíme na míru podle přání zákazníka."]],"popis":""});

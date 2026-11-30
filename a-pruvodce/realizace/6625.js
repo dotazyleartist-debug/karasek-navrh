@@ -1,0 +1,1 @@
+KR.detail({"id":"6625","b":[["p","Dodáváme a montujeme řetízkové rolety vyrobené na míru. Zde ukázka blackoutových – zatemňovacích rolet montovaných na zeď nad oknem."],["p","Velký výběr látek a možností provedení. Stačí se u nás zastavit."]],"popis":""});

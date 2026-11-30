@@ -1,0 +1,1 @@
+KR.detail({"id":"21401","b":[["p","Výroba a realizace bezrámového posuvného zasklení typu systému Patio Living Move"],["ul",["předsazená montáž pomocí AL profilů tak, aby přejíždelo před sloupy terasy","možnost otevření ze středu a z krajů. posuv na obě strany, případně všechny panely do jedné strany za sebe","boční stěna přímo mezi sloup a fasádu"]]],"popis":""});

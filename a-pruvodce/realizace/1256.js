@@ -1,0 +1,1 @@
+KR.detail({"id":"1256","b":[["p","I při takto složitém tvaru střechy v návaznosti na atypickou boční stěnu se může zákazník těšit z dobře a přesně vykonané práce. Za vstupními dveřmi pod hliníkovou jakoby pergolou je sucho i při dešti. A v zimě je sníh až za posuvnou stěnou 3D."]],"popis":""});

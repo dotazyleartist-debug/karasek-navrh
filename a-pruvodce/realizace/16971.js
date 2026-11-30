@@ -1,0 +1,1 @@
+KR.detail({"id":"16971","b":[["p","Ukázka netradiční zakázky, kdy jsme našim posuvným systémem Combi udělali zasklení výstavních vitrín. Je také samozřejmě vybaveno uzamykáním."],["p","Prohlédněte si naší práci a nebo si rovnou udělejte výlet do Muzea Lega v Táboře 🙂"]],"popis":""});

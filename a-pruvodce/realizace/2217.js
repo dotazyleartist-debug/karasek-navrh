@@ -1,0 +1,1 @@
+KR.detail({"id":"2217","b":[["p","Svislá markýza při zavětrování a stínění altánu s posezením. Prostor je využíván i pro večerní grilování, kdy markýza zajišťuje odclonění proti chladnějšímu večernímu počasí. Markýza je elektricky ovládaná pro maximální komfort obsluhy."]],"popis":""});

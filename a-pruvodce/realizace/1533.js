@@ -1,0 +1,1 @@
+KR.detail({"id":"1533","b":[["p","Dělící posuvná stěna u schodiště v holtelu CB ROYAL vyřešila tepelné podmínky v recepci hotelu. Posuvná stěna snadno ovladatelná z obou stran jak pro personál, tak pro hosty hotelu. Investice, která se vyplatí už při první zimní sezoně."]],"popis":""});

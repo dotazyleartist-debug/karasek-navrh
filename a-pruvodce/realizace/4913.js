@@ -1,0 +1,1 @@
+KR.detail({"id":"4913","b":[["p","Nabízíme kvalitní látkové řetízkové rolety a montujeme do rodinných domů, hotelů a penzionů. Díky precizní výrobě a zvoleným materiálům je zajištěna dlouhodobá životnost a stálobarevnost látek. Zastavte se u nás a podívejte se na výběr látek na rolety, máme pro vás otevřeno každý všední den."]],"popis":""});

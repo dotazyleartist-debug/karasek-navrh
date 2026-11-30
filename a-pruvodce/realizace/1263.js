@@ -1,0 +1,1 @@
+KR.detail({"id":"1263","b":[["p","Toto ideální řešení vzniklo po zadání požadavku zasklít terasu tak, aby se posuvná křídla na jižní straně odsunula za stěnu. Tím, že zákazník řešil vše ještě v nedokončeném stavu fasády, bylo řešení jednoduché."]],"popis":""});

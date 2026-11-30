@@ -1,0 +1,1 @@
+KR.detail({"id":"6874","b":[["p","Zasklení zahradního altánu v rohu zahrady posuvným systémem COMBI, který jsme nalakovali do barvy ke dřevu. Posuvné řešení, takže v létě není v pergole horko."],["p","Vše vyrobené na zakázku, zde také mnoho atypických klínů a profilů, sloupy nejsou svislé. Teď to na foto ani nepoznáte. A to jsme my.."]],"popis":""});

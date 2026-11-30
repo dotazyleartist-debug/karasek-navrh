@@ -1,0 +1,1 @@
+KR.detail({"id":"10925","b":[["p","K zasklení této zděné pergoly byl použit rámový posuvný systém Plus se sklem ESG 5mm."],["p","Barva rámu je zakázkově lakovaná do krásné grafitově černé barvy RAL 9011."],["p","Líbil by se Vám také takto zasklený prostor? Neváhejte nám poslat poptávku. Rádi Vám s Vaším snem pomůžeme."]],"popis":""});

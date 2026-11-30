@@ -1,0 +1,1 @@
+KR.detail({"id":"2602","b":[["p","Bílá hliníková pergola se skleněnou střechou – bezpečnostní čiré sklo CONEX 4.4.2. Tato pergola byla ihned při montáži doplněna stínící markýzou – baldachýn. Stabilní a pevná konstrukce z AL / hliníku / zajišťuje dlouhou životnost a min. údržbu. Elegantní vzhled je také velkou předností."]],"popis":""});

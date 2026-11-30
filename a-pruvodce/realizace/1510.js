@@ -1,0 +1,1 @@
+KR.detail({"id":"1510","b":[["p","Venkovní žaluzie vč. elektromotorů ovládané přepínačem v interieru, to je to co potřebujete. Snadná obsluha a dokonalá regulace tepla a intenzity světla v interieru. Celkový design doladíme dle Vašich potřeb. Barevnost lamel dle vzorníku. Ostatní komponenty stříkáme do barvy RAL, dle Vašeho přání."]],"popis":""});

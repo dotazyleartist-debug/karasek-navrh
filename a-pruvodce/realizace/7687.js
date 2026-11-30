@@ -1,0 +1,1 @@
+KR.detail({"id":"7687","b":[["p","Na terase vznikl nový chráněný prostor – pomocí hliníkové zimní zahrady. Je opatřena posuvným systémem pro vstup a také skleněným zábradlím a nad ním posuv. Vše pro docílení pohodového užívání i v letních měsících."],["p","Neváhejte a ozvěte se nám. Rádi Vám pomůžeme."]],"popis":""});

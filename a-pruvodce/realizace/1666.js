@@ -1,0 +1,1 @@
+KR.detail({"id":"1666","b":[["p","Nemusíte vždy chodit na suterénní terasu u domu. Při montáži markýzy na balkoně máte pohodu venkovního posezení na dosah. Elektrická markýza může sama zárověň plnit automaticky funkci stínění prosklených ploch (oken) vždy, když bude slunce svítit v požadované intenzitě."]],"popis":""});

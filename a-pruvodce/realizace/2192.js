@@ -1,0 +1,1 @@
+KR.detail({"id":"2192","b":[["p","Balkonová aplikace rolety SUN STOP. I v tomto případě se zahřívání interieru sníží. Látka pohltí energii slunce a teplo vzniklé je odváto. A přesto je vidět ven – stále máte přehled co se děje venku."]],"popis":""});

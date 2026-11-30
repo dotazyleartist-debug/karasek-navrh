@@ -1,0 +1,1 @@
+KR.detail({"id":"6865","b":[["p","Krásná realizace zasklení velké dřevěné pergoly posuvným rámovým systémem COMBI, instalace přímo mezi sloupky, protože nebyly instalovány vzpěry do pergoly."],["p","Velmi elegantní a vkusné řešení, atypické provedení pergoly s „vnitřním“ osazením zasklení. Již takto předem vyprojektováno."]],"popis":""});

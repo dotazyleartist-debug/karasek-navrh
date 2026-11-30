@@ -1,0 +1,1 @@
+KR.detail({"id":"1700","b":[["p","Komplexní řešení zastínění zimní zahrady včetně automatické markýzy s potahem SOLTIS a venkovních žaluzií. Ideální kombinace výrobků pro snížení přehřívání obytného odpočinkového prostoru."]],"popis":""});

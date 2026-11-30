@@ -1,0 +1,1 @@
+KR.detail({"id":"4908","b":[["p","Stínění pro zahrádku kavárny Datel v Českých Budějovicích jsme realizovali s markýzami Riviera, které jsou etalonem ve své třídě nekazetových markýz. Velice spolehlivé markýzy s kvalitním potahem ze 100% akrylu jsou ovládané pomocí převodovky na kliku. Potisk potahu je technologií sítotisku."]],"popis":""});

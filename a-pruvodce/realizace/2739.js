@@ -1,0 +1,1 @@
+KR.detail({"id":"2739","b":[["p","Jak zhodnotit odpočinkový prostor? Takto a s námi. Hliníková konstrukce sezonní zimní zahrady se skleněnými výplněmi. Střecha – bezpečnostní sklo. Posuvná křídla umožní v letním období maximální otevření a vytvoření výtečného provětrání zaskleného prostoru."]],"popis":""});

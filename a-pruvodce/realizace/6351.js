@@ -1,0 +1,1 @@
+KR.detail({"id":"6351","b":[["p","Zastínění terasy baldachýn včetně motoru Vás ochrání před sluncem i deštěm a prodlouží terasu jako například zde."],["p","Moc pěkné provedení s pouze jedním sloupkem vyžadovalo přesné zaměření."],["p","Výsledek se povedl, prohlédněte na fotkách. Pohodlné ovládání pomocí dálkového ovladače."]],"popis":""});

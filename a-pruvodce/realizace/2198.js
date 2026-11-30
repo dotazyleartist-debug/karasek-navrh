@@ -1,0 +1,1 @@
+KR.detail({"id":"2198","b":[["p","Máte nápad? Zkusíme Vám pomoci vyřešit Vaši potřebu. Lze stínit i atypické střechy zimních zahrad složením několika rozměrově odlišných výrobků. Stažení ovládáte např. dálkovým ovladačem, nebo zapojíme i automatiku na vítr a případně i automatiku na slunce."]],"popis":""});

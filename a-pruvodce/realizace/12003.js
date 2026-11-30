@@ -1,0 +1,1 @@
+KR.detail({"id":"12003","b":[["p","Nabízíme Vám dodávku a montáž plissé žaluzií s dvěma látkami v jednom."],["p","Jedná se o typ vhodný například do ložnice, kdy přes noc máte zatemňovací látku a přes den máte jen designovou „záclonovou“, aby například z ulice nebylo vidět."],["p","Rádi Vám připravíme nabídku."]],"popis":""});

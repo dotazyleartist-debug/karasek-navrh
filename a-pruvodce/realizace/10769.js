@@ -1,0 +1,1 @@
+KR.detail({"id":"10769","b":[["p","Realizace posuvného rámového systému PLUS v základní barvě – eloxovaném hliníku."],["p","Dodali jsme včetně kalených skel ESG 5 mm."],["p","Díky posuvnému systému je možné prostor v létě otevřít a pohodlně větrat a zároveň je zajištěna možnost si užít oslavu či návštěvu v nepřízni počasí."]],"popis":""});

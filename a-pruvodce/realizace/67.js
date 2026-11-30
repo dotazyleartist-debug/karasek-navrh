@@ -1,0 +1,1 @@
+KR.detail({"id":"67","b":[["p","Realizace bezrámového systému Patio Living Move ve stříbrném provedení instalované jako vnitřní vsazená montáž do stávající dřevěné pergoly."],["p","Čelní stranu i boční strany lze kompletně otevřít, takže v létě lze příjemně větrat a zároveň je terasa chráněná před nepřízní počasí."]],"popis":""});

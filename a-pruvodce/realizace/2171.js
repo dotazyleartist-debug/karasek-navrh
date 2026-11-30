@@ -1,0 +1,1 @@
+KR.detail({"id":"2171","b":[["p","V dětském stacionáři jsme byli pověřeni rozdělit místnost na dvě. Už ve fázi stavby jsme kooperovali se stavitelem a osadili pod kazetovým stropem nosnou traverzu."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"12020","b":[["p","Velkoformátové řetízkové rolety s neprůhlednou látkou se hodí například do učeben, kde je potřeba docílit tmy pro promítání."],["p","Zde ukázka ze ZŠ v Č. Budějovicích"],["p","Výroba je na zakázku a ve velkých rozměrech až 420 cm šířky (!!)."]],"popis":""});

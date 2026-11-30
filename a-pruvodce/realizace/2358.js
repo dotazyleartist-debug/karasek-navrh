@@ -1,0 +1,1 @@
+KR.detail({"id":"2358","b":[["p","Máme v nabídce některé typy horizontálních markýz s teleskopickými rameny. Líbí se Vám toto řešení? Kontaktujte mne na tel 777146446 Karásek Rostislav."]],"popis":""});

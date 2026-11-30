@@ -1,0 +1,1 @@
+KR.detail({"id":"10932","b":[["p","Dělíc stěna Combi s čirým bezpečnostním sklem ESG."],["p","Barevné provedení stříbrný ELOX"],["p","Také potřebujete oddělit obytný prostor? Rádi Vám zpracujeme cenovou nabídku."]],"popis":""});

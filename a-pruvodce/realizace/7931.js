@@ -1,0 +1,1 @@
+KR.detail({"id":"7931","b":[["p","Účinné řešení jak skrýt kotel a například pračku pod ním je naše dřevěná žaluzie, kterou pro vás vyrobíme na zakázku."],["p","Jako je v tomto případě."],["p","Mezi lamelami prochází trochu vzduch, takže ani u plynového kotle není problém."],["p","Na výběr máme mnoho dekorů, aby ladilo ke vzhledu okolních prostorů."]],"popis":""});

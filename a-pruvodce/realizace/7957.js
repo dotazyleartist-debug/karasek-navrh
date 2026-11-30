@@ -1,0 +1,1 @@
+KR.detail({"id":"7957","b":[["p","Zařídíme Vám výrobu a také výměnu staré látky na Vaší markýze."],["p","Jedná se o 100% akrylový potah a cena je přibližně 800 Kč/m2"],["p","Je to tedy řešení spíše pro kvalitní markýzy, které nebyly kupované levné v marketu."],["p","Prodlužte život své markýzy."],["p","V okolí Č. Budějovic zařídíme také montáž."]],"popis":""});

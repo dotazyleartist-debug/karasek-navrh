@@ -1,0 +1,1 @@
+KR.detail({"id":"2166","b":[["p","Bílé shrnovací koženkovíé dveře v mateřské školce v ČB. Tělocvična je bezpečně uzavřena kdykoliv je potřeba. Funkční i po letech používání, jak sdělila paní ředitelka Hejpetrová"]],"popis":""});

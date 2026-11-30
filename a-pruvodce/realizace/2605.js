@@ -1,0 +1,1 @@
+KR.detail({"id":"2605","b":[["p","Markýza pod pergolu – to je ono, když máte pergolu se střechou nebo bez střešní krytiny. Výborná ochrana proti slunci je samozřejmostí. Tuto markýzu lze využít i mírném dešti a pokračovat v oslavě narozenin nebo jiné důležité události. Rádi Vám navrhneme způsob řešení pro Vaše podmínky. Zkušenosti se nedají koupit, my už je máme."]],"popis":""});

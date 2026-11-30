@@ -1,0 +1,1 @@
+KR.detail({"id":"10766","b":[["p","Ukázka 3-dílné posuvné stěny s laminem. Barva rámů elox."],["p","Možnost oddělení prostorů jak opticky, tak zvukově. Spolehlivě oddělí ložnici od puštěné TV."],["p","Rádi připravíme cenu příčky pro Váš rozměr, stačí poslat poptávku."]],"popis":""});

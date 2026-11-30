@@ -1,0 +1,1 @@
+KR.detail({"id":"1719","b":[["p","Horizontální markýza na míru vyrobená se všemi přednostmi zakázkového výrobku. Sklon markýzy je nastaven tak, aby odstínil zapadající slunce. Zákazník splnění cílů zadaných při objednávce potvrdil pochvalou naší firmy. Elektro ovládání markýzy, lze objednat za příplatek."]],"popis":""});

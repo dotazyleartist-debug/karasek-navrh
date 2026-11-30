@@ -1,0 +1,1 @@
+KR.detail({"id":"5312","b":[["p","Nabízíme Vám také rámové příčky pro rozdělení kanceláří pro vedoucí pracovníky. Zde jednoduchá rohová stěna s posuvnými dveřmi a jednou stranou fixní. Zajímavostí je instalace větracího okénka tak, aby bylo možné prostor odvětrat bez klimatizace. Boční stěnu je možné až 3/4 posuvem otevřít."]],"popis":""});

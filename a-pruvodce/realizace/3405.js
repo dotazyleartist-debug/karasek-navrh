@@ -1,0 +1,1 @@
+KR.detail({"id":"3405","b":[["p","Dodávka hliníkových předokenních rolet do venkovní dřevěné pergoly. Rolety jsou na motorický pohon a vybavené také venkovním klíčovým ovládáním s vložkou FAB pro spolehlivé a pohodlné uzavření při odchodu před nevítanými osobami."]],"popis":""});

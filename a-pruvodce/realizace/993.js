@@ -1,0 +1,1 @@
+KR.detail({"id":"993","b":[["p","Lehká konstrukce této horizontální markýzy nachází uplatnění při stínění výkladních skříní, teras a balkonů. Markýzu lze upevnit do stropu nebo čelně na fasádu. Max. rozměry 5m x vyložení 2,5m"]],"popis":""});

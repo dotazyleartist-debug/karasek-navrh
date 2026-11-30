@@ -1,0 +1,1 @@
+KR.detail({"id":"1226","b":[["p","I takto velké prosklené stěny nejsou problémem k instalaci horizontálních žaluzií na dřevěná euro okna. I extrémně velké žaluzie lze dodat po dohodě se zákazníkem."]],"popis":""});

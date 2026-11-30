@@ -1,0 +1,1 @@
+KR.detail({"id":"1668","b":[["p","Svislá markýza barevně laděná k dřevěné konstrukci zimní zahrady jak látkou, tak i barvou kovových dílů. Individuálním přístupem lze dosáhnout vždy lepších výsledků, když i Vy tuto naší snahu dokážete ocenit."]],"popis":""});

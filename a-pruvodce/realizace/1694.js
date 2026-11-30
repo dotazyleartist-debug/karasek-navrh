@@ -1,0 +1,1 @@
+KR.detail({"id":"1694","b":[["p","Dělicí stěna v hlavní místnosti dětského stacionáře SVĚTLUŠKA (dnes Bazalka) v Českých Budějovicích. Posuvná stěna řeší rozdělení místnosti po větší část ročního období, ale při potřebě místnost znásobit se pouze stěna odsune do stran."]],"popis":""});

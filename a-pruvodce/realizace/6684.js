@@ -1,0 +1,1 @@
+KR.detail({"id":"6684","b":[["p","Pro rozšíření Vaší předsíně umíme vyrobit hliníkovou verandu se sklem. Tato s příčkami a v černém provedení pro docílení industriálního stylu na přání zákazníka. Boční skla jsou tvrzená ESG a sklo na střeše je lepené Connex. Rozměry jsou na míru, vždy se přizpůsobíme Vaší podestě."]],"popis":""});

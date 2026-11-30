@@ -1,0 +1,1 @@
+KR.detail({"id":"6056","b":[["p","Hliníková atypická konstrukce pro Muzeum Lega Tábor se velmi povedla. Konstrukční řešení s ohledem na co největší otvory, kvůli instalaci vnitřních exponátů. To zajistil posuvný systém Combi. Všechny strany zamykací FAB klíčem pro bezpečnost vystaveného zboží."],["p","A takové projekty nás také baví. Máme rádi výzvy."]],"popis":""});

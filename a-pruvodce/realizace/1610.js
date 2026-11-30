@@ -1,0 +1,1 @@
+KR.detail({"id":"1610","b":[["p","Bezrámovým zasklením jsme vybavili dům našeho velmi váženého zákazníka. Tento systém jsme aplikovali do výklenku, kterým chodí do pergoly. Použité sklo tvrzené bezpečnostní splňuje požadavky k tomuto bezrámovému zasklení. Prostřední díly jsou posuvné, zavěšené na stropě. Více detailů rádi sdělíme, stačí vyplnit poptávku."]],"popis":""});

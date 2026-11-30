@@ -1,0 +1,1 @@
+KR.detail({"id":"3458","b":[["p","Pro přepravní společnost DPD jsme instalovali do jejich nových kanceláří žaluzie v první etapě horizontální a v druhé poté také jednu vertikální látkovou žaluzii. Také pro Vaši firmu dodáme žaluzie či stínící techniku s kvalitním záručním a pozáručním servisem."]],"popis":""});

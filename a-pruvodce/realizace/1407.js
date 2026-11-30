@@ -1,0 +1,1 @@
+KR.detail({"id":"1407","b":[["p","Zasklení schodiště si přál zákazník z tepelných důvodů. Se zavřenou stěnou již neřeší velký teplotní šok při východu z obývacího pokoje. A malé děti byly také důvod jak zvýšit bezpečnost pohybu kolem schodiště. Stěna obsahuje sklo ČINČILA, Hliníkové RÁMY BARVA BÍLÁ"]],"popis":""});

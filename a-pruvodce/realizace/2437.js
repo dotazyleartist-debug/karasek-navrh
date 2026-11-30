@@ -1,0 +1,1 @@
+KR.detail({"id":"2437","b":[["p","Markýza RIVIERA šířka 5 m s vyložením 4m. Světelná rampa s regulací Lighting Modulis Ramp RTS od SOMFY. Montáž na speciální konzole do dřevěného trámu krovů. Instalace na 4 ks konzol a je vše jak má být."]],"popis":""});

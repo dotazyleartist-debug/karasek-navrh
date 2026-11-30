@@ -1,0 +1,1 @@
+KR.detail({"id":"4846","b":[["p","Pěkná realizace zatemňovacích žaluzií plissé pro docílení možnosti spaní i ve dne, například pro ty z Vás, kteří pracujete na směny. Jednoduché a elegantní řešení."],["p","Spodní plissé jsou ovládané madélky a horní provázkovým systémem."]],"popis":""});

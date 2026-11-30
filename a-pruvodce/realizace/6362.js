@@ -1,0 +1,1 @@
+KR.detail({"id":"6362","b":[["p","Kazetová markýza v barvě fasády s moderní látkou od firmy Sattler. Včetně motoru na dálkové ovládání Somfy iO moderní technologií."],["p","Výroba na míru a montáž."]],"popis":""});

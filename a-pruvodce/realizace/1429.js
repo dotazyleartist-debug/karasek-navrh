@@ -1,0 +1,1 @@
+KR.detail({"id":"1429","b":[["p","Z otevřeného balkonu je rázem sezonní zimní zahrada. Krytý a uzavřený prostor zabezpečuje čistotu, sucho a při slunečném počasí celoročně vyšší teplotu – skleníkový efekt. Zákazník toto očekával a my jsme zadání k plné spokojenosti splnili."]],"popis":""});

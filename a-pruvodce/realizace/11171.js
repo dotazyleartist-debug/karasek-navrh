@@ -1,0 +1,1 @@
+KR.detail({"id":"11171","b":[["p","Interiérové zastínění zimní zahrady pomocí plissé žaluzií."],["p","Potřebujete stínit zimní zahradu? Neváhejte nás kontaktovat rádi Vám pomůžeme s výběrem vhodného výrobku."]],"popis":""});

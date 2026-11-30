@@ -1,0 +1,1 @@
+KR.detail({"id":"1740","b":[["p","Zasklená suterénní lodžie Vám zvýší pocit soukromí a bezpečnosti. Na takovéto lodžii můžete opět bez obav sušit prádlo, které bude ráno na svém místě. S barvou stávajících oken sladíme i hliníkové profily zasklívacího systému ALUPLUS. Bezpečnostní kalené sklo ESG je jedna z variant bezpečných výplní posuvných křídel."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"11271","b":[["p","Ukázka zákazníkovy realizace baldachýnu. Telefonicky a emailem upřesněné rozměry, vybraná látka. Potom jsme společně doladili montáž."],["p","Vše k plné funkčnosti a spokojenosti zákazníků."],["p","Baldachýn je pro vlastní montáž velmi vhodný, instalace je snadná."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"2078","b":[["p","Zasklení pergoly nedaleko Českých Budějovic pro našeho stálého spokojeného zákazníka."],["p","Řešení obsahuje kompletní stavbu konstrukce střechy s polykarbonátem 16mm a lištou zajišťující desky na krokvicích. Dále zasklení čelní a boční strany pergoly."],["p","Chcete také takovou? Kontaktujte nás…"]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"1717","b":[["p","Zastínit skleněné fasády a stavby tohoto charakteru v letním období je možné venkovní žaluzií s lamelo 50mm. Tyto žaluzie umístěné v exterieru odstíní izolační dvosklo, které zůstává chladnější a tím chrání interier od přehřívání. Investice, která se vyplatí."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"1880","b":[["p","Když se daří tak se daří. Vidíte, stavbu připravenou pro individuální zaskelní naším systémem posuvných křídel v barvě dle přání zákazníka. A výsledek? Klid, sucho a jen vyleze sluníčko tak i teplo. Chcete od nás pomoci vyřešit Váš prostor pro podobné zasklení? Jsme tu pro Vás. EXPERT TEAM Karásek s.r.o."]],"popis":""});

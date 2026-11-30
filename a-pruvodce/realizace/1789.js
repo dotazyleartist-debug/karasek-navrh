@@ -1,0 +1,1 @@
+KR.detail({"id":"1789","b":[["p","Terasové krytí LATIN speciálně přizpůsobené vystavěnému krbu. Přání zákazníka zakrýt i servírovací část bylo vyslyšeno. Dané řešení plně vyhovuje užívání prostoru u krbu, jak při slunném počasí, tak za deště."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"6819","b":[["p","Bezrámové zasklení dřevěné pergoly posuvným systémem Patio Living Move – bezrámové. Součástí je kalené sklo ESG 10 mm a profily v imitaci kartáčované nerezi."],["p","Horní sešikmené lichoběžníky jsme dodali v zakázkovém lakování RAL ve stejném odstínu."],["p","Elegantní a stylové řešení sezonního zasklení dřevěné pergoly."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"6860","b":[["p","Rámové posuvné zasklení typu COMBI v základním odstínu Elox. Ukázka, že stříbrná se ke dřevu také hodí."],["p","Pravá boční strana spodní pevný rám, na kterém je posazen posuv."]],"popis":""});

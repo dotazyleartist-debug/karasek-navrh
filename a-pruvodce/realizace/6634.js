@@ -1,0 +1,1 @@
+KR.detail({"id":"6634","b":[["p","Na míru vyrobený baldachýn usazený do dřevěné pergoly. Zde také včetně vyspádování, díky tomu slouží jako ochrana před sluncem i deštěm. Na pergole není střešní krytina. Baldachýn Vám vyrobíme na zakázku, pošlete nám poptávku."]],"popis":""});

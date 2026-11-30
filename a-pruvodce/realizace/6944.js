@@ -1,0 +1,1 @@
+KR.detail({"id":"6944","b":[["p","Realizace rámového posuvného zasklení COMBI na venkovní pergole v rohu zahrady, vzniklo díky tomu chráněné posezení se zachováním maximálního možného otevření v letních měsících."],["p","Zde také ukázka přesuvných panelů na zadní stranu krbu."]],"popis":""});

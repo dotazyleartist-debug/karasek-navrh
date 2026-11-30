@@ -1,0 +1,1 @@
+KR.detail({"id":"4744","b":[["p","Dělící stěna typu Harmonie spolehlivě a bezbarierově oddělí prostory. Díky kvalitní automotive kožence je dlouhodobě odolná mnoha tisícům stažení. Systém Harmonie se již od totalitních dob nezměnil, protože na něm není co měnit. Pokrok však zaznamenaly kvalitní koženky, které nabízíme v nových designech."]],"popis":""});

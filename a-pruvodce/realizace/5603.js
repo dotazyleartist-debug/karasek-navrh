@@ -1,0 +1,1 @@
+KR.detail({"id":"5603","b":[["p","Hliníková stahovací Pergola ZEN s markýzovou látkou Vás ochrání před sluncem a také deštěm, je tedy velmi vhodná pro letní použití. Zde vidíte realizaci montáže „podlaha/zeď“ a verzi s lakovanými profily do hnědé barvy dle přání zákazníka. Rozměr produktu je na míru této terase, maximální rozměry jsou až 6×6 metrů!"]],"popis":""});

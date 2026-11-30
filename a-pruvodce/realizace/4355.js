@@ -1,0 +1,1 @@
+KR.detail({"id":"4355","b":[["p","Elegantní stínění je roleta typu duo, pomocí které dokážete rychle docílit soukromí proti cizím pohledům. Na výběr je mnoho dekorů látek také s různými výškami pruhů, kazeta v barvě bílá nebo stříbrný elox. Možná je instalace do stěny nebo stropu."]],"popis":""});

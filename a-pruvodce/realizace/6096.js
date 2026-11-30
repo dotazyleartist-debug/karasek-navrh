@@ -1,0 +1,1 @@
+KR.detail({"id":"6096","b":[["p","Nabízíme koženkové shrnovací dveře vyrobené z velmi kvalitní koženky v oboru automotive se spodní podšívkou z molitanu."],["p","Provedení je včetně robustní hliníkové kliky a včetně FAB provedení na přání."],["p","Mnoho barevných provedení a výroba na míru pro Vás."]],"popis":""});

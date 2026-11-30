@@ -1,0 +1,1 @@
+KR.detail({"id":"6455","b":[["p","Hliníková sezonní zimní zahrada napojená na původní malou terasu RD. Díky zimní zahradě je obrovská zastřešená plocha, včetně bezrámových posuvných systémů pro uzavření, respektive otevření v letních měsících. Speciální řešení pro speciální případy. To jsme MY. Více na přiložených foto."]],"popis":""});

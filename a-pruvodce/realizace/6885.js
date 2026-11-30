@@ -1,0 +1,1 @@
+KR.detail({"id":"6885","b":[["p","Zasklení zahradního posezení posuvným bezrámovým systémem Patio Living Move v hnědé barvě profilů. Na zídce je systém se sklem ESG 8 mm a na průchozí vysoké části je ESG 10 mm."],["p","Instalace proběhla přímo mezi sloupky pergoly."]],"popis":""});

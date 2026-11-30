@@ -1,0 +1,1 @@
+KR.detail({"id":"2753","b":[["p","Dělicí stěna – mobilní – posuvná oddělovací stěna v bytě. Vhodně zvolené řešení může plnit více úloh. Soukromí za stěnou. Zvukové oddělení. Členění bytu na více prostorů k jinému užívání apod. Stěna se snadno obsluhuje i udržuje. Hliníkové rámy a výplně, dle výběru designu a funkce."]],"popis":""});

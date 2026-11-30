@@ -1,0 +1,1 @@
+KR.detail({"id":"1626","b":[["p","Máte pergolu, kterou máte chuť využívat častěji a hlavně i v době nepříznivého počasí? Zasklíme Vám ji tak, že posuvná křídla v případě potřeby můžete odsunout. Zasklením získáte potřebný chráněný prostor."]],"popis":""});

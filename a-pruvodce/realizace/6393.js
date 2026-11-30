@@ -1,0 +1,1 @@
+KR.detail({"id":"6393","b":[["p","Krásné zasklení v rámovém systému včetně zakázového lakování a skleněné střechy. Vše k dokonalosti. Podívejte se na fotografie a nasajte atmosféru. Můžete mít také svou pergolu zasklenou, stačí napsat poptávku. Viktor Karásek"]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"6645","b":[["p","Baldachýn vyrobený na zakázku do dřevěné pergoly. Profily jsou hnědě lakované k pergole a látka dle přání zákazníka v zeleném odstínu. I takové kombinace umíme, splníme také Vám vaše přání. Stačí napsat poptávku. Baldachýny dodáváme také bez montáže. Ta není složitá."]],"popis":""});

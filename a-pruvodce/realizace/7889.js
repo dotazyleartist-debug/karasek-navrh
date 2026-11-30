@@ -1,0 +1,1 @@
+KR.detail({"id":"7889","b":[["p","Ukázka dveřních sítí proti hmyzu. Dodáme pro Vás rozměr na zakázku."],["p","V okolí Č. Budějovic nabízíme včetně našeho odborného servisu (zaměření a montáž)."]],"popis":""});

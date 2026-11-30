@@ -1,0 +1,1 @@
+KR.detail({"id":"2652","b":[["p","Designové látkové rolety se vzorem jsou vhodným dekorativním doplňkem. Splní výborně účel stínění vnitřního prostoru. Ovládání řetízkem. Jeden vzor na obou roletách ve dvou základních barvách podkladové látky."]],"popis":""});

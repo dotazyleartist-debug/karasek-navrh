@@ -1,0 +1,1 @@
+KR.detail({"id":"2048","b":[["p","Zastíněné pískoviště v mateřské školce. Mateřská školka v českých Budějovicích zvolila správně tento typ alternativního stínění. Ve stínu se budou pískové hrady stavět našim nejmenším lépe."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"3024","b":[["p","Pomáháme Vám získávat nový chráněný prostor. Uzavřením uvedeného stavebního otvoru dvěmi křídly vznikl nový prostor, který lze zamykat z obou stran běžným klíčem ( příplatkový sloupek s oboustranným zamykáním ). Otevření je možné +/-50%. Hliníkové profily křídel a obě kolejničky. Sklo bezpečnostní čiré."]],"popis":""});

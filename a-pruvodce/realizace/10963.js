@@ -1,0 +1,1 @@
+KR.detail({"id":"10963","b":[["p","Posuvné bezrámové zasklení Patio Living Move s bezpečnostním kaleným sklem ESG 10mm Vám umožní oboustranné otevírání každé stěny."],["p","Barva systému byla zvolena v krásném dřevodekoru. Co myslíte povedlo se sladit dřevo s hliníkovým systémem?"],["p","Neváhejte nás kontaktovat rádi Vám zpracujeme cenovou nabídku."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"1941","b":[["p","To je opravdu dobrý nápad. Terasová zahrada s krásným výhledem jak je vidět a k tomu možnost posedět ve stínu. Případně za deště dodělat grilované maso. Když se máte možnost poradit s odborníkem, vznikne ideální řešení."]],"popis":""});

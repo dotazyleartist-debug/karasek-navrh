@@ -1,0 +1,1 @@
+KR.detail({"id":"2591","b":[["p","Máte již pergolu, kterou využíváte pouze za vhodného počasí? Zaskelním získáte chráněný prostor a užijete si příjemné zábavy pod pergolou i v nepříznivém čase. Sucho a čisto je také přidanou hodnotou Vaší investice. Hliníkové rámy a bezpečnostní sklo ESG v kouřovém provedení. Zamykání FAB z bou stran jedné stěny."]],"popis":""});

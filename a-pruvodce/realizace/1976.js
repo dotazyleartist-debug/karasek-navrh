@@ -1,0 +1,1 @@
+KR.detail({"id":"1976","b":[["p","Elektricky ovládaná roleta v ložnici s tímto krásným motivem doladí celkový interier na 100%. Dekorace, účel a pohodlí to jsou moderní výrobky z našeho katalogu."]],"popis":""});

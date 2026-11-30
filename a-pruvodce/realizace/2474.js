@@ -1,0 +1,1 @@
+KR.detail({"id":"2474","b":[["p","Koženkové dveře k rozdělení jednací místnosti. Zámek FAB dovoluje uzamykat stěnu z obou stran. Šedý koženkový materiál je novinkou na tomto typu výrobku. Tato koženka je využívána i v automobilovém průmyslu."]],"popis":""});

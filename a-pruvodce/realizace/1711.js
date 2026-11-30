@@ -1,0 +1,1 @@
+KR.detail({"id":"1711","b":[["p","Markýza RIVIERA 5200x3000mm s elektromotorem na dálkové ovládání. Speciální montáž do dřevěných krokvic. Přesné zaměření umožnilo osazení i do prostoru s protilehlou šikmou stěnou. Markýza v tomto případě vytvořila oázu odpočinku."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"1743","b":[["p","Elektricky ovládané markýzy na velké terase s bazénem. Markýzy jsou napojeny na větrnou automatiku SOMFY. V případě větší rychosti větru jsou markýzy automaticky vytaženy. Markýzy zajišťují stínění a soukromí v zastřešené části terasy."]],"popis":""});

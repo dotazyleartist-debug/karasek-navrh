@@ -1,0 +1,1 @@
+KR.detail({"id":"4368","b":[["p","Duo rolety pro decentní stínění firemní kuchyňky a recepce. Elegantní řešení pro všechny, kteří hledají netradiční, ale efektivní řešení zastínění. Na výběr mnoho látek a provedení. Rádi Vás obsloužíme na naší vzorkovně."]],"popis":""});

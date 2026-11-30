@@ -1,0 +1,1 @@
+KR.detail({"id":"1773","b":[["p","Zasklená terasa rodinného domu s použitím speciálního reflexního skla jako výplně v rámovém zasklívacím systému. Soukromí zajištěno na 100%. Idividuální barva barevného provedení hliníkových profilů za příplatek. Spokojený zákazník náš CÍL. Pro návštěvy a párty v teple."]],"popis":""});

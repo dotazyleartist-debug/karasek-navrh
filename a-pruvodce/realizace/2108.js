@@ -1,0 +1,1 @@
+KR.detail({"id":"2108","b":[["p","Ořechové dveře shrnovací s hliníkovým zámkem. Provedení bez okýnek, lze dodat s libovolným množstvím okýnek dle vytvořeného návrhu rozvržení. Zámek a hliníková klika zajišťují uzavřené dveře mechanicky – s klíčkem – doporučuji jako nepřekonatelné např. pro děti nebo domácí mazlíčky. Magnetka nebývá ideální řešení."]],"popis":""});

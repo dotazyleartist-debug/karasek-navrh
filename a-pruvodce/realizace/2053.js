@@ -1,0 +1,1 @@
+KR.detail({"id":"2053","b":[["p","Zastřešit schody, proti dešti a sněhu. Chránit proti bočnímu západnímu větru. Zastřešení vchodu do domu je možné po konzultaci s námi vyřešit k Vaší spokojenosti. I zde je zákazník spokojen."]],"popis":""});

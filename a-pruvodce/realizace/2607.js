@@ -1,0 +1,1 @@
+KR.detail({"id":"2607","b":[["p","Duo rolety jsou na výsluní zájmu. Možnost jak nahradit záclony a závěsy v jednom. Ovládání řetízkem. Kazetové provedení skrývá návin s látkou. Moc se mi líbí variabilita výrobku. Vám také?"]],"popis":""});

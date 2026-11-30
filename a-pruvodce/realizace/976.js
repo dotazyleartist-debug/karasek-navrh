@@ -1,0 +1,1 @@
+KR.detail({"id":"976","b":[["p","Nechráněný vstup do domu jsme řešili systémovou sestavou typu Altánu. Stavební přípravy proběhly na základě předchozí konzultace a následně se přesně zaměřil prostor pro stavbu zasklené předsíně – vstupní haly."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"1030","b":[["p","Kde se dá použít dřevěná žaluzie? I zde vidíte nápad jak elegantně zakrýt výklenek projektovaný jako technický. Zákazník však vznesl požadavek toto technické zařízení zakrýt."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"2144","b":[["p","Bezúdržbová pergola z hliníku – bílé provedení. Odpočinkový prostor je chráněný před vrtochy počasí. Zákazník nemusí sklízet nábytek a odpočinek s výhledem do přírody je kdykoliv připraven. Tato konstrukce je projektována tak, že další investicí je možné zasklít boky a vznikne altán – letní zahrada"]],"popis":""});

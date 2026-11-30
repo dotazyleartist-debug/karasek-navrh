@@ -1,0 +1,1 @@
+KR.detail({"id":"2432","b":[["p","Kazetová markýza v RAL 8019 s jednobarevnou látkou Sattler č. 314763. Pro představu rozměr šířka 4000 mm a vyložení 3000mm. Elektromotor na dálkové ovládání SOMFY s otřesovým čidlem v černé barvě. Můžeme Vám také poradit s individuálním řešením."]],"popis":""});

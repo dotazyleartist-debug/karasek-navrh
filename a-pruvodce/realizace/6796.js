@@ -1,0 +1,1 @@
+KR.detail({"id":"6796","b":[["p","Nabízíme kvalitní řetízkové rolety s velkým výběrem látek. Rolety jsou vyráběné na zakázku a lze docílit opravdu velkých rozměrů."],["p","Rádi Vám připravíme nabídku."],["p","Rolety montujeme pouze v okolí Č. Budějovic nebo k zakázce například zasklení pergoly, ale montáž je snadná a každý ji zvládne."]],"popis":""});

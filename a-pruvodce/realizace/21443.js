@@ -1,0 +1,1 @@
+KR.detail({"id":"21443","b":[["ul",["rámové zasklení přímo do otvorů v terase","díky instalaci rámového zasklení lze uvažovat o častějším zimním použití","lakování rámů do moderního antracitu","kalené skla ESG","doplněna také svislá ZIP screen roleta"]]],"popis":""});

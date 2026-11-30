@@ -1,0 +1,1 @@
+KR.detail({"id":"6226","b":[["p","Hledáte levné stínění pro Vaše okna? Určitě jsou vhodné klasické hliníkové žaluzie s lamelami 25 mm. Stále se jedná o nejlevnější a kvalitní stínění, nabízíme různé provedení a velký výběr barev lamel v základní ceně. Neváhejte a pošlete nám poptávku."]],"popis":""});

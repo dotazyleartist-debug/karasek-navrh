@@ -1,0 +1,1 @@
+KR.detail({"id":"76","b":[["p","Zasklení velké dřevěné pergoly s krbem na rohu jsme realizovali systémem COMBI a FIX včetně zakázkového lakování k barvě dřeva. Posuvné systémy zajistí optimální možnost větrání v letních měsících. Nehrozí tedy „sauna“. Zde atypické napojení na šikmé sloupky u rohu pergoly."],["p","Dodali jme včetně rolet na západní straně."]],"popis":""});

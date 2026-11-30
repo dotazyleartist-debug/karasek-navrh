@@ -1,0 +1,1 @@
+KR.detail({"id":"2502","b":[["p","Panelová stěna v dětském pokoji ve stylu ostatního vybavení. Máme mnoho látek na výběr a tím lze vytvořit ideální soulad s interierm místnosti. Vytvořit krásu se musí umět."]],"popis":""});

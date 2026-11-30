@@ -1,0 +1,1 @@
+KR.detail({"id":"1385","b":[["p","Připravená konstrukce pro dodatečné zasklení. Boční stěny posuvná křídla a střecha čiré bezpečnostní sklo. Výklenky zaměřeny s max. přesností pro přijatelný výsledek."]],"popis":""});

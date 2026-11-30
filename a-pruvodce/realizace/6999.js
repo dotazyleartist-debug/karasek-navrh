@@ -1,0 +1,1 @@
+KR.detail({"id":"6999","b":[["p","Zimní zahrada tří sezon ve velmi atypickém provedení se sedlovou střechou ve velkém sklonu. Napojení na přesah střechy RD ve stejném sklonu jako střecha."],["p","Včetně posuvných systémů na čelní a boční straně. Vše nalakované do práškové barvy ze vzorníku RAL."]],"popis":""});

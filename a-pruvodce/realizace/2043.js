@@ -1,0 +1,1 @@
+KR.detail({"id":"2043","b":[["p","Svislá interierová markýza k zastínění proskleného atria. Markýzy jsou ovládány dálkovým ovladačem SOMFY. Stínění zajistí dobrou viditelnost na LCD televize pro čekající klienty."]],"popis":""});

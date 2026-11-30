@@ -1,0 +1,1 @@
+KR.detail({"id":"6218","b":[["p","Nová kazetová markýza se vyjímá na fasádě RD v Č. Budějovicích a vytváří stín pro klidné posezení. Robustní provedení markýzy zajistí její dlouhou životnost a bezúdržbovost."],["p","Vybaveno samozřejmě motorem Somfy s novou technologií iO. Vše k maximální spokojenosti zákazníka."]],"popis":""});

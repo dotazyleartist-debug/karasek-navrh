@@ -1,0 +1,1 @@
+KR.detail({"id":"2058","b":[["p","Dřevěná pergola je super. A zasklená pergola je ještě lepší. Ten komfort bez průvanu, sluníčko ihned zahřívá interier pergoly. Podezení i ve večerních hodinách s přáteli. Co na to říkáte? Ano? Rádi Vám pomůžeme zařídit Vaše přání"]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"10540","b":[["p","Ukázka realizace plissé sítě proti hmyzu. Dřevodekor zlatý dub, stejný jako na oknech."],["p","Velmi praktické sítě proti hmyzu, kdy sbalené zaberou jen pár centimetrů na kraji dveří."]],"popis":""});

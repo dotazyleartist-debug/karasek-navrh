@@ -24,7 +24,11 @@ window.KR = (() => {
   const lokality = [
     ["jih", "Jižní Čechy"],
     ["sever", "Severní Čechy"],
-    ["vychod", "Východní Čechy, Žamberk"]
+    ["vychod", "Východní Čechy, Žamberk"],
+    /* převod obsahu 30. 11.: doložené z textů staveb (Plzeň, Plzeňský kraj, Klatovy…; Třebíč…; Praha, „nedaleko Prahy“) */
+    ["plzen", "Plzeňsko"],
+    ["vysocina", "Vysočina"],
+    ["praha", "Praha a okolí"]
   ];
   // [soubor, název, datum, typy, systémy, barva, lokalita, výtah, odkaz]
   const R = [
@@ -150,6 +154,26 @@ window.KR = (() => {
     rolety: "Rolety a žaluzie", somfy: "Motory Somfy (dálkové ovládání)"
   };
   const stavby = R.map(([id, n, d, typ, sys, barva, lok, vytah, odkaz]) => ({ id, n, d, typ, sys, barva, lok, vytah, odkaz, rozmer: ROZMER[id] || [] }));
+  /* Převod obsahu 30. 11. 2026: ostatní zveřejněné realizace (realizace-vse.js) a plný text s galerií jedné stavby (realizace/<id>.js).
+     Vybraných 32 staveb výše má fotky ve 4 velikostech (srcset), převedené mají hlavní fotku 1024 px a zmenšeninu -t 480 px. */
+  const PLNA = new Set(R.map(r => r[0]));
+  const ODKAZ = "https://karasek.cz/reference/";
+  /* rows: [id, název, rok-měsíc (prázdné = datum neznámé), typy, systémy, barva, lokalita, počet fotek, YouTube, slug staré adresy] */
+  const pridat = rows => {
+    const ma = new Set(stavby.map(s => s.id));
+    rows.forEach(([id, n, d, typ, sys, barva, lok, fotek, yt, slug]) => {
+      if (!gal[id] && (fotek > 1 || yt)) gal[id] = yt ? { n: fotek - 1, yt, ytPoster: id + "-video" } : { n: fotek - 1 };
+      if (ma.has(id)) return;
+      stavby.push({ id, n, d, typ, sys, barva, lok, vytah: "", odkaz: ODKAZ + slug + "/", rozmer: [] });
+    });
+  };
+  /* plný text stavby: b = bloky [["p", text] | ["h3", text] | ["ul", [bod | [štítek, text]]]] doslovně ze starého webu */
+  const detail = o => {
+    const s = stavby.find(x => x.id === o.id); if (!s) return;
+    s.bloky = o.b;
+    if (!PLNA.has(s.id) && o.b.length) s.vytah =o.b.map(([t, v]) => t === "ul" ? v.map(x => Array.isArray(x) ? x.join(": ") : x).join(" ") : v).join(" ");
+    if (o.popis) s.popis = o.popis;
+  };
   const KEYS = ["typ", "system", "barva", "lokalita"];
   // filtr: f = {typ, system, barva, lokalita}, prázdná hodnota = vše
   const match = (s, f) =>
@@ -175,9 +199,10 @@ window.KR = (() => {
   const stavbyLabel = n => n === 1 ? "stavbu" : n >= 2 && n <= 4 ? "stavby" : "staveb";
   const stavbyNom = n => n === 1 ? "stavba" : n >= 2 && n <= 4 ? "stavby" : "staveb";
   /* srcset karty (TOP-CR R2 + final): zmenšeniny hlavní fotky (1400 px) bez úprav barev: -t 480, -k 600, -m 720 px šířky */
-  const srcset = id => `../assets/foto/${id}-t.jpg 480w, ../assets/foto/${id}-k.jpg 600w, ../assets/foto/${id}-m.jpg 720w, ../assets/foto/${id}.jpg 1400w`;
+  const srcset = id => PLNA.has(id) ? `../assets/foto/${id}-t.jpg 480w, ../assets/foto/${id}-k.jpg 600w, ../assets/foto/${id}-m.jpg 720w, ../assets/foto/${id}.jpg 1400w`
+    : `../assets/foto/${id}-t.jpg 480w, ../assets/foto/${id}.jpg 1024w`;
   /* do HTML karet z KRkarta (web.js) doplní srcset a sizes; sizes podle šířky sloupce na dané stránce */
-  const sadaFotek = (html, sizes) => html.replace(/<img src="\.\.\/assets\/foto\/(\d{5})\.jpg"/g, (x, id) => `${x} srcset="${srcset(id)}" sizes="${sizes}"`);
+  const sadaFotek = (html, sizes) => html.replace(/<img src="\.\.\/assets\/foto\/(\d+)\.jpg"/g, (x, id) => `${x} srcset="${srcset(id)}" sizes="${sizes}"`);
   /* H1 stavby (design-eye 28. 11.): technické údaje z konce názvu (barva, RAL, PCD, sklo, systém) do řádku pod H1.
      Text se nemění, jen dělí: [H1, technický řádek]. H1 zůstane aspoň 20 znaků. Používá stavba.html i seo.js. */
   const TECH = /\d|RAL|PCD|ESG|alinox|antracit|hnědá|světlá|LED|Combi|Plus|Move|kalené/i;
@@ -186,5 +211,12 @@ window.KR = (() => {
     while (k > 2 && TECH.test(t[k - 1]) && t.slice(0, k - 2).join("").length >= 20) k -= 2;
     return [t.slice(0, k).join(""), t.slice(k + 1).join("")];
   };
-  return { gal, systemPopis, nazev, typy, systemy, barvy, lokality, stavby, KEYS, srcset, sadaFotek, match, filter, countWith, fromURL, toQuery, label, stavbyLabel, stavbyNom };
+  return { gal, systemPopis, nazev, typy, systemy, barvy, lokality, stavby, KEYS, srcset, sadaFotek, match, filter, countWith, fromURL, toQuery, label, stavbyLabel, stavbyNom, pridat, detail, PLNA };
 })();
+/* Načtení všech realizací jen tam, kde jsou potřeba (výpis, detail, regiony). Synchronně přes document.write, aby data byla
+   hotová dřív než skripty stránky; funguje i při otevření ze souboru. Ostatní stránky zůstávají lehké (jen 32 staveb). */
+if (typeof document !== "undefined" && document.currentScript) {
+  const V = "20261130a", soubor = location.pathname.split("/").pop().replace(/\.html$/, "");
+  if (["realizace", "stavba", "region"].includes(soubor)) document.write(`<script src="realizace-vse.js?v=${V}"><\/script>`);
+  /* detail stavby (realizace/<id>.js) dotahuje až realizace-vse.js – jen pro id, ke kterým detail existuje (žádné 404) */
+}

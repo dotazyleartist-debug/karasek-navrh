@@ -1,0 +1,1 @@
+KR.detail({"id":"2702","b":[["p","Dělicí stěna složená ze dvou posuvných křídel / jedno je zajištěné ke stěně / s mléčným bezpečnostním sklem typu CONEX 3.3.1 / mléčná folie uprostřed zajišťuje neprůhlednost, ale průsvitnost. V tomto případě uzavření odpočinkové koutku v podkroví rodinného domu. Rámy posuvných křídel – eloxovaný hliník- šedé provedení."]],"popis":""});

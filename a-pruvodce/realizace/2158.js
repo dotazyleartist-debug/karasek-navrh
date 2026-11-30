@@ -1,0 +1,1 @@
+KR.detail({"id":"2158","b":[["p","Mateřská školka řešila uzavření a oddělení jednotlivých hracích zón. Klid pro menší skupiny dětí, nebo uzavření místrnosti v případě potřeby je možné s naší shrnovací stěnou."]],"popis":""});

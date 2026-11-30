@@ -1,0 +1,1 @@
+KR.detail({"id":"2163","b":[["p","Výrobní a kancelářské prostory lze také oddělovat shrnovací stěnou Harmonie. Uzavření je snadné a rychlé. Cenově dostupné, bezporuchové a funkční po dlouhá léta. Dlouhá tradice a zkušenosti s tímto výrobkem jsou Vaší zárukou."]],"popis":""});

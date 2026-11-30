@@ -1,0 +1,1 @@
+KR.detail({"id":"4376","b":[["p","Pro zastínění velkých ploch jsou vhodné vertikální žaluzie, které nabízíme v mnoha provedeních. Zde je ukázka netradičních lamel vyrobených ze speciální látky odrážející slunce. Příjemný vzhled doplněný skvělou funkčností. Více detailů na fotografiích."]],"popis":""});

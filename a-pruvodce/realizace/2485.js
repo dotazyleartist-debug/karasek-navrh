@@ -1,0 +1,1 @@
+KR.detail({"id":"2485","b":[["p","Uzavření prostoru s technoligií topení / kotel, expanzní nádoba, ventily apod/ v podkroví. Jedná se o obytný prostor, který tímto získal na atraktivitě. Sklo lakobel bílý, hliníkové profily eloxovaný hliník."]],"popis":""});

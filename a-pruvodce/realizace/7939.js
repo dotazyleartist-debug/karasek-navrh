@@ -1,0 +1,1 @@
+KR.detail({"id":"7939","b":[["p","Jako dodatečné řešení soukromí a také vytvoření útulného obýváku jsme dodali dvě japonské látkové posuvné stěny k oknům do RD v Českých Budějovicích."],["p","Látka je průsvitná a zároveň pro kolemjdoucí přes den neprůhledná."],["p","Jedná se o „doplněk“ k venkovním žaluziím, které udělají soukromí večer a odcloní horko v létě."]],"popis":""});

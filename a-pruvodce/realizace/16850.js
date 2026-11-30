@@ -1,0 +1,1 @@
+KR.detail({"id":"16850","b":[["p","U této realizace měl zákazník požadavek na zasklení pomocí izolačního skla s tím, že nebude v pergole trvale topit."],["p","Proto byl zvolen rámový systém Combi s izolačním sklem. Systém má studený rámeček."],["p","Barva systému je naceněna v příplatkovém lakování do barev ze vzorníku RAL."],["p","Těšíme se na Vaší poptávku."]],"popis":""});

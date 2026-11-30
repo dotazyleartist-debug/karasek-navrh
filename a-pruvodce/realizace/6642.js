@@ -1,0 +1,1 @@
+KR.detail({"id":"6642","b":[["p","Svislá markýza s kloubovými rameny je vhodná pro stínění velkých ploch. Zde slouží pro zastínění dveří do obýváku. Sklon lze natočit klikou (či motorem za příplatek) až 170°."]],"popis":""});

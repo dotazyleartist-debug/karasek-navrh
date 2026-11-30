@@ -1,0 +1,1 @@
+KR.detail({"id":"2009","b":[["p","Ukázka elegantního zastínění pergoly bez střešní krytiny. Je libo slunce? Ano markýza se vytáhne vzhůru. Je libo stín – markýza se spustí dolu. Tato markýza má větší odolnost proti větru a dešti. Doporučujeme pro alternativní ochranu před deštěm víc než horizontální markýzy."]],"popis":""});

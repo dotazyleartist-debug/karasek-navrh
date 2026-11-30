@@ -1,0 +1,1 @@
+KR.detail({"id":"2210","b":[["p","Shrnovací dvře vyrobené přesně na míru – výška výklenku pro montáž dveří je různá a proto je dobré využít našich služeb. Okýnka osadíme dle Vašeho přání a výběru typu. Zamykací hliníková klika je ozdobou dveří a zároveň plní svou funkci"]],"popis":""});

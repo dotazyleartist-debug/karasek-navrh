@@ -1,0 +1,1 @@
+KR.detail({"id":"6366","b":[["p","Rámové zasklení v moderním stříbrném provedení s posuvnými křídly a sešikmenými trojúhelníky na míru. Děláme co umíme a to zákazníci ocení."],["p","Děkujeme za recenzi."]],"popis":""});

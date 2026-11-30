@@ -1,0 +1,1 @@
+KR.detail({"id":"6639","b":[["p","Svislá markýza je odolná proti větru a namontovaná na dřevěnou pergolu. Díky pohonu elektromotorem SOMFY s dálkovým ovladačem je ovládání pohodlné a komfortní. Zastavit lze v jakékoliv pozici a vždy je perfektně napnutá látka. Markýzy dodáváme vyrobené na míru, včetně odborné montáže. Šikovným kutilům také pro vlastní montáž."]],"popis":""});

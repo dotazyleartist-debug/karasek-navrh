@@ -1,0 +1,1 @@
+KR.detail({"id":"1090","b":[["p","Opravdu pěkná kombinace hliníkové lamely a páskového žebříčku a proutěným nábytkem v soukromé zimní zahradě. Máme Vám co nabídnou, velkou škálu barevných možností lamel a každá se Vám může líbit. Přijďe si vybrat, rádui Vám poradíme a společně jistě najdeme řešení. Záleží nám na výsledku, což Vás může uklidnit."]],"popis":""});

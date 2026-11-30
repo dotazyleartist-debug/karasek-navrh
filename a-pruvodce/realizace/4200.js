@@ -1,0 +1,1 @@
+KR.detail({"id":"4200","b":[["p","Terasová podvěsná markýza pro Vaše pohodlné sezení v létě. Díky jednoduché kladkové mechanice a markýzové 100% akrylové látce je zajistěna dlouhá životnost a jednoduché ovládání. Zde ukázk instalace na stávající dřevěnou pergolu. Montáž provedl klient sám, tuto markýzu často prodáváme k vlastní montáži."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"5957","b":[["p","Zasklená pergola = sezonní zimní zahrada z hliníkových profilů namontovaná k RD v Č. Budějovicích. Zimní zahradu jsme dodali včetně kompletního stínění baldachýnem a svislými řetízkovými roletami. Samozřejmostí je na střeše bezpečnostní lepené sklo Connex 4.4.2 čiré. Zakázka vyrobena na míru a dle přání zákazníka jako vždy."]],"popis":""});

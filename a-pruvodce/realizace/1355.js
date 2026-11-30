@@ -1,0 +1,1 @@
+KR.detail({"id":"1355","b":[["p","Zasklení pergoly pro zákazníka z okolí Jindřichova Hradce s cílem zamezit velkému větru pohybovat se na terase. Díky tomuto řešení se na pergole může pohodlně sedět bez větru."],["p","Máte také podobný problém? My máme řešení."]],"popis":""});

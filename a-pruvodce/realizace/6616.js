@@ -1,0 +1,1 @@
+KR.detail({"id":"6616","b":[["p","Svislá markýza CABRIO je vedená lanky a ovládaná SOMFY IO motorem. Díky screen látce SERGE je skrz ní vidět ven, ale zároveň účinně blokuje sluneční záření."],["p","Markýzy dodáváme včetně montáže vyrobené na míru."]],"popis":""});

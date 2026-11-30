@@ -1,0 +1,1 @@
+KR.detail({"id":"16812","b":[["p","Před zasklením dvěma vstupními dveřmi zákaznice měla v tomto prostoru průvan, protože vznikl „tunel“. Volba padla na vstupní hliníkové otevíravé dveře. Tyto dveře umíme vyrobit přesně na zakázku (na milimetry) a díky tomu přesně padly do daného otvoru."]],"popis":""});

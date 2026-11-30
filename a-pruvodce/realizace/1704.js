@@ -1,0 +1,1 @@
+KR.detail({"id":"1704","b":[["p","Venkovní žaluzie ideálně odstíní i Vaši zimní zahradu. Venkovní instalace žaluzií zabraňuje zahřívání skleněných ploch a tím, předávání tepla do interieru. Velice doporučuji. Karásek Rostislav."]],"popis":""});

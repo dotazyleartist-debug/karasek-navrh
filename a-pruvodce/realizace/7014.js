@@ -1,0 +1,1 @@
+KR.detail({"id":"7014","b":[["p","Ukázka zasklení v systému COMBI, kde jsme udělali široké panely z důvodu posunutí celé sestavy do jednoho místa. Díky nízké výšce to bylo možné a nepřekročili jsme limit váhy skel."],["p","Samozřejmě jsme zvolili zesílené sklo ESG 6 mm a přidané kolečka pro hladší pojezd."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"1309","b":[["p","Na obrázku vidíte naší první realizaci stínění zimní zahrady výrobkem tohoto typu již z roku 2001. To znamená, že je vše v naprostém pořádku. Zákazník je spokojen, zařízení funguje tak, jak bylo deklarováno při nabídce a prodeji."]],"popis":""});

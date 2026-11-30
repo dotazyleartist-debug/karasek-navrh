@@ -1,0 +1,1 @@
+KR.detail({"id":"5643","b":[["p","Důmyslné využití shrnovacích dveří pro horizontální instalaci zamezí úniku teplého vzduchu do podkrovních místností v případě, kdy je to potřeba. Nabízíme různá barevná provedení, samozřejmostí je výroba na míru. Rádi Vám sdělíme info po telefonu nebo emailu."]],"popis":""});

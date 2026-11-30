@@ -1,0 +1,1 @@
+KR.detail({"id":"12001","b":[["p","Ukázka realizace plissé žaluzií do střešního okna."],["p","Výroba je na zakázku dle typu okna od různých výrobců. Mnoho látek na výběr."],["p","Montáž je velmi jednoduchá, je tedy možné objednat na dálku pro vlastní montáž."],["p","Rádi Vám připravíme nabídku."]],"popis":""});

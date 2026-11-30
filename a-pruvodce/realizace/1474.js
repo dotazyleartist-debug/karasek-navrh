@@ -1,0 +1,1 @@
+KR.detail({"id":"1474","b":[["p","V případě potřeby odstínit nebo zavětrovat otevřenou část u Vašeho rodinného domu určenou pro posezení je tady svislá markýza SANDRA. Lze zvolit jak ruční ovládání na kliku, tak i ovládání elektromotorem."]],"popis":""});

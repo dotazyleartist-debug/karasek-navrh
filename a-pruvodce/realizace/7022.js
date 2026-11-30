@@ -1,0 +1,1 @@
+KR.detail({"id":"7022","b":[["p","Rámové zasklení v systému Combi do dřevěné pergoly včetně kalených kouřových skel. Díky možnosti posouvání je zajištěno optimálního větrání v letních měsících a po zbytek roku je pergola chráněná před povětrnostními vlivy."],["p","Také Vám zajistíme zasklenou pergolu. Napište nám a my pro Vás najdeme optimální řešení."]],"popis":""});

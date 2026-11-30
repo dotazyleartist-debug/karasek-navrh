@@ -1,0 +1,1 @@
+KR.detail({"id":"6985","b":[["p","Zasklení do kovové pergoly přímo mezi její sloupky. Posuvný systém Patio Living Move, včetně kalených bezpečnostních skel."],["p","Velkou výhodou tohoto systému je možnost posouvání na obě strany, nemá tedy žádný pevný panel."],["p","Také pro Vás zrealizujeme k plné spokojenosti zakázku. Neváhejte se ozvat. Jsme tady pro Vás…"]],"popis":""});

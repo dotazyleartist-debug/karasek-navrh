@@ -1,0 +1,1 @@
+KR.detail({"id":"12010","b":[["p","Krásná realizace skleněného zastřešení nad vchod. Jedná se o typ s nerezovými táhly a bezrámovým lepeným sklem Connex TVG."],["p","Výroba je na zakázku, ale dle maximálních rozměrů daných táhly."],["p","Rádi Vám připravíme řešení pro Váš vchod."]],"popis":""});

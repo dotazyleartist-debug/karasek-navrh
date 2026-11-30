@@ -1,0 +1,1 @@
+KR.detail({"id":"6743","b":[["p","Realizace zastřešení pergoly, kterou klient sám realizoval z KVH hranolů. Dle našich parametrů rozteč do 70 cm a nosnost pro sklo a sníh. Minimální sklon pro skleněné střechy je 5°."],["p","Nabízíme zasklení s hliníkovými lištami s krytými šrouby nebo jednodílné. Připravíme Vám cenovou nabídku."]],"popis":""});

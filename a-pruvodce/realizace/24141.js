@@ -1,0 +1,1 @@
+KR.detail({"id":"24141","b":[["p","Nová realizace bezrámového systému, který pro Vás nabízíme v nové generaci 3.0."],["p","Tato má vylepšené podvozky s dvojitými kolečky, navíc také umožní širší a těžší panely."],["p","Podrobnosti rádi sdělíme."]],"popis":""});

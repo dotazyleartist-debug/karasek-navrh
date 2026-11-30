@@ -1,0 +1,1 @@
+KR.detail({"id":"2212","b":[["p","Druhá fáze zasklení odpočinkové zóny u mobilního domu. Úplným zasklením máme vytvořen prostor, ktertý jde uzavírat, a v případě potřeby max. otevřít. Zamykání zámkem FAB oboustranně."]],"popis":""});

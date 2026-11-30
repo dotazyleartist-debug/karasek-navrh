@@ -1,0 +1,1 @@
+KR.detail({"id":"3409","b":[["p","Tyto rolovací sítě mohou posloužit jako alternativa klasickým pevným sítím s rámečkem. Rolovací sítě mají decentní kazetu, kam můžete síť na zimu schovat nebo také pohodlně využívat venkovní parapet. Součástí dodávky bylo také lakování do smluvené barvy dle vzorníku RAL."]],"popis":""});

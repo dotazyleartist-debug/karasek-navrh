@@ -1,0 +1,1 @@
+KR.detail({"id":"986","b":[["p","Svou robusní konstrukcí umožňuje tato horizontální markýza zakrytí velkých ploch. Tato markýza s dvěma nosnými profily (60x40mm) umožňuje max. rozměry 12m x vyložené 5,1m. Ovládá se pouze motorem, který je již započten v ceně."]],"popis":""});

@@ -1,0 +1,1 @@
+KR.detail({"id":"4742","b":[["p","Krásná 5-panelová japonská stěna s designovými látkami odděluje veliký pokoj na dva nezávislé. Rychlá možnost otevření je realizovaná provázkem. Máme pro Vás na výběr ze stovek látek, různých dodavatelů. Jistě si vyberete tu svou."],["p","Navštivte nás, nezapomeňte vzít s sebou orientační rozměry."]],"popis":""});

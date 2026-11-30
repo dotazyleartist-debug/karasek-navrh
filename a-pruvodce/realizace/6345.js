@@ -1,0 +1,1 @@
+KR.detail({"id":"6345","b":[["p","Baldachýn LATIN INT s markýzovou látkou Vás ochrání před sluncem i deštěm. Prodáváme pro vlastní montáž, výroba na míru."],["p","Montáž svépomocí je jednoduchá a zatím ji každý zvládl, a co Vy?"]],"popis":""});

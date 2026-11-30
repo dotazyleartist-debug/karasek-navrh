@@ -1,0 +1,1 @@
+KR.detail({"id":"7008","b":[["p","Realizace rámového posuvného zasklení Combi včetně bronzových skel do dřevěné pergoly. Atypické napojení na šikmou stěnu RD vyřešeno speciálním profilem říznutým přesně dle úhlu."],["p","Líbí se Vám? Můžete mít i Vy, stačí poslat poptávku."]],"popis":""});
