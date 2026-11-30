@@ -294,9 +294,16 @@ body{font-size:18px}
 .ko dd{font-size:17px}
 .ko dd .kde{display:inline-flex;align-items:flex-start;gap:0;font-weight:600}
 .ph-img figcaption{font-size:16px}
-.pd{grid-template-columns:repeat(2,minmax(0,max-content));gap:0}
+.pd{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
 .pd li{padding:2px 32px 2px 0}
 .pd li+li{padding-left:32px}
+/* Mark 30. 11.: hero vyvážené – fotka vpravo na celou výšku textu vlevo, žádné prázdné místo pod ní */
+@media (min-width:1101px){
+  .ph-hero{align-items:stretch}
+  .ph-hero>.ph-img{display:flex;flex-direction:column;height:100%}
+  .ph-hero>.ph-img img{flex:1 1 auto;min-height:0;height:100%;object-fit:cover;aspect-ratio:auto!important}
+}
+@media (max-width:1100px){ .pd{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0} .pd li:nth-child(3){padding-left:0;border-left:0} }
 .pd b{font-size:22px}
 .pd span{font-size:16px}
 .lnk{font-size:17px;min-height:48px;display:inline-flex;align-items:center}
@@ -566,7 +573,7 @@ body{font-size:18px}
   /* ---------- TOP-CR balík A (28. 11. 2026, 05-realizace/2026-11-28-dostavba/TOP-CR.md) ---------- */
   /* pruh důkazů: Google 4,9/110 (snímek profilu od Marka 11. 11. 2026) a Firmy.cz 98,9 %/38 (firmy.cz/detail/185900, 11. 11. 2026)
      podle 02-navrhy/2026-11-17-redesign-d1/ZADANI.md ř. 12–13; 6500+ = údaj klienta, potvrzení O-FIR-7 */
-  const pdHtml = `<ul class="pd" aria-label="Hodnocení a fakta" data-blok="dukazy"><li><b>4,9</b><span class="kr-hv" aria-hidden="true">★★★★★</span><span>Google, ze 110 recenzí<br>k&nbsp;11.&nbsp;11.&nbsp;2026</span></li><li><b>Showroom</b><span><a href="showroom.html">Nemanická 5, České Budějovice</a></span></li></ul>`;
+  const pdHtml = `<ul class="pd" aria-label="Hodnocení a fakta" data-blok="dukazy"><li><b>4,9</b><span class="kr-hv" aria-hidden="true">★★★★★</span><span>Google, ze 110 recenzí<br>k&nbsp;11.&nbsp;11.&nbsp;2026</span></li><li><b>98,9&nbsp;%</b><span>Firmy.cz, z 38 hodnocení<br>k&nbsp;11.&nbsp;11.&nbsp;2026</span></li><li><b>6500+</b><span>realizací celkem,<br>z toho 995 zveřejněných</span></li><li><b>Showroom</b><span><a href="showroom.html">Nemanická 5, České Budějovice</a></span></li></ul>`;
 
   /* fotky ze stavby: galerie hlavní stavby typu (assets/foto/<id>-gN.jpg + náhled -gN-t.jpg); 18873 a 17372 staženy
      z veřejných referencí karasek.cz 28. 11. 2026, ostatní ze stavba.html */
