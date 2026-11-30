@@ -22,7 +22,7 @@ window.KRkestazeni = [
 ["Prospekt venkovni zaluzie CZ", "assets/ke-stazeni/prospekt_venkovni_zaluzie_CZ.pdf", 1983, "", "2022-09-30"],
 ["Predokenni rolety nastroj pro usporu enerie", "assets/ke-stazeni/Predokenni-rolety-nastroj-pro-usporu-enerie.pdf", 7633, "", "2022-09-30"],
 ["Predokenni rolety", "assets/ke-stazeni/Predokenni-rolety.pdf", 807, "", "2022-09-30"],
-["Karásek Screenové rolety", "assets/ke-stazeni/Karásek-Screenové-rolety.pdf", 3065, "", "2022-09-30"],
+["Karásek Screenové rolety", "assets/ke-stazeni/Karasek-Screenove-rolety.pdf", 3065, "", "2022-09-30"],
 ["City Screen Karásek", "assets/ke-stazeni/City-Screen-Karasek.pdf", 2649, "", "2022-09-30"],
 ["Reklamační formulář", "assets/ke-stazeni/reklamacni-formular.docx", 626, "", "2022-09-20"],
 ["Stobag markýzy", "https://karasek.cz/ke-stazeni/stobag-markyzy/", 9378, "", "2022-09-12"],
