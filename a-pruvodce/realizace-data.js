@@ -135,6 +135,20 @@ window.KR = (() => {
     "17508": [["Šířka bočního otvoru", "420 cm"]],
     "21506": [["Výška zasklení", "téměř 280 cm"]]
   };
+  /* galerie (dávka B, přesunuto ze stavba.html): n = počet fotek -g1..-gN vedle hlavní (náhledy -t.jpg), yt = video, ytPoster = plakát videa.
+     Karta (KRkarta, web.js) z toho čte štítek „Video“ / „N fotek“; když stavba v seznamu chybí, štítek se nekreslí. */
+  const gal = {
+    "29570": { n: 3, yt: "wfieppXm8BI", ytPoster: "29570-video" },
+    "17845": { n: 5, yt: "3vzDU7zWoSI", ytPoster: "17845-video" },
+    "29555": { n: 5 }, "18873": { n: 5 }, "17372": { n: 3 }
+  };
+  /* krátké vysvětlení systému do filtru a parametrů (zdroj: slovníček MAPA/spec 1.8, katalogy; znění potvrdí klient, O-UX-11) */
+  const systemPopis = {
+    move: "Bezrámové Patio Living Move (sklo bez rámů)", combi: "Rámové Combi (posuvné, do 3 m)", plus: "Rámové Plus (úzký rám)",
+    therm: "Patio Living Therm (izolační dvojsklo)", esg: "Kalené sklo ESG (bezpečnostní)", connex: "Sklo Connex (vrstvené, bezpečnostní)",
+    pcd: "Polykarbonát (lehká střecha)", dvojsklo: "Izolační dvojsklo (lépe drží teplo)", baldachyn: "Baldachýn (látkové stínění pod střechou)",
+    rolety: "Rolety a žaluzie", somfy: "Motory Somfy (dálkové ovládání)"
+  };
   const stavby = R.map(([id, n, d, typ, sys, barva, lok, vytah, odkaz]) => ({ id, n, d, typ, sys, barva, lok, vytah, odkaz, rozmer: ROZMER[id] || [] }));
   const KEYS = ["typ", "system", "barva", "lokalita"];
   // filtr: f = {typ, system, barva, lokalita}, prázdná hodnota = vše
@@ -172,5 +186,5 @@ window.KR = (() => {
     while (k > 2 && TECH.test(t[k - 1]) && t.slice(0, k - 2).join("").length >= 20) k -= 2;
     return [t.slice(0, k).join(""), t.slice(k + 1).join("")];
   };
-  return { nazev, typy, systemy, barvy, lokality, stavby, KEYS, srcset, sadaFotek, match, filter, countWith, fromURL, toQuery, label, stavbyLabel, stavbyNom };
+  return { gal, systemPopis, nazev, typy, systemy, barvy, lokality, stavby, KEYS, srcset, sadaFotek, match, filter, countWith, fromURL, toQuery, label, stavbyLabel, stavbyNom };
 })();

@@ -2,13 +2,14 @@
    Stránka: <body data-page="uvod|realizace|kategorie|stavba" data-oblast="…">, místo hlavičky <header id="hd"></header>,
    místo patičky <footer id="kontakt"></footer>. Načíst před skriptem stránky. Jen fakta z BRIEF.md. */
 (() => {
+  const mojeJs = document.currentScript && document.currentScript.src;
   const page = document.body.dataset.page || "";
   const obl = () => document.body.dataset.oblast || "";
   const SL = [
-    ["zahrada", "Zimní zahrady", "25190", "Sezonní i celoroční, s hliníkovou konstrukcí a skrytým žlabem."],
-    ["zaskleni", "Zasklení teras", "29532", "Bezrámové Patio Living Move, rámové Combi a Plus."],
-    ["pergola", "Pergoly", "18873", "Hliníkové se skrytým žlabem i bioklimatické s ovládanou střechou."],
-    ["stineni", "Stínění", "21454", "Baldachýny, screen rolety, žaluzie a markýzy, i s motory Somfy."]
+    ["zahrada", "Zimní zahrady", "25190", "Sezonní i celoroční"],
+    ["zaskleni", "Zasklení teras", "29532", "Posuvné sklo na terasu i do pergoly"],
+    ["pergola", "Pergoly", "18873", "Střecha nad terasou, i lamelová"],
+    ["stineni", "Stínění", "21454", "Markýzy, rolety, žaluzie, baldachýny"]
   ];
   /* Podprodukty z původního webu (Mark 2026-11-20: „přišli jsme o hodně kategorií“); odkaz kategorie.html?oblast=<o>#k-<slug> */
   const SUB = {
@@ -17,8 +18,15 @@
     pergola: [["sklo", "Pergoly se skleněnou střechou"], ["polykarbonat", "Pergoly s polykarbonátem"], ["bioklima", "Lamelové bioklimatické pergoly"], ["carporty", "Carporty"], ["vytahovaci", "Pergoly s vytahovací střechou"], ["latkova", "Pergoly s látkovou střechou"]],
     stineni: [["markyzy", "Markýzy"], ["markyzy-zz", "Markýzy pro zimní zahrady a pergoly"], ["velux", "Doplňky Velux"], ["site", "Sítě proti hmyzu"], ["screen", "Screen rolety ZIP"], ["zaluzie", "Venkovní žaluzie a rolety"], ["vnitrni", "Vnitřní zastínění"], ["baldachyn", "Baldachýnové zastínění"]]
   };
+  /* zkrácené názvy typů do mega-menu (stránka typu má plný název), spec 2.1 */
+  const SUBM = {
+    zahrada: ["Sezonní zimní zahrady", "Celoroční zimní zahrady", "LED osvětlení"],
+    zaskleni: ["Rámové zasklení", "Bezrámové zasklení", "Izolační zasklení Therm", "Lamelové stěny Tilt", "Dělící stěny a příčky", "Podlahy ThermoWood a WPC"],
+    pergola: ["Se skleněnou střechou", "S polykarbonátem", "Lamelové (bioklimatické)", "Carporty", "S vytahovací střechou", "S látkovou střechou"],
+    stineni: ["Markýzy", "Markýzy k zimní zahradě a pergole", "Doplňky Velux", "Sítě proti hmyzu", "Screenové rolety ZIP", "Venkovní žaluzie a rolety", "Vnitřní stínění", "Baldachýny"]
+  };
   const cur0 = c => c ? ' aria-current="page"' : "";
-  const subL = k => SUB[k].map(([s, n]) => `<li><a href="produkt.html?o=${k}&amp;p=${s}"${cur0(page === "produkt" && obl() === k && new URLSearchParams(location.search).get("p") === s)}>${n}</a></li>`).join("");
+  const subL = (k, kratce) => SUB[k].map(([s, n], i) => `<li><a href="produkt.html?o=${k}&amp;p=${s}"${cur0(page === "produkt" && obl() === k && new URLSearchParams(location.search).get("p") === s)}>${kratce ? SUBM[k][i] : n}</a></li>`).join("");
   const home = page === "uvod" ? "" : "index.html";
   const ask = page === "uvod" || page === "kategorie" ? "#poptavka" : "poptavka.html";
   /* stránky s vlastním obsahem (Mark 2026-11-23: „klikací prototyp, každá page vlastní obsah“) */
@@ -32,16 +40,18 @@
 
   const css = `
 .hd{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line)}
-.hd .wrap{display:flex;align-items:center;height:80px;gap:28px}
+.hd .wrap{display:flex;align-items:center;height:80px;gap:22px}
 .hd-logo img{height:52px;width:auto;display:block}
-.hd-nav{display:flex;align-items:center;gap:28px;margin-left:auto;height:100%}
+.hd-nav{display:flex;align-items:center;gap:22px;margin-left:auto;height:100%}
 .hd-nav>a,.hd-sl{display:flex;align-items:center;gap:8px;height:100%;font:600 17px/1 var(--f);color:var(--ink);text-decoration:none;background:none;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;padding:0;cursor:pointer}
-.hd-nav>a:hover,.hd-sl:hover,.hd-nav>a[aria-current],.hd-sl.cur{border-bottom-color:var(--ink)}
+.hd-nav>a:hover,.hd-sl:hover,.hd-nav>a[aria-current],.hd-sl.cur{border-bottom-color:var(--modra)}
 .hd-sl::after{content:"";width:8px;height:8px;border:solid var(--ink);border-width:0 2.2px 2.2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .15s}
 .hd-sl[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
 .hd-tel{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;text-decoration:none;color:var(--ink);padding-left:24px;border-left:1px solid var(--line)}
+.hd-tel{min-height:48px}
 .hd-tel svg{width:18px;height:18px}
-.hd .btn-red{padding:14px 20px;font-size:16px}
+.hd .btn-red{padding:0 20px;min-height:48px;font-size:17px;white-space:nowrap}
+.hd-nav>a,.hd-sl{white-space:nowrap}
 .hd-mega{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 24px 48px rgba(15,20,24,.14)}
 .hd-mega.open{display:block}
 .hd-mega .wrap{display:block;height:auto;padding-top:28px;padding-bottom:28px}
@@ -54,20 +64,27 @@
 .mt b{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:19px;font-weight:800;letter-spacing:-.01em}
 .mt b svg{width:18px;height:18px;flex:none}
 .mt .t>span{font-size:15px;color:var(--muted);line-height:1.45}
-.hd-mega .low{display:flex;gap:28px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:16px;font-weight:700}
-.hd-mega .low a{text-underline-offset:4px}
-.hd-mega .low span{margin-left:auto;font-weight:600;color:var(--muted)}
-.hd-mega .wrap{padding-top:22px;padding-bottom:22px}
+.hd-mega .wrap{padding-top:16px;padding-bottom:0}
 .hd-mega .col{display:flex;flex-direction:column;min-width:0}
-.hd-mega .mt img,.hd-mega .mt::before{aspect-ratio:2/1}
-.hd-mega .mt .t{padding:12px 14px 14px;gap:4px}
+.hd-mega .g{gap:24px}
+.hd-mega .mt{border-top:0;border-radius:12px}
+.hd-mega .mt img{height:88px;aspect-ratio:auto;object-fit:cover}
+.hd-mega .mt::before{display:none}
+.hd-mega .mt .t{padding:10px 14px 12px;gap:2px}
 .hd-mega .mt b{font-size:18px}
-.hd-mega .mt .t>span{font-size:14px;line-height:1.4}
-.ms{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:0}
-.ms a{display:block;padding:5px 2px;font-size:15px;font-weight:600;line-height:1.35;color:var(--ink);text-decoration:none;border-radius:6px}
+.hd-mega .mt .t>span{font-size:14.5px;line-height:1.35;color:var(--muted);white-space:nowrap}
+.ms{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:0}
+.ms a{display:flex;align-items:center;min-height:33px;padding:0 4px;font-size:16px;font-weight:600;line-height:1.25;white-space:nowrap;color:var(--ink);text-decoration:none;border-radius:6px;border-bottom:3px solid transparent;box-sizing:border-box}
 .ms a:hover{text-decoration:underline;text-underline-offset:4px}
-.ms a:focus-visible,.mt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.hd-mega .low{margin-top:16px;padding-top:14px}
+.ms a[aria-current]{text-decoration:underline;text-decoration-color:var(--kc,var(--modra));text-decoration-thickness:3px;text-underline-offset:5px}
+.ms a:focus-visible,.mt:focus-visible{outline:3px solid var(--modra);outline-offset:2px}
+.hd-mega .low{display:flex;gap:28px;align-items:center;height:60px;margin-top:6px;padding:0;border-top:1px solid var(--line);font-size:16px;font-weight:600}
+.hd-mega .low .lw-q{color:var(--ink);font-weight:700;margin-right:-14px}
+.hd-mega .low .lw-r{margin-left:auto;color:var(--muted);font-weight:600;white-space:nowrap}
+.hd-mega .low .btn{min-height:44px;padding:0 20px}
+.hd .lnk,.hd-mega .lnk{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:700 16px/1.2 var(--f);color:var(--ink);text-decoration:underline;text-decoration-color:var(--modra);text-decoration-thickness:2px;text-underline-offset:6px;white-space:nowrap}
+.lnk svg{width:18px;height:18px;flex:none;color:var(--modra)}
+@media (pointer:coarse){ .ms a{min-height:48px} }
 .hd-m{display:none}
 .hd-menu{display:none}
 body:has(.hd-menu.open) .bn{display:none!important}
@@ -87,15 +104,15 @@ body:has(.hd-menu.open) .bn{display:none!important}
 .ft .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:#b7c0c6}
 .ft .low nav{display:flex;gap:24px;flex-wrap:wrap}
 .ft .low a{color:#fff}
-@media (max-width:1280px){ .hd-tel span{display:none} .hd-tel{padding-left:16px} }
-@media (max-width:1180px){ .hd-nav{gap:20px} .hd .wrap{gap:20px} }
+@media (max-width:1359px){ .hd-tel span{display:none} .hd-tel{padding-left:16px} }
+@media (max-width:1180px){ .hd-nav{gap:16px} .hd .wrap{gap:14px} }
 @media (max-width:1100px){
   .hd .wrap{height:72px;gap:6px}
   .hd-nav,.hd-tel,.hd>.wrap>.btn-red,.hd-mega{display:none!important}
   .hd-m{display:flex;align-items:center;gap:6px;margin-left:auto}
-  .hd-m a{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;color:var(--ink)}
-  .hd-m a svg{width:24px;height:24px}
-  .hd-mb{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--ink);background:#fff;font:700 16px/1 var(--f);color:var(--ink);cursor:pointer}
+  .hd-m a{display:inline-flex;align-items:center;gap:8px;min-width:48px;height:48px;padding:0 6px;border-radius:12px;color:var(--ink);text-decoration:none;font:700 17px/1 var(--f);white-space:nowrap}
+  .hd-m a svg{width:22px;height:22px;flex:none}
+  .hd-mb{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--ink);background:#fff;font:700 17px/1 var(--f);color:var(--ink);cursor:pointer}
   .hd-mb i{display:grid;gap:4px}
   .hd-mb i b{display:block;width:18px;height:2.4px;border-radius:2px;background:var(--ink)}
   .hd-menu.open{display:block;position:fixed;inset:0;z-index:120;background:#fff;overflow-y:auto;padding:0 16px calc(24px + env(safe-area-inset-bottom))}
@@ -105,7 +122,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
   .hm-top img{height:42px}
   .hm-x{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--ink);background:#fff;font:700 16px/1 var(--f);color:var(--ink);cursor:pointer}
   .hm-x svg{width:14px;height:14px}
-  .hd-menu h2{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:0;margin:0 0 10px}
+  .hd-menu h2{font-size:16px;font-weight:700;color:var(--muted);letter-spacing:0;margin:0 0 10px}
   .hm-s{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   .hm-s>li{border-radius:14px;box-shadow:0 0 0 1px var(--line);overflow:hidden}
   .hm-r{display:flex;align-items:stretch}
@@ -113,20 +130,22 @@ body:has(.hd-menu.open) .bn{display:none!important}
   .hm-t img{width:76px;height:56px;border-radius:9px;object-fit:cover;flex:none}
   .hm-t b{font-size:18px;font-weight:700;line-height:1.25}
   .hm-t[aria-current] b{text-decoration:underline;text-underline-offset:4px}
-  .hm-ab{display:flex;align-items:center;gap:8px;flex:none;min-width:96px;justify-content:center;padding:0 14px;border:0;border-left:1px solid var(--line);background:#fff;font:700 15px/1 var(--f);color:var(--ink);cursor:pointer}
+  .hm-ab{display:flex;align-items:center;gap:8px;flex:none;min-width:96px;justify-content:center;padding:0 14px;border:0;border-left:1px solid var(--line);background:#fff;font:700 16px/1 var(--f);color:var(--ink);cursor:pointer}
   .hm-ab::after{content:"";width:8px;height:8px;border:solid var(--ink);border-width:0 2.2px 2.2px 0;transform:translateY(-2px) rotate(45deg)}
   .hm-ab[aria-expanded="true"]{background:#f1f3f4}
   .hm-ab[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
   .hm-sub{list-style:none;margin:0;padding:6px 14px 10px;border-top:1px solid var(--line);background:#fff}
-  .hm-sub a{display:block;padding:11px 4px;font-size:17px;font-weight:600;line-height:1.3;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+  .hm-sub a{display:flex;align-items:center;min-height:48px;padding:6px 4px;font-size:17px;font-weight:600;line-height:1.3;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
   .hm-sub li:last-child a{border-bottom:0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
   .hm-l{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid var(--line)}
-  .hm-l a{display:flex;align-items:center;justify-content:space-between;padding:16px 2px;border-bottom:1px solid var(--line);font-size:20px;font-weight:700;text-decoration:none;color:var(--ink)}
+  .hm-l a{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:20px;font-weight:700;text-decoration:none;color:var(--ink)}
   .hm-l a[aria-current]{text-decoration:underline;text-underline-offset:5px}
   .hm-l a svg{width:20px;height:20px}
-  .hm-c{margin-top:22px;display:grid;gap:12px}
-  .hm-c .btn{min-height:56px;font-size:18px}
-  .hm-c p{color:var(--muted);font-size:16px;text-align:center}
+  .hm-c{margin:0;display:grid;gap:12px}
+  .hm-c .btn{min-height:56px;font-size:18px;white-space:nowrap}
+  .hm-note{margin:10px 0 22px;color:var(--muted);font-size:16px;text-align:center}
+  .hm-adr{margin:22px 0 0;color:var(--muted);font-size:16px;line-height:1.5}
+  .hm-adr a{color:var(--ink);font-weight:700;text-underline-offset:4px}
   .ft .cols{grid-template-columns:repeat(3,1fr)}
   .ft .cols>div:first-child{grid-column:1/-1}
 }
@@ -157,42 +176,43 @@ body:has(.hd-menu.open) .bn{display:none!important}
   <nav class="hd-nav" aria-label="Hlavní menu">
     <button type="button" class="hd-sl${["kategorie", "produkt", "sluzby", "region"].includes(page) ? " cur" : ""}" aria-expanded="false" aria-controls="hdMega">Služby</button>
     <a href="realizace.html"${ca(realiz)}>Realizace</a>
-    <a href="radce.html"${ca(page === "radce")}>Rádce</a>
+    <a href="radce.html"${ca(page === "radce")}>Jak vybrat</a>
     <a href="${P.postup}"${ca(page === "postup")}>Jak to probíhá</a>
     <a href="${P.showroom}"${ca(page === "showroom")}>Showroom</a>
+    <a href="${P.onas}"${ca(page === "onas")}>O nás</a>
     <a href="${P.kontakt}"${ca(page === "kontakt")}>Kontakt</a>
   </nav>
   <a class="hd-tel" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328">${TEL}<span>+420&nbsp;777&nbsp;727&nbsp;328</span></a>
   <a class="btn btn-red" href="${ask}" data-hd-ask>Nezávazná poptávka</a>
   <div class="hd-m">
-    <a href="tel:+420777727328" aria-label="Zavolat +420 777 727 328">${TEL}</a>
+    <a href="tel:+420777727328" aria-label="Zavolat +420 777 727 328">${TEL}777&nbsp;727&nbsp;328</a>
     <button type="button" class="hd-mb" aria-expanded="false" aria-controls="hdMenu"><i aria-hidden="true"><b></b><b></b><b></b></i>Menu</button>
   </div>
 </div>
 <div class="hd-mega" id="hdMega"><div class="wrap">
-  <div class="g">${SL.map(s => `<div class="col">${tile(s, "mt")}<ul class="ms" aria-label="${s[1]}: typy">${subL(s[0])}</ul></div>`).join("")}</div>
-  <div class="low"><a href="sluzby.html">Všechny služby a typy</a><a href="realizace.html">Všechny hotové stavby s filtrem</a><a href="radce.html">Rádce: jak vybrat</a><a href="${P.postup}">Jak to probíhá</a><a href="${P.videa}">Videa z realizací</a><span><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Showroom Nemanická 5, České Budějovice</a> · Po–Pá 8–16</span></div>
+  <div class="g">${SL.map(s => `<div class="col" style="--kc:var(--kat-${s[0]})">${tile(s, "mt")}<ul class="ms" aria-label="${s[1]}: typy">${subL(s[0], true)}</ul></div>`).join("")}</div>
+  <div class="low"><span class="lw-q">Nevíte, co vybrat?</span><a class="lnk" href="radce.html">Jak vybrat${SIP}</a><a class="lnk" href="sluzby.html">Všechny služby${SIP}</a><a class="lnk" href="realizace.html">Realizace${SIP}</a><span class="lw-r">Showroom Po–Pá 8–16</span><a class="btn btn-red" href="${ask}" data-hd-ask>Nezávazná poptávka</a></div>
 </div></div>
 <div class="hd-menu" id="hdMenu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="hm-top"><img src="../assets/logo.svg?v=20261126" alt="Karásek" width="84" height="42"><button type="button" class="hm-x"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Zavřít</button></div>
+  <div class="hm-c">
+    <a class="btn btn-line" href="tel:+420777727328">${TEL.replace("<svg", '<svg width="20" height="20"')}Zavolat 777&nbsp;727&nbsp;328</a>
+    <a class="btn btn-red" href="${ask}" data-hd-ask>Nezávazná poptávka</a>
+  </div>
+  <p class="hm-note">Infolinka Po–Pá 8–16</p>
   <h2>Služby</h2>
   <ul class="hm-s">${SL.map(([k, n, f]) => `<li><div class="hm-r"><a class="hm-t" href="kategorie.html?oblast=${k}"${ca(page === "kategorie" && obl() === k)}><img src="../assets/foto/${f}.jpg" alt="" loading="lazy"><b>${n}</b></a><button type="button" class="hm-ab" aria-expanded="false" aria-controls="hmS-${k}" aria-label="Typy: ${n}">Typy</button></div>
     <ul class="hm-sub" id="hmS-${k}" hidden>${subL(k)}<li><a href="kategorie.html?oblast=${k}">Vše o službě ${n}</a></li></ul></li>`).join("")}</ul>
   <ul class="hm-l">
-    <li><a href="sluzby.html"${ca(page === "sluzby")}>Všechny služby${SIP}</a></li>
     <li><a href="realizace.html"${ca(realiz)}>Realizace${SIP}</a></li>
-    <li><a href="radce.html"${ca(page === "radce")}>Rádce${SIP}</a></li>
+    <li><a href="radce.html"${ca(page === "radce")}>Jak vybrat${SIP}</a></li>
     <li><a href="${P.postup}"${ca(page === "postup")}>Jak to probíhá${SIP}</a></li>
     <li><a href="${P.showroom}"${ca(page === "showroom")}>Showroom${SIP}</a></li>
     <li><a href="${P.recenze}"${ca(page === "recenze")}>Recenze${SIP}</a></li>
     <li><a href="${P.onas}"${ca(page === "onas")}>O nás${SIP}</a></li>
     <li><a href="${P.kontakt}"${ca(page === "kontakt")}>Kontakt${SIP}</a></li>
   </ul>
-  <div class="hm-c">
-    <a class="btn btn-red" href="${ask}" data-hd-ask>Nezávazná poptávka</a>
-    <a class="btn btn-line" href="tel:+420777727328">${TEL.replace("<svg", '<svg width="20" height="20"')}+420&nbsp;777&nbsp;727&nbsp;328</a>
-    <p><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Showroom Nemanická 5, České Budějovice</a> · Po–Pá 8–16</p>
-  </div>
+  <p class="hm-adr">Showroom: <a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a> · Po–Pá 8–16</p>
 </div>`;
     const sl = hd.querySelector(".hd-sl"), mega = hd.querySelector(".hd-mega");
     let t;
@@ -200,10 +220,12 @@ body:has(.hd-menu.open) .bn{display:none!important}
     sl.addEventListener("click", () => setM(sl.getAttribute("aria-expanded") !== "true"));
     if (matchMedia("(hover: hover)").matches) {
       sl.addEventListener("mouseenter", () => { clearTimeout(t); t = setTimeout(() => setM(true), 120); });
-      [sl, mega].forEach(el => el.addEventListener("mouseleave", () => { clearTimeout(t); t = setTimeout(() => setM(false), 260); }));
-      mega.addEventListener("mouseenter", () => clearTimeout(t));
+      /* zavře se po opuštění celé hlavičky i menu (200 ms) */
+      hd.addEventListener("mouseleave", () => { clearTimeout(t); t = setTimeout(() => setM(false), 200); });
+      hd.addEventListener("mouseenter", () => { if (!mega.classList.contains("open")) return; clearTimeout(t); });
     }
-    document.addEventListener("click", e => { if (!e.target.closest(".hd-sl,.hd-mega")) setM(false); });
+    document.addEventListener("click", e => { if (!e.target.closest(".hd-sl,.hd-mega") || e.target.closest(".hd-mega a,.hd-mega button")) setM(false); });
+    addEventListener("scroll", () => { if (mega.classList.contains("open")) setM(false); }, { passive: true });
     /* klávesnice: Tab (nebo šipka dolů) ze „Služby“ vede do otevřeného menu, Tab z jeho konce na další položku hlavního menu, Esc zavře */
     const megaL = () => [...mega.querySelectorAll("a")];
     sl.addEventListener("keydown", e => {
@@ -235,9 +257,9 @@ body:has(.hd-menu.open) .bn{display:none!important}
     ft.innerHTML = `<div class="wrap"><nav class="cols" aria-label="Mapa webu">
   <div><img src="../assets/logo-bila.svg?v=20261126" alt="Karásek" width="112" height="56" loading="lazy" decoding="async"><p>Karásek s.r.o.<br><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a><br>Showroom Po–Pá 8–16<br><a href="tel:+420777727328">+420&nbsp;777&nbsp;727&nbsp;328</a><br>IČO 25164589</p></div>
   <div class="fs"><h3>Služby</h3><ul>${SL.map(([k, n]) => li(`kategorie.html?oblast=${k}`, n)).join("")}${li("sluzby.html", "Všechny služby", ' class="all"')}</ul>
-    <h3>Kde stavíme</h3><ul>${REG.map(([k, n]) => li(`region.html?r=${k}`, n)).join("")}</ul></div>
+    <h3>Regiony</h3><ul>${REG.map(([k, n]) => li(`region.html?r=${k}`, n)).join("")}</ul></div>
   <div><h3>Realizace</h3><ul>${li("realizace.html", "Hotové stavby")}${li(P.recenze, "Recenze")}${li(P.videa, "Videa")}</ul>
-    <h3>Rádce</h3><ul>${li("radce.html", "Jak vybrat a na co myslet")}</ul></div>
+    <h3>Jak vybrat</h3><ul>${li("radce.html", "Jak vybrat a na co myslet")}</ul></div>
   <div><h3>O firmě</h3><ul>${li(P.onas, "O nás")}${li(P.postup, "Jak to probíhá")}${li(P.showroom, "Showroom")}${li(P.kontakt, "Kontakt")}${li("poptavka.html", "Nezávazná poptávka")}</ul></div>
   <div><h3>Právní informace</h3><ul>${li("ochrana-osobnich-udaju.html", "Ochrana osobních údajů")}${li("cookies.html", "Cookies")}</ul></div>
 </nav><div class="low"><span>© Karásek s.r.o. · <a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a> · IČO 25164589</span><span>Zimní zahrady · Zasklení teras · Pergoly · Stínění</span></div></div>`;
@@ -255,27 +277,24 @@ body:has(.hd-menu.open) .bn{display:none!important}
   const OBL = [["zahrada", "Zimní zahrada"], ["zaskleni", "Zasklení terasy"], ["pergola", "Pergola"], ["stineni", "Stínění"]];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const najdi = id => id && window.KR ? KR.stavby.find(s => s.id === String(id)) || null : null;
-  const kdy = d => { const [y, m] = d.split("-"); return `${MES[+m - 1]} ${y}`; };
+  const kdy = d => { if (!d) return ""; const [y, m] = d.split("-"); return `${MES[+m - 1]} ${y}`; };
 
   st.textContent += `
 .rk{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
-.rk .ph{overflow:hidden;background:var(--soft)}
-.rk .ph img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.rk .tx{display:flex;flex-direction:column;gap:8px;padding:18px 22px 22px;flex:1}
-.rk .meta{font-size:14px;font-weight:600;color:var(--muted);line-height:1.4}
-.rk .meta b{font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.04em}
-.rk h3{font-size:20px;line-height:1.3;font-weight:700;letter-spacing:-.01em;margin:0}
+.rk .ph{position:relative;overflow:hidden;background:var(--soft)}
+.rk .ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.rk .rk-b{position:absolute;left:12px;bottom:12px;z-index:1;padding:6px 12px;border-radius:8px;background:#fff;color:var(--ink);font:700 16px/1.2 var(--f);box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.rk .tx{display:flex;flex-direction:column;gap:6px;padding:18px 22px 10px;flex:1}
+.rk .meta{margin:0;font-size:16px;font-weight:600;color:var(--muted);line-height:1.4}
+.rk h3{font-size:22px;line-height:1.3;font-weight:700;letter-spacing:-.01em;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rk h3 a{color:var(--ink);text-decoration:none}
 .rk h3 a::after{content:"";position:absolute;inset:0;z-index:1}
 .rk:hover h3 a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 .rk h3 a:focus-visible{outline:0}
-.rk:has(h3 a:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
-.rk .ex{color:var(--muted);font-size:16px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
-.rk .facts{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:2px 0 0;padding:0}
-.rk .facts li{font-size:14px;font-weight:600;padding:5px 10px;border-radius:8px;background:var(--soft);color:var(--ink);line-height:1.3}
-.rk .facts li.hit{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
-.rk .go{margin-top:auto;padding-top:12px;display:flex}
-.rk .go .btn{position:relative;z-index:2;padding:13px 20px;font-size:16px}
+.rk:has(h3 a:focus-visible){outline:3px solid var(--modra);outline-offset:3px}
+.rk .go{margin-top:auto;padding:0 22px 8px;display:flex}
+.rk .go .lnk{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0;border:0;background:none;font:700 17px/1.2 var(--f);color:var(--ink);text-decoration:underline;text-decoration-color:var(--modra);text-decoration-thickness:2px;text-underline-offset:6px;cursor:pointer;white-space:nowrap}
+.rk .go .lnk svg{width:20px;height:20px;color:var(--modra)}
 .kp{position:fixed;inset:0;z-index:200;display:none}
 .kp.open{display:block}
 .kp-scrim{position:absolute;inset:0;background:rgba(10,14,17,.55);opacity:0;transition:opacity .25s}
@@ -337,27 +356,24 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
   .kp-top{height:60px;padding:0 12px 0 16px}
   .kp-body{padding:18px 16px calc(28px + env(safe-area-inset-bottom))}
   .kp h2,.kf-box h2{font-size:24px}
-  .rk .tx{padding:14px 16px 16px;gap:6px}
-  .rk .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rk h3{font-size:18px}
-  .rk .ex{display:none}
-  .rk .facts{flex-wrap:nowrap;overflow:hidden;mask-image:linear-gradient(90deg,#000 85%,transparent)}
-  .rk .facts li{white-space:nowrap}
-  .rk .go{padding-top:8px}
-  .rk .go .btn{width:100%;min-height:50px}
+  .rk .tx{padding:14px 16px 8px;gap:6px}
+  .rk h3{font-size:20px}
+  .rk .go{padding:0 16px 6px}
   .kf input[type=text],.kf input[type=tel],.kf input[type=email]{min-height:52px}
   .mbar{display:none!important}
-  body.s-bn{padding-bottom:calc(66px + env(safe-area-inset-bottom))!important}
-  .bn{display:grid;grid-template-columns:1fr 1fr 1fr 1.35fr;transition:transform .2s;position:fixed;left:0;right:0;bottom:0;z-index:90;height:calc(66px + env(safe-area-inset-bottom));padding:0 6px env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(15,20,24,.06)}
-  .bn>a,.bn>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:6px 3px;border:0;border-radius:12px;background:none;font:600 14px/1.1 var(--f);color:var(--ink);text-decoration:none;cursor:pointer;padding:0}
-  .bn svg{width:24px;height:24px}
-  .bn [aria-current]{font-weight:700;background:#f1f3f4}
-  .bn .bn-red{background:var(--red);color:#fff;font-weight:700}
+  /* Mark 30. 11. 2026: lišta V1 („1b“) – Zavolat + Nezávazná poptávka, popisky slovy */
+  body.s-bn{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
+  .bn{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .2s}
+  .bn>a,.bn>button{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border:0;border-radius:12px;font:700 16px/1 var(--f);text-decoration:none;cursor:pointer;padding:0 12px;white-space:nowrap}
+  .bn .bn-tel{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #c3cad0}
+  .bn .bn-tel svg{width:19px;height:19px;color:var(--red)}
+  .bn .bn-red{background:var(--red);color:#fff}
   .bn .bn-red:active{background:var(--red-h)}
-  .bn .bn-red{font-size:15px}
   .bn.skryt{transform:translateY(110%)}
 }
 @media (prefers-reduced-motion:reduce){ .bn{transition:none} }
+@media (min-width:600px) and (max-width:820px){ .bn{grid-template-columns:minmax(0,220px) minmax(0,340px);justify-content:center} }
+@media (max-width:359px){ .bn .bn-red{font-size:15px} }
 @media (max-width:520px){ .kf-2{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:reduce){ .kp-box,.kp-scrim{transition:none} }`;
 
@@ -365,11 +381,11 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
   /* Formulář je vždy nezávazná poptávka s přílohami (klient: samostatné psaní otázek na webu nechceme).
      Při vložení panel i stránky mění nadpis přes událost „kf-rezim“ (detail {s}). */
   let nForm = 0;
-  const NADPIS = s => s ? ["Máte zájem o podobnou stavbu?", "Napište pár údajů, ozveme se vám a domluvíme další postup.", "Nezávazná poptávka"]
+  const NADPIS = s => s ? ["Chcete podobnou stavbu?", "Napište pár údajů, ozveme se vám a domluvíme další postup.", "Nezávazná poptávka"]
     : ["Nezávazná poptávka", "Vyberte, o co máte zájem, a napište pár údajů. Ozveme se vám.", "Nezávazná poptávka"];
   const zprava = (s, zam, tema) => !s ? (tema === "Showroom" ? "Dobrý den, chtěl(a) bych si domluvit návštěvu showroomu. " : tema ? `Dobrý den, zajímá mě téma: ${tema}. ` : "") : zam === "info"
     ? `Dobrý den, chci víc informací o vaší stavbě „${s.n}“. `
-    : `Dobrý den, líbí se mi vaše stavba „${s.n}“ a mám zájem o podobnou. `;
+    : `Dobrý den, líbí se mi vaše stavba „${s.n}“ a chci podobnou. `;
 
   /* Sdílená příloha (fotky, plánek, nákres) pro všechny formuláře poptávky: KRpriloha(el) vloží pole do prázdného kontejneru.
      Seznam souborů drží DataTransfer, takže jde po jednom odebírat. Prototyp nic neodesílá. */
@@ -447,8 +463,9 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
     return f;
   }
   st.textContent += `
-a.kr-trasa.kr-trasa{color:inherit;text-decoration:none;font:inherit;background:none;border:0;padding:0}
-a.kr-trasa.kr-trasa:hover,a.kr-trasa.kr-trasa:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}`;
+.kr-hv{color:#f4b400;letter-spacing:.06em;font-size:1.1em;line-height:1;white-space:nowrap}
+a.kr-trasa.kr-trasa:not(.btn){color:inherit;text-decoration:none;font:inherit;background:none;border:0;padding:0}
+a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}`;
   st.textContent += `
 .kf legend .kf-i,.kf-f label i{font-style:normal;font-weight:500;color:var(--muted)}
 .kup{display:grid;gap:6px;min-width:0}
@@ -512,17 +529,23 @@ a.kr-trasa.kr-trasa:hover,a.kr-trasa.kr-trasa:focus-visible{text-decoration:unde
   KRpoptat.zavrit = zavrit;
   window.KRpoptat = KRpoptat;
 
+  const fotek = n => n + " " + (n >= 5 ? "fotek" : "fotky");
   window.KRkarta = (s, o = {}) => {
     const f = o.f || {};
-    const typ = (f.typ && s.typ.includes(f.typ) ? [f.typ] : s.typ).map(k => KR.label.typ[k]).join(" + ");
-    const meta = `<b>${esc(typ)}</b>${s.lok ? " · " + esc(KR.label.lokalita[s.lok]) : ""} · ${kdy(s.d)}`;
-    const facts = [...s.sys.slice(0, s.barva ? 2 : 3).map(k => [KR.label.system[k], f.system === k]), ...(s.barva ? [[KR.label.barva[s.barva], f.barva === s.barva]] : [])];
+    const typy = (f.typ && s.typ.includes(f.typ) ? [f.typ] : s.typ).slice(0, 2).map(k => KR.label.typ[k]).join(" + ");
+    const meta = esc(typy) + (s.lok ? " · " + esc(KR.label.lokalita[s.lok]) : "");
+    const nm = KR.nazev(s)[0];
+    const g = window.KR && KR.gal && KR.gal[s.id];
+    const stitek = g ? (g.yt ? "▶ Video" : fotek((g.n || 0) + 1)) : "";
     const H = o.h || "h3";
-    return `<article class="card rk"><div class="ph"><img src="../assets/foto/${s.id}.jpg" alt="${esc(s.n)}" loading="lazy" width="944" height="708"></div>
-<div class="tx"><p class="meta">${meta}</p><${H}><a href="stavba.html?id=${s.id}">${esc(s.n)}</a></${H}><p class="ex">${esc(s.vytah)}</p>
-${facts.length ? `<ul class="facts" aria-label="Systém a barva">${facts.map(([t, hit]) => `<li${hit ? ' class="hit"' : ""}>${esc(t)}</li>`).join("")}</ul>` : ""}
-<div class="go"><button type="button" class="btn btn-line" data-poptat="${s.id}" aria-label="Mám zájem o podobnou stavbu: ${esc(s.n)}">Mám zájem o podobnou</button></div></div></article>`;
+    return `<article class="card rk"><div class="ph"><img src="../assets/foto/${s.id}.jpg" alt="${esc(nm)}" loading="lazy" width="944" height="708">${stitek ? `<span class="rk-b">${stitek}</span>` : ""}</div>
+<div class="tx"><p class="meta">${meta}</p><${H}><a href="stavba.html?id=${s.id}">${esc(nm)}</a></${H}></div>
+<div class="go"><button type="button" class="lnk" data-poptat="${s.id}" aria-label="Chci podobnou stavbu: ${esc(nm)}">Chci podobnou${SIP}</button></div></article>`;
   };
+  /* Kde montujeme (spec 1.9): jeden řádek se špendlíkem; typy jen pro Jižní Čechy podle spec, ostatní celá ČR */
+  const JEN_JC = ["markyzy", "zaluzie", "vnitrni"];
+  const PIN = `<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="flex:none;vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>`;
+  window.KRkde = (oblast, typ) => `<span class="kde">${PIN}${JEN_JC.includes(typ) ? "Tento typ montujeme jen v Jižních Čechách." : "Montujeme po celé České republice. Showroom máme v Českých Budějovicích."}</span>`;
   window.KRkdy = kdy;
 
   document.addEventListener("click", e => {
@@ -538,7 +561,7 @@ ${facts.length ? `<ul class="facts" aria-label="Systém a barva">${facts.map(([t
   /* ---------- drobečková navigace (dávka 2, 28. 11. 2026): jedna sdílená funkce pro všechny stránky kromě úvodu.
      Cesta podle data-page, data-oblast a parametrů o/p (produkt), id (stavba), r (region); vyplní každé nav.crumbs na stránce,
      stránka bez něj dostane nové nahoře v main. Spouští se po skriptech stránky (DOMContentLoaded). JSON-LD zatím ne. */
-  const STR = { realizace: "Realizace", radce: "Rádce", postup: "Jak to probíhá", showroom: "Showroom", onas: "O nás", kontakt: "Kontakt",
+  const STR = { realizace: "Realizace", radce: "Jak vybrat", postup: "Jak to probíhá", showroom: "Showroom", onas: "O nás", kontakt: "Kontakt",
     poptavka: "Nezávazná poptávka", videa: "Videa", recenze: "Recenze", sluzby: "Služby", gdpr: "Ochrana osobních údajů", cookies: "Cookies", nenalezeno: "Stránka nenalezena" };
   const NAZ = Object.fromEntries(SL.map(([k, n]) => [k, n]));
   const cesta = () => {
@@ -594,15 +617,11 @@ ${facts.length ? `<ul class="facts" aria-label="Systém a barva">${facts.map(([t
      Na poptávce a děkovné stránce lišta není; skryje se, když je na obrazovce formulář. */
   if (page !== "poptavka" && page !== "dekujeme") {
     const bn = document.createElement("nav");
-    bn.className = "bn"; bn.setAttribute("aria-label", "Rychlá navigace");
+    bn.className = "bn"; bn.setAttribute("aria-label", "Rychlá poptávka");
     const pop = page === "uvod" || page === "kategorie";
-    bn.innerHTML = `<button type="button" class="bn-sl"${document.getElementById("hdMenu") ? "" : " hidden"}>${I(`<path ${S} d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>`)}Služby</button>
-<a href="realizace.html"${cur(page === "realizace" || page === "stavba")}>${I(`<rect ${S} x="3" y="5" width="18" height="14" rx="2"/><path ${S} d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6" fill="currentColor"/>`)}Realizace</a>
-<a href="tel:+420777727328" aria-label="Volat +420 777 727 328">${I(`<path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/>`)}Volat</a>
-${pop ? `<a class="bn-red" href="#poptavka">` : `<button type="button" class="bn-red">`}${I(`<path ${S} d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>`)}Poptat${pop ? "</a>" : "</button>"}`;
+    bn.innerHTML = `<a class="bn-tel" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328">${I(`<path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/>`)}Zavolat</a>`
+      + (pop ? `<a class="bn-red" href="#poptavka">Nezávazná poptávka</a>` : `<button type="button" class="bn-red">Nezávazná poptávka</button>`);
     document.body.appendChild(bn); document.body.classList.add("s-bn");
-    const bsl = bn.querySelector(".bn-sl"), mbb = document.querySelector(".hd-mb");
-    if (mbb) bsl.addEventListener("click", () => mbb.click());
     if (!pop) bn.querySelector(".bn-red").addEventListener("click", () => KRpoptat(askO()));
     /* tester-kritik 28. 11.: smooth scroll na #poptavka trval přes 800 ms → skok okamžitě a fokus na první pole formuláře */
     else bn.querySelector(".bn-red").addEventListener("click", e => {
@@ -617,10 +636,17 @@ ${pop ? `<a class="bn-red" href="#poptavka">` : `<button type="button" class="bn
     /* formulář se může vykreslit i později (stavba, kategorie), proto se hledá při každém posunu (jednou za snímek) */
     let tik = 0;
     const hlidej = () => { tik = 0;
-      const H = innerHeight - 66, v = [...document.querySelectorAll("main form, #poptavka")].some(f => { const r = f.getBoundingClientRect(); return r.height && r.bottom > 80 && r.top < H - 80; });
+      const H = innerHeight - 72, v = [...document.querySelectorAll("main form, #poptavka")].some(f => { const r = f.getBoundingClientRect(); return r.height && r.bottom > 80 && r.top < H - 80; });
       bn.classList.toggle("skryt", v);
     };
     addEventListener("scroll", () => { if (!tik) tik = requestAnimationFrame(hlidej); }, { passive: true });
     addEventListener("resize", hlidej); addEventListener("load", hlidej);
+  }
+
+  /* Slovníček pojmů (spec 1.8): slovnik.js leží vedle tohoto souboru a načítá se odtud, stránky ho nemusí vkládat zvlášť */
+  if (mojeJs && !window.KRslovnik && !document.querySelector("script[data-slovnik]")) {
+    const sc = document.createElement("script");
+    sc.src = mojeJs.replace(/web\.js(\?.*)?$/, "slovnik.js$1"); sc.defer = true; sc.dataset.slovnik = "1";
+    document.head.appendChild(sc);
   }
 })();

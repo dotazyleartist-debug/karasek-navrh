@@ -43,7 +43,7 @@ p{margin:0}
 /* hero */
 .crumbs{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:15px;color:var(--muted);padding:24px 0 20px}
 .crumbs a{font-weight:600;color:var(--ink);text-underline-offset:4px}
-.ph-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:center;padding-bottom:64px}
+.ph-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:start;padding-bottom:64px}
 .ph-hero h1{font-size:60px;line-height:1.05;letter-spacing:-.03em}
 .ph-hero .lead{margin-top:20px;font-size:19px;line-height:1.55;color:var(--muted);max-width:560px}
 .ph-hero .acts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px}
@@ -187,6 +187,7 @@ p{margin:0}
 .pd b{font-size:24px;line-height:1.2;letter-spacing:-.01em}
 .pd span{font-size:15px;line-height:1.35;color:var(--muted)}
 
+.pd .kr-hv.kr-hv,.rv-n .kr-hv.kr-hv{display:inline-block;margin:0 0 0 10px;vertical-align:.35em;font-size:18px;color:#f4b400}
 .pd li:first-child b{font-size:56px;line-height:1;font-weight:800;letter-spacing:-.03em} /* Google 4,9 aspoň 48 px (laťka, design-eye 28. 11.) */
 .pd a{color:var(--ink);font-weight:600;text-underline-offset:3px}
 .gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
@@ -256,7 +257,8 @@ h3.dal{font-size:22px;margin-top:44px}
   .pd{margin-bottom:36px;padding-top:16px}
   .pd li{padding:2px 14px}
   .pd b{font-size:21px}
-  .pd li:first-child b{font-size:48px}
+  .pd .kr-hv.kr-hv,.rv-n .kr-hv.kr-hv{display:inline-block;margin:0 0 0 10px;vertical-align:.35em;font-size:18px;color:#f4b400}
+.pd li:first-child b{font-size:48px}
   .pd span{font-size:14px}
   .gl,.gl.n3{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
   .gl button:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}
@@ -279,8 +281,42 @@ h3.dal{font-size:22px;margin-top:44px}
   .q p{font-size:17px}
   h3.dal{font-size:20px;margin-top:32px}
 }
+
+/* ---------- dávka C (30. 11. 2026, SPEC-PREDELAVKY 2.5): měřítko z úvodu, poptávka v první obrazovce ---------- */
+body{font-size:18px}
+.crumbs{font-size:16px}
+.ph-hero h1{font-size:52px;line-height:1.08}
+.ph-hero>div:first-child{display:flex;flex-direction:column}
+.ph-hero>div:first-child>h1{order:1}
+.ph-hero>div:first-child>.ko{order:2}
+.ph-hero>div:first-child>.acts{order:3}
+.ko dt{font-size:16px}
+.ko dd{font-size:17px}
+.ko dd .kde{display:inline-flex;align-items:flex-start;gap:0;font-weight:600}
+.ph-img figcaption{font-size:16px}
+.pd{grid-template-columns:repeat(2,minmax(0,max-content));gap:0}
+.pd li{padding:2px 32px 2px 0}
+.pd li+li{padding-left:32px}
+.pd b{font-size:22px}
+.pd span{font-size:16px}
+.lnk{font-size:17px;min-height:48px;display:inline-flex;align-items:center}
+@media (max-width:820px){
+  body{font-size:18px}
+  .crumbs{font-size:16px;padding:12px 0 12px}
+  .ph-hero{gap:16px;padding-bottom:32px}
+  .ph-hero h1{font-size:34px;line-height:1.12}
+  .ph-hero>div:first-child>.acts{order:2;margin:16px 0 8px}
+  .ph-hero>div:first-child>.ko{order:3;margin-top:8px}
+  .ph-hero .acts .btn{min-height:56px}
+  .ph-img img{aspect-ratio:16/10;max-height:34vh}
+  .ph-img figcaption{display:none}
+  .ko dd{font-size:18px}
+  .pd{grid-template-columns:1fr;gap:10px}
+  .pd li+li{padding-left:0}
+  .pd li{padding-right:0}
+}
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261128g">
+<link rel="stylesheet" href="vzhled.css?v=20261130u">
 <script src="seo.js?v=20261128d" defer></script>
 </head>
 <body data-page="produkt" data-oblast="zahrada">
@@ -288,11 +324,11 @@ h3.dal{font-size:22px;margin-top:44px}
 <header id="hd"></header>
 <main id="obsah"></main>
 <footer id="kontakt"></footer>
-<script src="realizace-data.js?v=20261128d"></script>
+<script src="realizace-data.js?v=20261130u"></script>
 <script src="katalog.js"></script>
 <script src="obsah-sluzeb.js"></script>
 <script src="katalogy-2026.js"></script>
-<script src="web.js?v=20261128g"></script>
+<script src="web.js?v=20261130u"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -530,7 +566,7 @@ h3.dal{font-size:22px;margin-top:44px}
   /* ---------- TOP-CR balík A (28. 11. 2026, 05-realizace/2026-11-28-dostavba/TOP-CR.md) ---------- */
   /* pruh důkazů: Google 4,9/110 (snímek profilu od Marka 11. 11. 2026) a Firmy.cz 98,9 %/38 (firmy.cz/detail/185900, 11. 11. 2026)
      podle 02-navrhy/2026-11-17-redesign-d1/ZADANI.md ř. 12–13; 6500+ = údaj klienta, potvrzení O-FIR-7 */
-  const pdHtml = `<ul class="pd" aria-label="Hodnocení a fakta" data-blok="dukazy"><li><b>4,9</b><span>Google, ze 110 recenzí<br>k&nbsp;11.&nbsp;11.&nbsp;2026</span></li><li><b>98,9 %</b><span>Firmy.cz, z 38 hodnocení<br>k&nbsp;11.&nbsp;11.&nbsp;2026</span></li><li><b>6500+</b><span>realizací celkem</span></li><li><b>Showroom</b><span><a href="showroom.html">Nemanická 5, České Budějovice</a></span></li></ul>`;
+  const pdHtml = `<ul class="pd" aria-label="Hodnocení a fakta" data-blok="dukazy"><li><b>4,9</b><span class="kr-hv" aria-hidden="true">★★★★★</span><span>Google, ze 110 recenzí<br>k&nbsp;11.&nbsp;11.&nbsp;2026</span></li><li><b>Showroom</b><span><a href="showroom.html">Nemanická 5, České Budějovice</a></span></li></ul>`;
 
   /* fotky ze stavby: galerie hlavní stavby typu (assets/foto/<id>-gN.jpg + náhled -gN-t.jpg); 18873 a 17372 staženy
      z veřejných referencí karasek.cz 28. 11. 2026, ostatní ze stavba.html */
@@ -583,8 +619,8 @@ ${t.f ? `<figure class="tm-f"><img src="../assets/foto/${t.f[0]}.jpg" alt="${esc
   const RV = { zahrada: ["tet", "paj"], zaskleni: ["los", "pol"], pergola: ["pol", "van"], stineni: ["van", "wei"] }[o] || ["van", "wei"];
   const GM = "https://www.google.com/maps/search/?api=1&amp;query=Kar%C3%A1sek+s.r.o.+Nemanick%C3%A1+5+%C4%8Cesk%C3%A9+Bud%C4%9Bjovice";
   const rvHtml = `<section class="sec" aria-labelledby="hRv" data-blok="recenze"><div class="wrap rv"><div><h2 id="hRv">Co říkají zákazníci</h2>
-<div class="rv-n"><b>4,9</b><span>Google, ze 110 recenzí<br>Firmy.cz 98,9 % z 38 hodnocení<br>k&nbsp;11.&nbsp;11.&nbsp;2026</span></div>
-<p class="sub">Hodnocení k 11. 11. 2026. Doslovné citace z recenzí na Googlu zveřejněných na karasek.cz. <a href="recenze.html">Všechny recenze</a> · <a href="${GM}" target="_blank" rel="noopener">Recenze na Googlu</a></p></div>
+<div class="rv-n"><b>4,9</b><span class="kr-hv" aria-hidden="true">★★★★★</span><span>Google, ze 110 recenzí<br>k&nbsp;11.&nbsp;11.&nbsp;2026</span></div>
+<p class="sub">Doslovné citace z recenzí na Googlu zveřejněných na karasek.cz. <a href="recenze.html">Všechny recenze</a> · <a href="${GM}" target="_blank" rel="noopener">Recenze na Googlu</a></p></div>
 ${RV.map(k => `<blockquote class="q"><p>„${esc(REC[k][0])}“</p><cite><b>${esc(REC[k][1])}</b> · recenze na Googlu</cite></blockquote>`).join("")}</div></section>`;
 
   /* otázky k typu */
@@ -593,10 +629,16 @@ ${RV.map(k => `<blockquote class="q"><p>„${esc(REC[k][0])}“</p><cite><b>${es
   const host = u => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").replace(/^karasek\.cz/, "karasek.cz");
   const zdroje = z => [].concat(z || []).map(u => /^https?:/.test(u) ? zdroj(u, esc(host(u).length > 40 ? "karasek.cz" : host(u))) : esc(u)).join(", ");
 
+  /* faktory ceny u typů bez vlastního seznamu: jen to, co uvádí MAPA-WEBU 3.2 / radce.html (O-CEN-1) */
+  const FAKT = { zahrada: "Nejvíc ji ovlivní rozměry, střecha (sklo, nebo polykarbonát), způsob zasklení a doplňky jako stínění nebo LED osvětlení.",
+    zaskleni: "Nejvíc ji ovlivní rozměry, způsob zasklení (rámové, nebo bezrámové) a doplňky.",
+    pergola: "Nejvíc ji ovlivní rozměry, střecha (sklo, nebo polykarbonát) a doplňky jako zasklení nebo stínění.",
+    stineni: "Nejvíc ji ovlivní rozměry a provedení." };
   /* krátká odpověď */
   const ko = [["Co to je", esc(T.co)], T.pro && ["Pro koho", esc(T.pro)],
-    ["Co ovlivní cenu", (T.cena && T.cena.length ? esc(T.cena.join(", ").replace(/^./, c => c.toUpperCase())) + ". " : "") + "<b>Cenu spočítáme po zaměření zdarma.</b>"],
-    T.m && ["Jak dlouho", "Montáž trvá obvykle 1–3 dny. Termín výroby domluvíme po zaměření."]].filter(Boolean);
+    ["Co ovlivní cenu", (T.cena && T.cena.length ? esc(T.cena.join(", ").replace(/^./, c => c.toUpperCase())) + ". " : (FAKT[o] || "") + " ") + "<b>Cenu spočítáme po zaměření zdarma.</b> <a href=\"radce.html#cena\">Příklady cen z praxe</a>"],
+    T.m && ["Jak dlouho", "Montáž trvá obvykle 1–3 dny. Termín výroby domluvíme po zaměření. <a href=\"clanek.html?c=kdy-objednat-zaskleni-pergoly-terminy-a-kapacita-montaze\">Kdy objednat, abyste to stihli</a>"],
+    ["Kde montujeme", window.KRkde ? KRkde(o, p.k) : "Montujeme po celé České republice. Showroom máme v Českých Budějovicích."]].filter(Boolean);
 
   const sib = list.filter(x => x.k !== p.k);
   const nS = KR.filter(f).length;
@@ -605,17 +647,17 @@ ${RV.map(k => `<blockquote class="q"><p>„${esc(REC[k][0])}“</p><cite><b>${es
   main.innerHTML = `<div class="wrap">
 <nav class="crumbs" aria-label="Drobečková navigace" data-blok="drobecky"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><a href="kategorie.html?oblast=${o}">${NAZ[o]}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(H1)}</span></nav>
 <div class="ph-hero${pod ? " pod" : ""}" data-blok="hero-stranky"><div><h1>${esc(H1)}</h1>
-<section class="ko" data-blok="kratka-odpoved" aria-labelledby="hKo"><h2 id="hKo" class="sr">Krátká odpověď</h2><dl>${ko.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></section>
+<section class="ko" data-blok="kratka-odpoved" data-vy-auto aria-labelledby="hKo"><h2 id="hKo" class="sr">Krátká odpověď</h2><dl>${ko.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></section>
 <div class="acts"><button type="button" class="btn btn-dark" id="ask1">Poptat tento typ<span class="sr">: ${esc(H1)}</span></button><a class="lnk" href="#hSt">${pod ? "Podobné stavby" : "Hotové stavby"}</a></div></div>
 ${heroHtml}</div>
 ${pdHtml}</div>
 ${galHtml}
-${parHtml ? `<section class="sec" aria-labelledby="hPar" data-blok="parametry"><div class="wrap"><h2 id="hPar">Parametry</h2>${parHtml}</div></section>` : ""}
+${parHtml ? `<section class="sec" aria-labelledby="hPar" data-blok="parametry" data-vy-auto><div class="wrap"><h2 id="hPar">Parametry</h2>${parHtml}</div></section>` : ""}
 ${temHtml}
 ${cmpHtml}
 ${V ? `<section class="sec" aria-labelledby="hVid" data-blok="video"><div class="wrap"><h2 id="hVid">Video</h2><div class="vwrap"><div class="vid" id="vid" data-yt="${V[0]}"><img src="${vPoster}" alt="${esc(V[3])}" loading="lazy" width="944" height="531"><button type="button" class="btn play"><svg aria-hidden="true" viewBox="0 0 12 12"><path fill="currentColor" d="M2 1l9 5-9 5z"/></svg>Pustit video</button></div><div><h3>${esc(V[1])}</h3><p>${esc(V[3])} Video se načte z YouTube až po kliknutí.</p></div></div></div></section>` : ""}
 <section class="sec" aria-labelledby="hSt" data-blok="vypis-realizaci"><div class="wrap"><h2 id="hSt">${pod ? "Podobné stavby" : dal.length ? `Hotové stavby tohoto typu a další ${NAZ[o].toLowerCase()}` : "Hotové stavby tohoto typu"}</h2>
-${pod ? `<p class="sub">${esc(T.pod)}</p>` : ""}
+${pod ? `<p class="sub">${esc(T.pod)} Fotky přímo tohoto typu doplňujeme.</p>` : ""}
 <div class="rgrid">${S.slice(0, 6).map(s => KRkarta(s, { f })).join("")}${dal.slice(0, 3 - Math.min(S.length, 3)).map(s => KRkarta(s, { f: { typ: o } })).join("")}</div>
 <p class="after"><a class="lnk" href="${qs}">${f.system || f.typ !== o ? "Všechny stavby tohoto systému" : `Všechny stavby: ${NAZ[o]}`} (${nS})</a></p></div></section>
 ${rvHtml}
@@ -627,6 +669,22 @@ ${FQ.length ? `<section class="sec faq" aria-labelledby="hFaq" data-blok="otazky
 <section class="cta" aria-labelledby="hCta" data-blok="cta-lista"><div class="wrap in"><div><h2 id="hCta">${esc(H1.split(":")[0])}: poradíme a zaměříme</h2><p>Napište, co plánujete, přiložte fotku nebo nákres. Ozveme se vám a domluvíme zaměření.</p>
 <p class="kon">Vzorky si můžete prohlédnout v <a href="showroom.html">showroomu v Nemanické 5, České Budějovice</a> (Po–Pá 8–16).</p></div>
 <div class="btns"><button type="button" class="btn btn-red" id="ask2">Nezávazná poptávka<span class="sr">: ${esc(H1)}</span></button><a class="btn btn-line btn-tel" href="tel:+420777727328">${PH}777 727 328</a></div></div></section>`;
+
+  /* pruh hodnocení pod hero (Google 4,9) nesmí na PC končit useknutý spodní hranou první obrazovky: výška hero se liší podle typu.
+     Když přesah stačí ubrat z mezery pod hero, pruh se vtáhne celý nahoru; jinak se posune celý pod okraj. Jen ≥ 700 px (tablet a PC) a nahoře stránky. */
+  const srovnejPruh = () => {
+    const hero = main.querySelector(".ph-hero"), b = main.querySelector(".pd li:first-child b");
+    if (!hero || !b) return;
+    hero.style.paddingBottom = "";
+    if (innerWidth < 700 || scrollY > 0) return;
+    const r = b.getBoundingClientRect(), vh = innerHeight;
+    if (!(r.top < vh && r.bottom > vh)) return;
+    const pb = parseFloat(getComputedStyle(hero).paddingBottom), pres = r.bottom - vh + 8;
+    hero.style.paddingBottom = (pres <= pb - 16 ? pb - pres : pb + (vh - r.top) + 8) + "px";
+  };
+  srovnejPruh();
+  addEventListener("load", srovnejPruh);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(srovnejPruh);
 
   /* poptávka předvyplněná službou a typem */
   const ask = () => {

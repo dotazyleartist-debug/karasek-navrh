@@ -57,7 +57,9 @@ p{margin:0}
 .proof{align-items:center}
 .proof .g{gap:10px;line-height:1.3}
 .proof .gn{font-size:52px;line-height:1;font-weight:800;letter-spacing:-.03em}
-.proof .g svg{width:26px;height:26px;color:#f5a400;align-self:flex-start;margin-top:4px}
+.proof .g svg{width:26px;height:26px;color:#f5a400}
+.proof{flex-wrap:nowrap;white-space:nowrap}
+@media (max-width:1100px){.proof{flex-wrap:wrap;white-space:normal}}
 
 /* lepicí lišta filtru */
 .fbar{position:sticky;top:80px;z-index:50;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -171,7 +173,7 @@ p{margin:0}
   .empty p{font-size:16px}
 }
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261128g">
+<link rel="stylesheet" href="vzhled.css?v=20261130u">
 </head>
 <body data-page="realizace">
 <a class="skip" href="#vysledky">Přeskočit na výsledky</a>
@@ -195,8 +197,8 @@ p{margin:0}
         <p class="lead">Skutečné stavby, které jsme navrhli a namontovali. Vyberte typ stavby, systém, barvu nebo lokalitu a u každé pošlete poptávku na podobnou.</p>
       </div>
       <ul class="proof" aria-label="Hodnocení a fakta">
-        <li class="g"><b class="gn">4,9</b><svg aria-hidden="true"><use href="#i-star"/></svg><span><b>Google</b>, ze 110 recenzí<br>k&nbsp;11.&nbsp;11.&nbsp;2026</span></li>
-        <li><b>Firmy.cz</b><span>98,9 %<br>k&nbsp;11.&nbsp;11.&nbsp;2026</span></li>
+        <li class="g"><b class="gn">4,9</b><svg aria-hidden="true"><use href="#i-star"/></svg><span><b>Google</b>, ze 110 recenzí k&nbsp;11.&nbsp;11.&nbsp;2026</span></li>
+        <li><b>Firmy.cz</b><span>98,9 % k&nbsp;11.&nbsp;11.&nbsp;2026</span></li>
         <li><b>6500+</b> realizací celkem, z toho 995 zveřejněných</li>
       </ul>
     </div>
@@ -233,8 +235,8 @@ p{margin:0}
 </main>
 
 <footer id="kontakt"></footer>
-<script src="web.js?v=20261128g"></script>
-<script src="realizace-data.js?v=20261128d"></script>
+<script src="web.js?v=20261130u"></script>
+<script src="realizace-data.js?v=20261130u"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
