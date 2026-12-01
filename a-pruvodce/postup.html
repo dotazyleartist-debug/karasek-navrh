@@ -168,7 +168,7 @@ section.sec{padding:96px 0}
   .dojed .tx{padding:24px 18px 28px}
 }
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261130u">
+<link rel="stylesheet" href="vzhled.css?v=20261201k">
 </head>
 <body data-page="postup">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -254,7 +254,7 @@ section.sec{padding:96px 0}
         <p class="sh">Dostanete finální projekt a smlouvu s pevnou cenou.</p>
         <div class="vm">
           <p><b>Vy:</b> odsouhlasíte projekt, podepíšete smlouvu a složíte zálohu.</p>
-          <p><b>My:</b> zpracujeme finální projekt a do smlouvy napíšeme cenu, která je konečná.</p>
+          <p><b>My:</b> podle zaměření zpracujeme finální projekt, když je potřeba i s výkresem CAD, a do smlouvy napíšeme přesnou cenu, která se až do konce nezmění.</p>
         </div>
         <span class="tag">Cena ve smlouvě je konečná</span>
         <blockquote class="cit"><p>„Vše dle dohody.“</p><cite>Loška</cite></blockquote>
@@ -311,7 +311,7 @@ section.sec{padding:96px 0}
     <div class="pod-h"><h2 id="h-pod">Podmínky spolupráce</h2><p>Tři věci, na kterých stojí každá zakázka.</p></div>
     <dl class="pod">
       <div><dt>Zdarma</dt><dd>Nabídka je nezávazná a zdarma. Nic neplatíte za to, že se zeptáte.</dd></div>
-      <div><dt>60 % záloha</dt><dd>Záloha je obvykle 60 %. Doplatek platíte až po montáži.</dd></div>
+      <div><dt>Záloha obvykle 60 %</dt><dd>Záloha při podpisu smlouvy je obvykle 60 % ceny zakázky. Doplatek platíte až po montáži, bez příplatků za vícepráce.</dd></div>
       <div><dt>Cena je konečná</dt><dd>Cena uvedená ve smlouvě je konečná.</dd></div>
     </dl>
   </div>
@@ -354,6 +354,7 @@ section.sec{padding:96px 0}
 
 <script src="realizace-data.js?v=20261130u"></script>
 <script src="obsah-sluzeb.js"></script>
+<script src="faq-data.js?v=20261201m"></script>
 <script src="web.js?v=20261130u"></script>
 <script>
 (() => {
@@ -365,14 +366,19 @@ section.sec{padding:96px 0}
     { q: "Jak dlouho trvá montáž?", a: "Montáž trvá obvykle 1 až 3 dny. Termín si domluvíme předem a v den montáže přijedeme." },
     z("zahrada", 5) && { q: "Jak celá zakázka probíhá?", a: z("zahrada", 5).a },
     { q: "Je nabídka opravdu zdarma?", a: "Ano. Nabídka je nezávazná a zdarma." },
-    { q: "Kdy se platí a kolik?", a: "Záloha je obvykle 60 %, doplatek se platí po montáži. Cena uvedená ve smlouvě je konečná." },
+    { q: "Kdy se platí a kolik?", a: "Při podpisu smlouvy o dílo se platí záloha, obvykle 60 % ceny zakázky. Doplatek se platí po montáži a neúčtujeme žádné příplatky ani vícepráce. Cena uvedená ve smlouvě je konečná." },
     { q: "Je zasklení pevné a bezpečné?", a: "Používáme bezpečnostní kalené sklo ESG. Při případném rozbití se rozpadne na malé, neostré úlomky." },
     z("zahrada", 3) && { q: "Vydrží zimní zahrada sníh?", a: z("zahrada", 3).a },
     z("zaskleni", 3) && { q: "Je údržba náročná?", a: z("zaskleni", 3).a },
     z("zaskleni", 2) && { q: "Potřebuji na zasklení pergoly stavební povolení?", a: z("zaskleni", 2).a },
     { q: "Vyrábíte na zakázku?", a: "Ano, konstrukce, zasklení i doplňky vyrábíme na zakázku podle zaměření vašeho domu." }
   ].filter(Boolean);
-  document.getElementById("fq").innerHTML = FAQ.map((f, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(f.q)}</summary><div class="a"><p>${esc(f.a)}</p></div></details>`).join("");
+  /* dotazy ze starého webu (faq-data.js, window.KRfaqStary, doslovně): přidat jen ty, které výše nejsou */
+  const STARY = { "Jaká je životnost?": 1, "Jaká je potřebná příprava pro instalaci?": 1, "Co vydrží bezpečnostní sklo?": 1 };
+  (window.KRfaqStary || []).filter(([q]) => STARY[q]).forEach(([q, a]) => FAQ.push({ q, a, yt: (a.match(/https:\/\/youtu\.be\/[\w-]{11}/) || [])[0] }));
+  /* odpověď s videem: odkaz na test místo holé URL (starý web: „Podívejte se na náš test (URL) bespečnostního skla ESG.“) */
+  const odp = f => f.yt ? `Podívejte se na náš <a href="${esc(f.yt)}" target="_blank" rel="noopener">test bezpečnostního skla ESG</a> na videu.` : esc(f.a);
+  document.getElementById("fq").innerHTML = FAQ.map((f, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(f.q)}</summary><div class="a"><p>${odp(f)}</p></div></details>`).join("");
   /* „Kde montujeme“: jednotné znění ze sdílené funkce, bez ní zůstává výchozí text */
   if (window.KRkde) { const p = document.getElementById("kdeP"), r = window.KRkde("", ""); if (typeof r === "string") p.innerHTML = r; else if (r && r.nodeType) p.replaceChildren(r); }
 })();

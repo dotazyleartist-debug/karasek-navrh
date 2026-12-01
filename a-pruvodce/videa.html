@@ -97,7 +97,15 @@ section.sec{padding:96px 0}
 .play svg{width:14px;height:14px}
 .vc .meta{font-size:16px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px}
 .vc .meta::before{content:"";width:22px;height:4px;border-radius:2px;background:var(--k);flex:none}
-.vc h2{font-size:24px;line-height:1.2;letter-spacing:-.015em}
+.vc h2,.vc h3{font-size:24px;line-height:1.2;letter-spacing:-.015em;overflow-wrap:anywhere}
+.vsec .vh{font-size:32px;line-height:1.15;margin:0 0 24px}
+.vsec .vh span{color:var(--muted);font-weight:600;font-size:22px}
+.arch{margin-top:72px}
+.more{margin-top:40px;text-align:center}
+.more .btn{white-space:normal}
+.vc.a .media img{object-fit:cover}
+.vc.a .meta{color:var(--muted);font-weight:600;font-size:16px}
+.vc.a .meta::before{display:none}
 .vc p{color:var(--muted);font-size:17px;line-height:1.55}
 .vc p a{color:var(--ink)}
 .vc .lnk{margin-top:auto}
@@ -108,11 +116,14 @@ section.sec{padding:96px 0}
   .fl{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none}
   .fl::-webkit-scrollbar{display:none}
   .vg{grid-template-columns:minmax(0,1fr);gap:32px}
-  .vc h2{font-size:22px}
+  .vc h2,.vc h3{font-size:22px}
+  .vsec .vh{font-size:26px}
+  .arch{margin-top:48px}
+  .more .btn{width:100%}
   .vsec{padding-bottom:56px}
 }
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261130u">
+<link rel="stylesheet" href="vzhled.css?v=20261201k">
 </head>
 <body data-page="videa" data-oblast="">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -130,7 +141,7 @@ section.sec{padding:96px 0}
     <div class="phd-g">
       <div class="phd-t">
         <h1 id="h1">Videa ze staveb</h1>
-        <p class="phd-lead">Systémy, které montujeme, naživo. Vyberte oblast, která vás zajímá.</p>
+        <p class="phd-lead">Přes 80 videí přímo ze staveb a ze showroomu. Vyberte oblast, která vás zajímá.</p>
         <div class="phd-a">
           <button type="button" class="btn btn-red" data-poptat="">Poptat</button>
           <a class="lnk" href="realizace.html">Prohlédnout realizace</a>
@@ -152,6 +163,7 @@ section.sec{padding:96px 0}
       <li><button type="button" data-o="stineni" aria-pressed="false" style="--k:var(--kat-stineni)"><span class="sw" aria-hidden="true"></span>Stínění</button></li>
     </ul>
     <p class="fcount" id="fcount" role="status" aria-live="polite"></p>
+    <h2 class="vh" id="h-vyb">Vybraná videa</h2>
     <div class="vg" id="vg">
     <article class="vc" data-o="zaskleni" style="--k:var(--kat-zaskleni)">
       <div class="media" data-yt="wmvKgEBCEmQ">
@@ -214,6 +226,11 @@ section.sec{padding:96px 0}
       <a class="lnk" href="kategorie.html?oblast=zahrada">Zimní zahrady: varianty a realizace</a>
     </article>
   </div>
+    <section class="arch" id="arch" aria-labelledby="h-arch" hidden>
+      <h2 class="vh" id="h-arch">Všechna videa ze staveb <span id="archn"></span></h2>
+      <div class="vg" id="avg"></div>
+      <p class="more"><button type="button" class="btn btn-line" id="more" hidden></button></p>
+    </section>
     <p class="empty" id="empty" hidden>V této oblasti zatím žádné video nemáme. <a href="videa.html">Ukázat všechna videa</a></p>
   </div>
 </section>
@@ -230,19 +247,54 @@ section.sec{padding:96px 0}
 
 <footer id="kontakt"></footer>
 
+<script src="videa-data.js?v=20261201m"></script>
 <script src="realizace-data.js?v=20261130u"></script>
 <script src="web.js?v=20261130u"></script>
 <script>
 (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const NAZ = { zahrada: "Zimní zahrady", zaskleni: "Zasklení teras", pergola: "Pergoly", stineni: "Stínění" };
-  const kar = $$(".vc"), btn = $$("#fl button");
-  const filtr = o => {
+  const kar = $$("#vg .vc"), btn = $$("#fl button");
+  const ik = '<i><svg aria-hidden="true"><use href="#i-play"/></svg></i>';
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const MAN = new Set(kar.map(k => k.querySelector("[data-yt]").dataset.yt));
+  const cistNazev = t => t.replace(/^\s*Kar[aá]sek(\.cz)?\s*[–-]\s*/i, "").replace(/\s*[–-]\s*(Karásek s\.r\.o\.|Karásek|karasek\.cz)\s*$/i, "").trim();
+  const oblast = (n, kat) => {
+    if (/TEST|sklo ESG/.test(n)) return "";
+    if (/zimn[ií] zahrad|altán/i.test(n)) return "zahrada";
+    if (/zasklen|combi|move|pure|strong|liberty|rámov|bezrámov|therm|okénko|sloupek/i.test(n)) return "zaskleni";
+    if (/markýz|rolet|žaluzi|stín|baldach|screen|plis|síť|latin|climavelum|veranda box|targa/i.test(n)) return "stineni";
+    if (/pergol|carport/i.test(n)) return "pergola";
+    if (/^(Bezrámov|Zasklív)/i.test(kat)) return "zaskleni";
+    if (/^Markýz/i.test(kat)) return "stineni";
+    if (/^Hliníkov\w+ pergol/i.test(kat)) return "pergola";
+    return "";
+  };
+  const ARCH = (window.KRvidea || [])
+    .filter(v => v[0] !== "karasek-zaskleni-lodzie-s-korytkem-ceske-budejovice" && !MAN.has(v[2]))
+    .map(v => ({ yt: v[2], t: cistNazev(v[1]), d: v[4] || "", o: oblast(v[1], v[3] || "") }))
+    .sort((a, b) => b.d.localeCompare(a.d));
+  const tvar = n => n === 1 ? "1 video" : (n >= 2 && n <= 4 ? `${n} videa` : `${n} videí`);
+  const STR = 12; let cur = "", lim = STR;
+  const avg = document.getElementById("avg"), more = document.getElementById("more");
+  const kartaA = v => `<article class="vc a"><div class="media" data-yt="${esc(v.yt)}"><img decoding="async" loading="lazy" src="https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg" alt="Náhled videa: ${esc(v.t)}" width="480" height="360"><button type="button" class="play">${ik}Pustit video</button></div><p class="meta">${[v.d.slice(0, 4), NAZ[v.o]].filter(Boolean).join(" · ")}</p><h3>${esc(v.t)}</h3></article>`;
+  const filtr = (o, reset = true) => {
+    if (reset) lim = STR;
+    cur = o;
     let n = 0;
     kar.forEach(k => { const ok = !o || k.dataset.o === o; k.hidden = !ok; if (ok) n++; });
+    document.getElementById("h-vyb").hidden = n === 0;
+    const sh = ARCH.filter(v => !o || v.o === o);
+    avg.innerHTML = sh.slice(0, lim).map(kartaA).join("");
+    $$(".play", avg).forEach(b => b.addEventListener("click", () => pust(b)));
+    document.getElementById("arch").hidden = !sh.length;
+    document.getElementById("archn").textContent = `(${sh.length})`;
+    const zb = sh.length - lim;
+    more.hidden = zb <= 0; more.textContent = `Zobrazit další videa (${zb})`;
+    n += sh.length;
     btn.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.o === o)));
     document.getElementById("empty").hidden = n > 0;
-    document.getElementById("fcount").textContent = o ? `Oblast: ${NAZ[o]}` : "Všechna videa";
+    document.getElementById("fcount").textContent = (o ? `Oblast: ${NAZ[o]}` : "Všechna videa") + " · " + tvar(n);
     const u = new URL(location.href); if (o) u.searchParams.set("oblast", o); else u.searchParams.delete("oblast");
     history.replaceState(null, "", u);
   };
@@ -253,10 +305,11 @@ section.sec{padding:96px 0}
   const pust = b => {
     const box = b.closest("[data-yt]"), f = document.createElement("iframe");
     f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
-    f.title = box.closest(".vc").querySelector("h2").textContent; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
+    f.title = box.closest(".vc").querySelector("h2,h3").textContent; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
     box.innerHTML = ""; box.appendChild(f); f.focus();
   };
-  $$("[data-yt] .play").forEach(b => b.addEventListener("click", () => pust(b)));
+  $$("#vg [data-yt] .play").forEach(b => b.addEventListener("click", () => pust(b)));
+  more.addEventListener("click", () => { lim += STR; filtr(cur, false); });
   /* tlačítko v hlavičce pustí video zimní zahrady Therm v jeho kartě */
   const h = document.getElementById("hPlay");
   if (h) h.addEventListener("click", () => {

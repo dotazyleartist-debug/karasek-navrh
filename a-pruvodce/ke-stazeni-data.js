@@ -33,3 +33,14 @@ window.KRkestazeni = [
 ["Arkobox", "assets/ke-stazeni/Arkobox.pdf", 261, "", "2022-09-12"],
 ["Aresbox", "assets/ke-stazeni/Aresbox.pdf", 279, "", "2022-09-12"]
 ];
+
+/* Zobrazované názvy (1. 12. 2026): diakritika a zkratky ZZ = zimní zahrada; jinak název ze starého webu beze změny. */
+window.KRkestazeniNazev = {
+"Všeobecné obchodní podmínky od 1.2.2026": "Všeobecné obchodní podmínky platné od 1. 2. 2026",
+"Markýza pro ZZ a pergolu Portofino": "Markýza Portofino pro zimní zahrady a pergoly",
+"Markýza pro ZZ a Pergolu Ancona": "Markýza Ancona pro zimní zahrady a pergoly",
+"Markýza pro ZZ Capri": "Markýza Capri pro zimní zahrady",
+"Prospekt venkovni zaluzie CZ": "Venkovní žaluzie (prospekt)",
+"Predokenni rolety nastroj pro usporu enerie": "Předokenní rolety: nástroj pro úsporu energie",
+"Predokenni rolety": "Předokenní rolety"
+};

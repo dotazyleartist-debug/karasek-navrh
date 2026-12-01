@@ -322,8 +322,16 @@ body{font-size:18px}
   .pd li+li{padding-left:0}
   .pd li{padding-right:0}
 }
+/* katalogy ke stažení u parametrů (1. 12. 2026) */
+.kd-dl{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.kd-dl h3{font-size:22px;line-height:1.25;margin:0 0 8px}
+.kd-dl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}
+.kd-dl li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line)}
+.kd-dl li a{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--modra,#0869eb);text-decoration-thickness:2px;text-underline-offset:5px}
+.kd-dl li span{font-size:15px;color:var(--muted)}
+.kd-dl .src a{color:var(--ink)}
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261130u">
+<link rel="stylesheet" href="vzhled.css?v=20261201k">
 <script src="seo.js?v=20261128d" defer></script>
 </head>
 <body data-page="produkt" data-oblast="zahrada">
@@ -335,6 +343,7 @@ body{font-size:18px}
 <script src="katalog.js"></script>
 <script src="obsah-sluzeb.js"></script>
 <script src="katalogy-2026.js"></script>
+<script src="ke-stazeni-data.js?v=20261201m"></script>
 <script src="web.js?v=20261130u"></script>
 <script>
 (() => {
@@ -399,6 +408,7 @@ body{font-size:18px}
       pro: "Pro ty, kdo chtějí nerušený výhled do zahrady. Hodí se na všechny typy pergol a teras.",
       cena: ["počet křídel a kolejnic", "výška", "motor a LED", "zapuštění kolejnice do podlahy"],
       m: 1, d: ["29532", "24141", "24173", "18034", "23300", "17435"],
+      dop: [{ h: "Patio Living Deluxe „Harmonika“", d: [["Pro koho", "pro nejnáročnější klienty"], ["Investice", "luxusní systém, počítejte s vyšší investicí"]] }],
       faq: ["zaskleni.1", { q: "Jaký je rozdíl mezi Move a Move 3.0?", a: "Patio Living Move má sklo 8 nebo 10 mm, panel do šířky 1 100 mm a hmotnosti 70 kg a 3–6 kolejnic. Move 3.0 má sklo 10 mm, panel až 1 500 mm a 120 kg, 2–6 kolejnic a volitelně motor a LED.", z: KAT + "Patio Living Move, Patio Living Move 3.0" },
         "zaskleni.3", "zaskleni.2"] },
     "zaskleni/izolacni": { h: "Izolační zasklení Patio Living Therm",
@@ -412,6 +422,7 @@ body{font-size:18px}
       pro: "K lamelové pergole Panorama 2.0 a ke carportu. Chrání před větrem a sluncem a přidají soukromí.",
       cena: ["plocha otvoru", "typ lamely (pevná, zkosená, otočná, nebo látka)", "barva"],
       m: 1, d: ["18873"], pod: "Stavbu s lamelovými stěnami Tilt zatím v realizacích nemáme. Ukazujeme lamelovou pergolu, ke které se systém dodává.",
+      dop: [{ h: "Výplně a barvy", d: [["Výplně", "hliníkové lamely FIX, FIX FABRIC, SLOPE, SLOPE ROTATING nebo screenová látka; výplně lze vzájemně kombinovat podle požadovaného stínění a vzhledu"], ["Barvy", "standardně RAL 9006, 9007, 9010, 7016, 8014, DB702, DB703; ostatní RAL na přání"]] }],
       faq: [{ q: "K čemu se lamelové stěny hodí?", a: "Jsou to boční posuvné panely k lamelové pergole Panorama 2.0 a ke carportům. Chrání před větrem, sluncem a částečně i deštěm a přidají pergole soukromí.", z: KAT + "Patio Living Tilt" },
         { q: "Jaké výplně panely mají?", a: "Lamela může být pevná, zkosená nebo otočná, místo lamel jde i screenová látka. Rámy jsou v barvě RAL.", z: KAT + "Patio Living Tilt" },
         "pergola.4"] },
@@ -421,6 +432,9 @@ body{font-size:18px}
       cena: ["výška", "počet křídel", "výplň (sklo, polykarbonát, LTD)", "zamykání"],
       hf: ["steny-karasek-cz", "Posuvné dělící stěny v interiéru, fotka z karasek.cz", 1280, 960],
       d: ["24151", "17845", "23236"], pod: "Interiérové dělící stěny zatím v realizacích nemáme. Ukazujeme stejné rámové systémy Combi a Plus na terasách.",
+      dop: [{ h: "Rámové posuvné stěny", d: [["Systém", "hliníkový posuvný systém na kolejnici 17 mm"], ["Výplň", "sklo, polykarbonát nebo lamino, podle účelu použití"], ["Šířka", "do jedné strany max. 5 panelů, tedy max. 550 cm; spojením systémů až 1 100 cm bez sloupku, krajní panely jsou pak pevné"], ["Výška", "max. 300 cm"]] },
+        { h: "Bezrámové posuvné stěny", d: [["Uchycení", "zavěšené na stropě, strop musí být nosný"], ["Sestava", "1+1 až 1+3 posuvná skla za fixním sklem"], ["Sklo", "kalené ESG, čiré nebo matné"], ["Použití", "spíše optické dělení, nejsou určené pro odhlučnění; mezi skly je mezera"], ["Kolejnice", "bez spodní kolejnice (zavěšené), nebo se spodní kolejnicí 20 mm"]] },
+        { h: "Plastové lamelové shrnovací dveře", d: [["Kam se hodí", "do úzkých stavebních prostor, kde je důležitý co největší průchod a nehodí se stavební úpravy na klasické dveře"], ["Výroba", "z kvalitních plastů a komponentů na zakázku"]] }],
       faq: [{ q: "Potřebuji kvůli příčce stavební úpravy?", a: "Ne. Mobilní příčky oddělí místnosti v bytech, domech i komerčních objektech bez stavebních úprav.", z: W },
         { q: "Bude v průchodu práh?", a: "Kolejnici 17 mm lze zapustit do podlahy, takže průchod je bez prahu.", z: KAT + "Dělící stěny" },
         { q: "Jak dlouho stěny vydrží?", a: "Katalog uvádí životnost minimálně 20 let (předpokládaná až 50 let). Odolnost testovalo Centrum stavebního inženýrství.", z: KAT + "Dělící stěny" },
@@ -428,19 +442,27 @@ body{font-size:18px}
     "zaskleni/podlahy": { h: "Podlahy ThermoWood a WPC",
       co: "Terasové podlahy k hliníkovým konstrukcím a zasklení teras či pergol: tepelně upravené dřevo ThermoWood, nebo dřevoplastové WPC.",
       pro: "K zasklené terase, pergole nebo zimní zahradě.",
-      d: [], pod: "Podlahy zatím v realizacích zvlášť označené nemáme. Ukazujeme zasklené terasy ze stejné služby." },
+      d: [], pod: "Podlahy zatím v realizacích zvlášť označené nemáme. Ukazujeme zasklené terasy ze stejné služby.",
+      dop: [{ h: "ThermoWood", d: [["Materiál", "tepelně upravená finská borovice ThermoWood"], ["Výrobce", "Oy Lunawood Ltd., Iisalmi (střední Finsko); kvalitu kontroluje finská Asociace výrobců ThermoWood (TWA)"], ["Původ dřeva", "trvale udržitelně obhospodařované finské lesy, certifikace PEFC"], ["Životnost", "minimálně 30 let bez povrchové údržby, doloženo certifikátem KOMO nizozemské společnosti SKH a britským certifikátem BRE"]] },
+        { h: "Dřevoplast WPC: UPM ProFi Deck", d: [["Použití", "terasa na zahradě nebo na střeše, zahradní cestička, molo, dřevěné lávky"], ["Údržba", "trvanlivý systém, snadno se udržuje a nevyžaduje žádná další opatření pro údržbu"]] }],
+      faq: [{ q: "Jak dlouho vydrží podlaha ThermoWood?", a: "Materiál ThermoWood vydrží minimálně 30 let bez povrchové údržby. Dokládá to certifikát KOMO nizozemské společnosti SKH a britský certifikát BRE.", z: W },
+        { q: "Odkud dřevo ThermoWood pochází?", a: "Je to finská borovice z trvale udržitelně obhospodařovaných lesů s certifikací PEFC. Vyrábí ho Oy Lunawood Ltd. v Iisalmi ve středním Finsku.", z: W },
+        { q: "Potřebuje podlaha WPC údržbu?", a: "Terasový systém UPM ProFi Deck je trvanlivý, snadno se udržuje a nevyžaduje žádná další opatření pro údržbu.", z: W }] },
 
     "pergola/sklo": { h: "Pergoly se skleněnou střechou",
       co: "Hliníková pergola se skrytým žlabem a střechou z lepeného bezpečnostního skla Connex 3.3.2. Bez typizovaných rozměrů.",
       pro: "Pro terasu s čistým výhledem na oblohu. Skleněná střecha je těžší, statiku je potřeba připravit.",
       cena: ["rozměry", "sněhová oblast", "boční zasklení", "stínění"],
       m: 1, d: ["17692"],
+      dop: [{ h: "Krokve", d: [["Rozteč krokví", "cca 750 mm pro sklo Connex 3.3.2"]] }],
       faq: ["pergola.2", "pergola.3", "pergola.0", "pergola.4", "pergola.1"] },
     "pergola/polykarbonat": { h: "Pergoly s polykarbonátovou střechou",
       co: "Hliníková pergola se střechou z polykarbonátu LEXAN 16 mm v čirém, mléčném nebo bronzovém provedení.",
       pro: "Pro lehčí zastřešení terasy. Jde i klasická pergola s přesahem střechy ke staršímu domu.",
       cena: ["rozměry", "typ polykarbonátu (čirý, mléčný, bronzový)"],
       m: 1, d: ["23329", "17454"],
+      dop: [{ h: "Střecha z polykarbonátu", d: [["Materiál", "polykarbonát LEXAN, pouze v síle 16 mm kvůli tuhosti a pevnosti pro sněhovou pokrývku"], ["Provedení", "čiré, mléčné nebo bronzové"], ["Komůrky", "systémové ukončení komůrek pro dlouhou životnost a pěkný vzhled"], ["UV ochrana", "oboustranná, proti stárnutí"]] },
+        { h: "Konstrukce", d: [["Stojiny", "profily 50 × 50 mm, 100 × 50 mm nebo 100 × 100 mm"], ["Rozteč krokví", "max. 1 050 mm"], ["Barvy", "bílá nebo eloxovaný hliník, na zakázku nalakujeme do libovolné barvy RAL"], ["Okap", "pergolu lze opatřit systémem plastového okapu"]] }],
       faq: ["zahrada.4", "pergola.3", "pergola.2", "pergola.1"] },
     "pergola/bioklima": { h: "Lamelové bioklimatické pergoly",
       co: "Lamelová pergola Panorama 2.0: lamely natáčené motorem až o 170°, modul až 645 × 470 cm, sněhová zátěž až 250 kg/m².",
@@ -455,7 +477,7 @@ body{font-size:18px}
       pro: "Pro auto pod střechou u domu. Na střechu lze osadit fotovoltaické panely.",
       cena: ["počet stání", "střecha", "fotovoltaické panely"],
       m: 1, d: ["23329", "17692"], pod: "Carport zatím v realizacích nemáme. Ukazujeme pergoly se skrytým žlabem, ze kterých systém carportu vychází.",
-      par: [["Konstrukce", "systém pergol se skrytým žlabem"], ["Počet stání", "pro jedno i více aut"], ["Fotovoltaika", "lze osadit fotovoltaické panely"], ["Statika", "výpočet nosnosti je součástí"]],
+      par: [["Konstrukce", "systém pergol se skrytým žlabem"], ["Počet stání", "pro jedno i více aut"], ["Fotovoltaika", "lze osadit fotovoltaické panely"], ["Statika", "výpočet nosnosti je součástí"], ["Sklon střechy", "minimálně 4°"]],
       faq: [{ q: "Můžu na carport dát fotovoltaiku?", a: "Ano, carport lze osadit fotovoltaickými panely. Výpočet nosnosti je součástí zakázky.", z: W },
         { q: "Jde carport postavit i s lamelovou střechou?", a: "Lamelová pergola Panorama 2.0 má variantu s pevnou střechou z kompozitního materiálu, například pro parkovací stání.", z: KAT + "Panorama 2.0" },
         { q: "Jak carport uzavřít z boku?", a: "Ke carportům se dodávají boční posuvné lamelové panely Patio Living Tilt.", z: KAT + "Patio Living Tilt" },
@@ -463,11 +485,11 @@ body{font-size:18px}
     "pergola/vytahovaci": { h: "Pergoly s vytahovací střechou",
       co: "Pergola s motorem posuvnými panely střechy, které umožňují postupné odvětrání prostoru.",
       pro: "Pro terasu, kde chcete střechu podle počasí částečně otevřít.",
-      cena: ["rozměr", "krytina (lepené sklo, izolační dvojsklo, nebo polykarbonát)"],
+      cena: ["rozměr", "krytina (lepené sklo 4.4.2, izolační dvojsklo, nebo polykarbonát 16 mm)"],
       m: 1, d: ["17692", "23329"], pod: "Pergolu s vytahovací střechou zatím v realizacích nemáme. Ukazujeme pergoly se skleněnou a polykarbonátovou střechou.",
-      par: [["Pohyb střechy", "posuvné panely s motorem"], ["Krytina", "lepené sklo, izolační dvojsklo nebo polykarbonát"]],
+      par: [["Pohyb střechy", "posuvné panely s motorem, bez ložisek, takže odpadá průběžná údržba"], ["Krytina", "bezpečnostní lepené sklo 4.4.2, izolační dvojsklo 16 mm nebo dutinkový polykarbonát 16 mm"], ["Odvodnění", "odvodňovací systém o průměru 80 mm odvádí vodu ke sloupům"], ["Osvětlení", "možnost LED světla v nosnících"], ["Montáž panelů", "ze stropu, uvnitř samotného systému"]],
       faq: [{ q: "Jak se střecha otevírá?", a: "Panely střechy posouvá motor, takže prostor jde odvětrávat postupně.", z: W },
-        { q: "Z čeho může být střecha?", a: "Z lepeného skla, izolačního dvojskla nebo polykarbonátu.", z: W },
+        { q: "Z čeho může být střecha?", a: "Z bezpečnostního lepeného skla 4.4.2, izolačního dvojskla 16 mm nebo dutinkového polykarbonátu 16 mm.", z: W },
         "pergola.1"] },
     "pergola/latkova": { h: "Pergoly s látkovou střechou",
       co: "Hliníková pergola se zastíněním z markýzové látky, kterou jde úplně odsunout. Například pergola ZEN nebo Veranda Box.",
@@ -488,6 +510,7 @@ body{font-size:18px}
       pro: "Pro zimní zahrady a prosklené pergoly, které se v létě přehřívají.",
       cena: ["typ markýzy", "šířka a výsuv", "automatika"],
       d: ["23293", "21454"], pod: "Střešní markýzu zatím v realizacích nemáme. Ukazujeme zimní zahrady se stíněním pod střechou.",
+      dop: [{ h: "Markýzová látka", d: [["Materiál", "u většiny typů 100% akrylová markýzová látka z akrylových vláken"], ["Gramáž", "290 g/m²"], ["Vlastnosti", "UV ochrana a „chladivý efekt“"]] }],
       faq: ["stineni.1", { q: "Jak velkou plochu markýza zastíní?", a: "Ancona až 600 × 450 cm, Capri šířka až 700 cm (ve dvou modulech 1 200 cm) a výsuv až 600 cm, Portofino 600 nebo 1 200 × 500 cm.", z: KAT + "Ancona, Capri, Portofino" },
         { q: "Jak se markýza ovládá?", a: "Motorem Somfy iO s dálkovým ovládáním. Za příplatek jde doplnit automatiku na počasí a aplikaci Tahoma.", z: KAT + "Ancona, Capri, Portofino" },
         "stineni.3"] },
@@ -495,12 +518,18 @@ body{font-size:18px}
       co: "Vnitřní i venkovní stínění střešních oken Velux: žaluzie, rolety, plissé, sítě proti hmyzu a další.",
       pro: "Pro podkrovní místnosti se střešními okny Velux.",
       d: [], pod: "Stínění oken Velux zatím v realizacích nemáme. Ukazujeme stavby se stíněním ze stejné služby.",
-      par: [["Sortiment", "žaluzie, rolety, plissé, sítě proti hmyzu"], ["Umístění", "vnitřní i venkovní stínění"]] },
+      par: [["Sortiment", "žaluzie, rolety, plissé, sítě proti hmyzu"], ["Umístění", "vnitřní i venkovní stínění"]],
+      dop: [{ h: "Sortiment Velux", d: [["Vnitřní rolety", "zatemňující, kombinovaná, dvojitě plisovaná, zastiňovací a plisovaná roleta"], ["Žaluzie", "lamelová žaluzie"], ["Venkovní", "venkovní markýza, lehká venkovní roleta, venkovní roleta; montujeme i venkovní rolety se solárním napájením"], ["Další", "síť proti hmyzu"]] },
+        { h: "Jak objednat", d: [["Rozměry", "doplňky Velux se neobjednávají podle rozměrů, ale podle kódu okna, nic tedy nemusíte měřit"], ["Co poslat", "kódy oken: pošlete je, nebo je vezměte s sebou do showroomu"], ["Jiná střešní okna", "kompatibilní rolety, žaluzie a plissé i pro okna Fakro, Roto, Dobroplast, Prima Fenestra, Zíma, Langer, Rooflite a Okpol"]] }],
+      faq: [{ q: "Musím střešní okno měřit?", a: "Ne. Doplňky Velux se neobjednávají podle rozměrů, ale podle kódu okna. Kódy oken nám pošlete, nebo je vezměte s sebou do showroomu.", z: W },
+        { q: "Máte stínění i pro jiná střešní okna než Velux?", a: "Ano, kompatibilní rolety, žaluzie a plissé i pro okna Fakro, Roto, Dobroplast, Prima Fenestra, Zíma, Langer, Rooflite a Okpol.", z: W },
+        { q: "Jde venkovní roleta i bez kabelu?", a: "Ano, montujeme i venkovní rolety se solárním napájením.", z: W }] },
     "stineni/site": { h: "Sítě proti hmyzu",
       co: "Rolovací sítě, sítě s panty a plissé sítě do oken i dveří, v barvách podle vzorníku RAL.",
       pro: "Do oken a dveří. Plissé se hodí tam, kde je málo místa.",
       d: [], pod: "Sítě proti hmyzu zatím v realizacích nemáme. Ukazujeme stavby se stíněním ze stejné služby.",
       par: [["Typy", "rolovací, s panty, plissé"], ["Použití", "okna i dveře"], ["Barvy", "podle vzorníku RAL"], ["Demontáž", "snadná"]],
+      dop: [{ h: "Sítě do oken", d: [["Moderní okna", "snadno demontovatelné sítě"], ["Starší okna", "sítě s pružinovými kolíky, případně obrtlíky, které vyžadují vrtání do okna"]] }],
       faq: [{ q: "Jaké sítě proti hmyzu dodáváte?", a: "Rolovací, s panty a plissé, do oken i dveří. Všechny jsou snadno demontovatelné.", z: W },
         { q: "Co když je u dveří málo místa?", a: "Tam se hodí plissé síť.", z: W },
         { q: "Jde síť sladit s barvou oken?", a: "Ano, sítě jsou v barvách podle vzorníku RAL.", z: W }] },
@@ -515,7 +544,8 @@ body{font-size:18px}
       co: "Venkovní žaluzie a rolety na kliku, provázek nebo s motorem. Doplnit lze automatické řízení podle větru.",
       pro: "Proti ostrému slunci i pro soukromí. Realizace pouze v Jižních Čechách.",
       hc: "Stavba s roletami", d: ["25483", "17392", "17332"], pod: "U těchto staveb jsme montovali rolety, jejich typ ale v popisu realizace uvedený není.",
-      faq: ["stineni.0", "stineni.3", "stineni.5"] },
+      dop: [{ h: "Náš tip: City Screen", d: [["Co to je", "svislá venkovní kazetová roletka do pergol a před okna bytů a rodinných domů"], ["K čemu", "levné řešení pro snížení teploty v zavřených místnostech nebo ochrana proti slunci v pergole"], ["Mechanismus", "pružinový, montáž i obsluha je velmi jednoduchá"], ["Maximální rozměr", "250 × 250 cm"], ["Vlastní montáž", "rolety prodáváme i pro vlastní montáž"]] }],
+      faq: ["stineni.0", { q: "Prodáváte rolety i pro vlastní montáž?", a: "Ano, svislou kazetovou roletku City Screen prodáváme i pro vlastní montáž. Má pružinový mechanismus a maximální rozměr 250 × 250 cm.", z: W }, "stineni.3", "stineni.5"] },
     "stineni/vnitrni": { h: "Vnitřní stínění",
       co: "Hliníkové a dřevěné žaluzie, rolety, duo rolety, plissé a japonské stěny.",
       pro: "Do domu, bytu, pergoly i zimní zahrady. Realizace pouze v Jižních Čechách.",
@@ -557,9 +587,25 @@ body{font-size:18px}
   const web = (T.par ? [{ h: H1, d: T.par }] : []).concat(rows(ROW[key] || []));
   const grid = g => `<div class="par">${g.map(s => `<section><h3>${esc(s.h || s.n)}</h3><dl>${(s.d || s.par).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>${s.vyhody && s.vyhody.length ? `<ul class="vyh">${s.vyhody.map(v => `<li>${esc(v)}</li>`).join("")}</ul>` : ""}</section>`).join("")}</div>`;
   const zdroj = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
-  const parHtml = KAT26
-    ? `<p class="sub">${esc(KAT26.uvod)}</p>${grid(KAT26.systemy)}<p class="src">Podle katalogu Karásek 2026 (${esc(KAT26.zdroj.join(", "))}). Rozměry a provedení upřesníme při zaměření.</p>`
-    : web.length ? `${grid(web)}<p class="src">Údaje z popisu na ${zdroj(p.url, "karasek.cz")}. U konkrétní stavby se rozměry a provedení řídí zaměřením.</p>` : "";
+  /* T.dop = doplněk z popisu na karasek.cz (05-realizace/2026-11-30-obsah/MEZERY-STRANKY.md, M1–M29, jen doslovná fakta; 1. 12. 2026) */
+  const DOP = T.dop || [];
+  /* katalogy ke stažení k typu (ke-stazeni-data.js; přiřazení podle bloků „Ke stažení“ na stránkách karasek.cz) */
+  const KD = { "zahrada/celorocni": ["Patio Living Therm"], "zaskleni/izolacni": ["Patio Living Therm", "Doplňky k zasklení"],
+    "zaskleni/ramove": ["Rámový systém Plus a Combi", "Rámový systém Patio Living Strong", "Doplňky k zasklení"],
+    "zaskleni/bezramove": ["Patio Living Move 3.0", "Posuvný systém Patio Living Move", "Výklopný Patio Living Pure", "Doplňky k zasklení"],
+    "zaskleni/lamelove": ["Patio Living Tilt"], "pergola/latkova": ["Pergola ZEN"],
+    "stineni/markyzy-zz": ["Markýza pro ZZ a Pergolu Ancona", "Markýza pro ZZ Capri", "Markýza pro ZZ a pergolu Portofino", "Veranda Box pro zimní zahrady", "Stobag Arnex", "Stobag Targa PS6000", "Stobag Airomatic PS4000"],
+    "stineni/markyzy": ["Aresbox", "Arkobox", "Rimini Plus", "Sirius", "Stobag markýzy", "Sattler látky"],
+    "stineni/baldachyn": ["Baldachýnové zastínění", "Pergola ZEN"], "stineni/screen": ["Karásek Screenové rolety", "Screen ZIP"],
+    "stineni/zaluzie": ["City Screen Karásek", "Prospekt venkovni zaluzie CZ", "Predokenni rolety", "Predokenni rolety nastroj pro usporu enerie", "Karásek Screenové rolety", "Screen ZIP"] };
+  const KS = window.KRkestazeni || [], KN = window.KRkestazeniNazev || {};
+  const vel = kb => kb >= 1000 ? (kb / 1024).toFixed(1).replace(".", ",") + "&nbsp;MB" : kb + "&nbsp;kB";
+  const nfc = t => String(t).normalize("NFC"); /* některé názvy v datech jsou v NFD */
+  const dl = (KD[key] || []).map(n => KS.find(x => nfc(x[0]) === nfc(n))).filter(Boolean);
+  const dlHtml = dl.length ? `<div class="kd-dl"><h3>Katalogy ke stažení</h3><ul>${dl.map(([n, f, kb]) => `<li><a href="${esc(/^https?:/.test(f) ? f : "../" + f)}" target="_blank" rel="noopener">${esc(nfc(KN[n] || n))}</a><span>${/^https?:/.test(f) ? "na karasek.cz" : "PDF"}, ${vel(kb)}</span></li>`).join("")}</ul><p class="src"><a href="ke-stazeni.html">Všechny dokumenty ke stažení</a></p></div>` : "";
+  const parHtml = (KAT26
+    ? `<p class="sub">${esc(KAT26.uvod)}</p>${grid(KAT26.systemy)}<p class="src">Podle katalogu Karásek 2026 (${esc(KAT26.zdroj.join(", "))}). Rozměry a provedení upřesníme při zaměření.</p>` + (DOP.length ? `${grid(DOP)}<p class="src">Doplněno podle popisu na ${zdroj(p.url, "karasek.cz")}.</p>` : "")
+    : web.length || DOP.length ? `${grid(web.concat(DOP))}<p class="src">Údaje z popisu na ${zdroj(p.url, "karasek.cz")}. U konkrétní stavby se rozměry a provedení řídí zaměřením.</p>` : "") + dlHtml;
 
   /* video jen tam, kde k typu patří (ID z BRIEF.md) */
   const VID = { "zahrada/celorocni": ["CDzwiIPHD5s", "Patio Living Therm: celoroční zimní zahrada", "../assets/video/video-therm-zimni-zahrada.jpg", "Rostislav Karásek ve video prohlídce temperované zimní zahrady Patio Living Therm."],
@@ -598,7 +644,7 @@ ${t.f ? `<figure class="tm-f"><img src="../assets/foto/${t.f[0]}.jpg" alt="${esc
 
   /* hero (design-eye 28. 11.): fotka jen když ukazuje daný výrobek. T.hf = vlastní fotka [soubor, popisek, š, v, odkaz],
      T.hc = popisek u stavby, kde výrobek opravdu je; jinak u typů bez realizace (pod) panel s parametry místo cizí stavby */
-  const panPar = (T.par || (KAT26 && KAT26.systemy[0].par) || (web[0] && web[0].d) || []).slice(0, 4);
+  const panPar = (T.par || (KAT26 && KAT26.systemy[0].par) || (web[0] && web[0].d) || (DOP[0] && DOP[0].d) || []).slice(0, 4);
   const nO = KR.filter({ typ: o }).length;
   let heroHtml = "";
   if (T.hf) {

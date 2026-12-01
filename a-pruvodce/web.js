@@ -258,7 +258,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
   <div><img src="../assets/logo-bila.svg?v=20261126" alt="Karásek" width="112" height="56" loading="lazy" decoding="async"><p>Karásek s.r.o.<br><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a><br>Showroom Po–Pá 8–16<br><a href="tel:+420777727328">+420&nbsp;777&nbsp;727&nbsp;328</a><br>IČO 25164589</p></div>
   <div class="fs"><h3>Služby</h3><ul>${SL.map(([k, n]) => li(`kategorie.html?oblast=${k}`, n)).join("")}${li("sluzby.html", "Všechny služby", ' class="all"')}</ul>
     <h3>Regiony</h3><ul>${REG.map(([k, n]) => li(`region.html?r=${k}`, n)).join("")}</ul></div>
-  <div><h3>Realizace</h3><ul>${li("realizace.html", "Hotové stavby")}${li(P.recenze, "Recenze")}${li(P.videa, "Videa")}</ul>
+  <div><h3>Realizace</h3><ul>${li("realizace.html", "Hotové stavby")}${li(P.recenze, "Recenze")}${li(P.videa, "Videa")}${li("ke-stazeni.html", "Ke stažení")}</ul>
     <h3>Jak vybrat</h3><ul>${li("radce.html", "Jak vybrat a na co myslet")}</ul></div>
   <div><h3>O firmě</h3><ul>${li(P.onas, "O nás")}${li(P.postup, "Jak to probíhá")}${li(P.showroom, "Showroom")}${li(P.kontakt, "Kontakt")}${li("poptavka.html", "Nezávazná poptávka")}</ul></div>
   <div><h3>Právní informace</h3><ul>${li("ochrana-osobnich-udaju.html", "Ochrana osobních údajů")}${li("cookies.html", "Cookies")}</ul></div>
@@ -545,7 +545,7 @@ a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{
   /* Kde montujeme (spec 1.9): jeden řádek se špendlíkem; typy jen pro Jižní Čechy podle spec, ostatní celá ČR */
   const JEN_JC = ["markyzy", "zaluzie", "vnitrni"];
   const PIN = `<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="flex:none;vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>`;
-  window.KRkde = (oblast, typ) => `<span class="kde">${PIN}${JEN_JC.includes(typ) ? "Tento typ montujeme jen v Jižních Čechách." : "Montujeme po celé České republice. Showroom máme v Českých Budějovicích."}</span>`;
+  window.KRkde = (oblast, typ) => `<span class="kde">${PIN}${JEN_JC.includes(typ) ? "Tento typ montujeme jen v Jižních Čechách." : "Montujeme po celé České republice, máme zkušenosti i s realizacemi na Slovensku a v Rakousku. Showroom máme v Českých Budějovicích."}</span>`;
   window.KRkdy = kdy;
 
   document.addEventListener("click", e => {
@@ -562,7 +562,7 @@ a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{
      Cesta podle data-page, data-oblast a parametrů o/p (produkt), id (stavba), r (region); vyplní každé nav.crumbs na stránce,
      stránka bez něj dostane nové nahoře v main. Spouští se po skriptech stránky (DOMContentLoaded). JSON-LD zatím ne. */
   const STR = { realizace: "Realizace", radce: "Jak vybrat", postup: "Jak to probíhá", showroom: "Showroom", onas: "O nás", kontakt: "Kontakt",
-    poptavka: "Nezávazná poptávka", videa: "Videa", recenze: "Recenze", sluzby: "Služby", gdpr: "Ochrana osobních údajů", cookies: "Cookies", nenalezeno: "Stránka nenalezena" };
+    poptavka: "Nezávazná poptávka", videa: "Videa", kestazeni: "Ke stažení", recenze: "Recenze", sluzby: "Služby", gdpr: "Ochrana osobních údajů", cookies: "Cookies", nenalezeno: "Stránka nenalezena" };
   const NAZ = Object.fromEntries(SL.map(([k, n]) => [k, n]));
   const cesta = () => {
     const q = new URLSearchParams(location.search), T = [["index.html", "Úvod"]];
