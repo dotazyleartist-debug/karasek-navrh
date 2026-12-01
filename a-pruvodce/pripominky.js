@@ -1,13 +1,14 @@
 /* Vrstva připomínek k návrhu webu Karásek (jen prototyp na GitHub Pages, do WordPressu nepatří).
-   Klient otevře odkaz s ?pripominky=KLÍČ, klíč se uloží v prohlížeči a tlačítko „Připomínky“ se pak ukáže na každé stránce.
-   ?pripominky=vypnout tlačítko zase schová. Bez CFG.api běží ukázkový režim (ukládá jen do tohoto prohlížeče).
+   Tlačítko „Poznámky“ je vidět na každé stránce návrhu; klíč (CFG.klic) posílá skript sám a chrání jen zápis do tabulky.
+   ?pripominky=vypnout tlačítko v tomto prohlížeči schová, ?pripominky=zapnout vrátí. Bez CFG.api běží ukázkový režim (ukládá jen do tohoto prohlížeče).
    Úložiště: Google tabulka + Apps Script (05-realizace/2026-12-01-pripominky/Code.gs). Cizí logiku webu nemění. */
 (function () {
   "use strict";
   var CFG = {
-    api: "", // URL webové aplikace Apps Script (…/exec); prázdné = ukázkový režim
+    api: "https://script.google.com/macros/s/AKfycbw3NcRRKRpVHUs3v_VdGVikEipfzWhBU98VKBqE0mPO9jiULmBUIemxmjDMvOuNzoe48Q/exec", // URL webové aplikace Apps Script (…/exec); prázdné = ukázkový režim
+    klic: "l97xh1ubvlqg", // musí sedět s KLIC v Code.gs; posílá se sám, nikdo ho nemusí znát
     snimekLib: "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
-    verze: "20261201d"
+    verze: "20261201g"
   };
   /* jen pro místní test: napodobený Apps Script na 127.0.0.1 (na Pages se nikdy nepoužije) */
   try { var apiTest = localStorage.getItem("kr-pripominky-api"); if (apiTest && /^http:\/\/127\.0\.0\.1:\d+\//.test(apiTest) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) CFG.api = apiTest; } catch (e) {}
@@ -24,18 +25,22 @@
   function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
 
   /* klíč z URL → prohlížeč; parametr z adresy uklidíme, ostatní parametry (id stavby…) zůstanou */
+  /* tlačítko je vidět vždy; klíč z konfigurace jen chrání zápis. ?pripominky=vypnout ho v tomto prohlížeči schová, ?pripominky=zapnout vrátí */
   var klic = lsGet(LS_KLIC);
+  if (klic === "-") klic = null; else if (!klic) klic = CFG.klic;
   var qs = new URLSearchParams(location.search);
   if (qs.has("pripominky")) {
     var v = (qs.get("pripominky") || "").trim();
-    if (!v || v === "vypnout") { lsSet(LS_KLIC, null); klic = null; } else { lsSet(LS_KLIC, v); klic = v; }
+    if (v === "vypnout") { lsSet(LS_KLIC, "-"); klic = null; }
+    else if (!v || v === "zapnout") { lsSet(LS_KLIC, null); klic = CFG.klic; }
+    else { lsSet(LS_KLIC, v); klic = v; }
     qs.delete("pripominky");
     var zbytek = qs.toString();
     try { history.replaceState(history.state, "", location.pathname + (zbytek ? "?" + zbytek : "") + location.hash); } catch (e) {}
   }
   if (!klic) {
     var bezKlice = document.getElementById("krp-prehled");
-    if (bezKlice) bezKlice.innerHTML = '<p class="krp-prazdne">Přehled poznámek se ukáže, když otevřete odkaz z e-mailu (je v něm klíč). Stačí jednou, prohlížeč si ho zapamatuje.</p>';
+    if (bezKlice) bezKlice.innerHTML = '<p class="krp-prazdne">Poznámky jsou v tomto prohlížeči vypnuté. Zapnete je odkazem s ?pripominky=zapnout na konci adresy.</p>';
     return;
   }
 
@@ -172,8 +177,13 @@
     return fetch(CFG.api + "?k=" + encodeURIComponent(klic) + "&_=" + Date.now(), { method: "GET", credentials: "omit" })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (!d || !d.ok) throw new Error(d && d.chyba === "klic" ? "Odkaz s klíčem neplatí. Otevřete prosím odkaz z e-mailu znovu." : "Poznámky se nepodařilo načíst.");
-        polozky = d.items || []; nacteno = true; chybaNacteni = ""; return polozky;
+        if (!d || !d.ok) throw new Error(d && d.chyba === "klic" ? "Poznámky teď nejdou uložit (neplatný klíč). Dejte prosím vědět Markovi." : "Poznámky se nepodařilo načíst.");
+        polozky = (d.items || []).map(function (i) { // „#ERROR!“ apod. v buňce → stránka ze zálohy v geo
+          var g = geoZ(i);
+          if (!/^[\w\-%]+\.html/.test(String(i.stranka || "")) && g && g.s) i.stranka = g.s;
+          return i;
+        });
+        nacteno = true; chybaNacteni = ""; return polozky;
       })
       .catch(function (e) { chybaNacteni = e && e.message && e.message.indexOf("Odkaz") === 0 ? e.message : "Poznámky se teď nepodařilo načíst. Zkuste to prosím za chvíli."; nacteno = true; return polozky; });
   }
@@ -286,6 +296,11 @@
         ' <button type="button" data-a="obnovit"' + (nacitam ? " disabled" : "") + ">Obnovit</button></p></div>";
       if (chybaNacteni) html += '<p class="krp-p-chyba" role="alert">' + esc(chybaNacteni) + ' <button type="button" data-a="obnovit">Zkusit znovu</button></p>';
       if (!CFG.api) html += '<p class="krp-ukazka">Ukázkový režim: vidíte jen poznámky uložené v tomto prohlížeči.</p>';
+      if (list.length) {
+        var hot = list.filter(function (i) { return stavKlic(i.stav) === "hotovo"; }).length;
+        html += '<p class="krp-p-souhrn">Opraveno <b>' + hot + "</b> z <b>" + list.length + "</b> poznámek" +
+          '<span class="krp-p-pruh" aria-hidden="true"><i style="width:' + Math.round(hot / list.length * 100) + '%"></i></span></p>';
+      }
       var vyber = list.filter(function (i) { return vyhovuje(i, filtr); });
       if (!vyber.length && !chybaNacteni && cas) {
         html += '<p class="krp-p-prazdne">' + (filtr === "hotovo" ? "Zatím není nic opravené." : filtr === "ceka" && list.length ? "Všechno je opravené." :
@@ -296,13 +311,16 @@
         var stavTxt = k === "hotovo" ? "✓ Opraveno" + (i.hotovo ? " " + datum(i.hotovo) : "") : s.znak + " " + (k === "nove" ? "Čeká na opravu" : s.nazev);
         var misto = String(i.prvek || "").replace(/^celá stránka$/, "Poznámka k celé stránce");
         return '<li class="krp-p-karta krp-p-' + k + '">' +
-          '<div class="krp-p-top"><span class="krp-c ' + s.tr + '" aria-label="Poznámka číslo ' + esc(i.c) + '">' + esc(i.c) + "</span>" +
+          '<div class="krp-p-top"><span class="krp-p-box" role="img" aria-label="' + (k === "hotovo" ? "Zaškrtnuto: opraveno" : "Nezaškrtnuto: zatím neopraveno") + '">' + (k === "hotovo" ? "✓" : "") + "</span>" +
+          '<span class="krp-c ' + s.tr + '" aria-label="Poznámka číslo ' + esc(i.c) + '">' + esc(i.c) + "</span>" +
           '<span class="krp-stav ' + s.tr + '">' + esc(stavTxt) + "</span></div>" +
+          '<p class="krp-p-data"><span>Zadáno <b>' + esc(datum(i.datum) || "–") + "</b></span><span>Opraveno dne <b>" +
+          (k === "hotovo" ? esc(datum(i.hotovo) || "–") : "zatím ne") + "</b></span></p>" +
           '<p class="krp-p-text">' + esc(i.text) + "</p>" +
           (i.poznamka ? '<p class="krp-odpoved"><b>Odpověď:</b> ' + esc(i.poznamka) + "</p>" : "") +
           '<p class="krp-p-kde"><a href="' + esc(i.stranka || "index.html") + "#pripominka-" + esc(i.c) + '">' + esc(nazevStranky(i.stranka, i)) + " – ukázat na stránce →</a></p>" +
           (misto ? '<p class="krp-p-misto">' + esc(misto) + "</p>" : "") +
-          '<p class="krp-meta">' + esc(i.kdo || "") + (i.kdo ? " · " : "") + esc(datum(i.datum)) + zarizeni(i) + "</p></li>";
+          '<p class="krp-meta">' + (i.kdo ? "Napsal(a) " + esc(i.kdo) : "") + zarizeni(i).replace(/^ · /, i.kdo ? " · " : "") + "</p></li>";
       }).join("") + "</ul>";
       var fokus = document.activeElement && prehled.contains(document.activeElement) ? document.activeElement.getAttribute("data-f") || document.activeElement.getAttribute("data-a") : null;
       prehled.innerHTML = html;
@@ -414,6 +432,14 @@
     return [Math.min(Math.max(x, 0), maxX), Math.max(y, 0)];
   }
   function znacka(i) { return (stavKlic(i.stav) === "hotovo" ? "✓" : "") + i.c; }
+  function popisek(uzel, i, s, x) { // štítek vedle značky: stav + začátek textu (celý text je v panelu)
+    var t = String(i.text || "").replace(/\s+/g, " ").trim(), k = stavKlic(i.stav);
+    if (t.length > 70) t = t.slice(0, 68).replace(/\s+\S*$/, "") + "…";
+    var sp = el("span", { class: "krp-popisek" + (k === "hotovo" ? " krp-popisek-hotovo" : ""), "aria-hidden": "true" });
+    sp.innerHTML = '<i style="color:' + s.barva + '">' + s.znak + " " + esc(k === "hotovo" ? "Opraveno" : s.nazev) + "</i> " + esc(t);
+    if (x > document.documentElement.clientWidth - (window.innerWidth > 820 ? 250 : 175)) uzel.classList.add("krp-vlevo");
+    uzel.appendChild(sp);
+  }
   var koncept = null; // rozdělaná značka (červená)
   function vykreslitZnacky() {
     vrstva.innerHTML = "";
@@ -426,6 +452,7 @@
       if (g.t === "pin") {
         var q = omezit(pts[0][0], pts[0][1]);
         var p = pinUzel(q[0], q[1], s.barva, znacka(i), label); p.dataset.c = i.c; p.id = "krp-z-" + i.c;
+        popisek(p, i, s, q[0]);
         vrstva.appendChild(p);
       } else {
         var t = svgTvar(g.t, pts, s.barva);
@@ -434,6 +461,7 @@
         var q2 = omezit(cx, cy, 15);
         var n = el("button", { type: "button", class: "krp-cislo " + s.tr, "data-pripom": "", "aria-label": label, id: "krp-z-" + i.c }, esc(znacka(i)));
         n.dataset.c = i.c; n.style.left = q2[0] + "px"; n.style.top = q2[1] + "px"; n.style.background = s.barva;
+        popisek(n, i, s, q2[0]);
         vrstva.appendChild(n);
       }
     });
@@ -668,6 +696,7 @@
     odes.disabled = true; odes.textContent = "Odesílám…";
     var k = koncept;
     var geo = k.typ === "stránka" ? { t: "stránka", w: window.innerWidth, n: titulek() } : zakodovat(k.typ, k.pts, k.kotva);
+    geo.s = STRANKA; // záloha: sloupec Stránka v tabulce může obsahovat odkaz/vzorec místo názvu souboru
     var snimek = f.snimek.checked && snimekSlib ? snimekSlib : Promise.resolve(null);
     snimek.then(function (s) {
       return ulozit({ stranka: STRANKA, prvek: k.typ === "stránka" ? "celá stránka" : ({ pin: "Špendlík", "ovál": "Zakroužkováno", "obdélník": "Označená oblast", "čára": "Čára" }[k.typ] || k.typ) + ": " + popis(k.cil), text: text, kdo: kdo, geo: geo, snimek: s || "", sirka: window.innerWidth, prohlizec: navigator.userAgent.slice(0, 160) });
@@ -683,7 +712,7 @@
       var b = panel.querySelector('[data-a="misto"]'); if (b) b.focus();
     }).catch(function (err) {
       odes.disabled = false; odes.textContent = "Odeslat poznámku";
-      chyba.textContent = err && err.message === "klic" ? "Odkaz s klíčem neplatí. Otevřete prosím odkaz z e-mailu znovu." : "Poznámku se nepodařilo odeslat. Zkuste to prosím znovu, text zůstal vyplněný.";
+      chyba.textContent = err && err.message === "klic" ? "Poznámky teď nejdou uložit (neplatný klíč). Dejte prosím vědět Markovi." : "Poznámku se nepodařilo odeslat. Zkuste to prosím znovu, text zůstal vyplněný.";
       chyba.hidden = false;
     });
   }
