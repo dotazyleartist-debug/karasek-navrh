@@ -265,10 +265,9 @@ body[data-page="kategorie"] .pick .pt b{min-width:0;overflow-wrap:break-word;hyp
   body .ph-hero h1{font-size:40px}
   body .ph-hero .acts .btn{width:auto}
   body .ph-hero .ph-img.vl,body .ph-hero.pod .ph-img{order:0}
-  .prod,.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-  .pc{grid-template-columns:minmax(0,1fr)}
-  .pc .media{min-height:0;aspect-ratio:16/10}
-  .pc .body{padding:20px 20px 22px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .prod{grid-template-columns:minmax(0,1fr);gap:24px} /* K2: karty služeb na tabletu pod sebou */
+  .pc .body{padding:22px 24px 24px}
   .people{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .person:first-child{grid-column:auto}
   .person:first-child img{aspect-ratio:4/5}
