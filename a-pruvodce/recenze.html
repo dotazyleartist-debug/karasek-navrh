@@ -87,18 +87,19 @@ section.sec{padding:96px 0}
 .vq cite{display:block;margin-top:16px;font-style:normal;font-weight:700;font-size:17px;color:var(--muted)}
 .ch{margin-bottom:32px}
 .ch p{margin-top:8px;color:var(--muted)}
-.rv-g{columns:3 320px;column-gap:24px;margin:0;padding:0;list-style:none}
-.rv{position:relative;break-inside:avoid;margin:0 0 24px;background:#fff;border-radius:var(--r-card);padding:56px 28px 24px;box-shadow:0 0 0 1px var(--line),0 12px 32px rgba(15,20,24,.05);display:flex;flex-direction:column;gap:16px}
+.rv-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
+.rv{position:relative;margin:0;background:#fff;border-radius:var(--r-card);padding:56px 28px 24px;box-shadow:0 0 0 1px var(--line),0 12px 32px rgba(15,20,24,.05);display:flex;flex-direction:column;gap:16px}
 .rv::before{content:"\201C";position:absolute;left:24px;top:14px;font:700 76px/.8 var(--f);color:var(--ink);opacity:.16}
 .rv p{font-size:18px;line-height:1.55;font-weight:500;margin:0;white-space:pre-line}
 .rv.zk p{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 .rv-t{font-size:19px;line-height:1.35;margin:0}
-.rv .qa{display:flex;align-items:center;gap:12px;margin-top:4px}
+.rv .qa{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:4px}
 .rv .qa i{width:40px;height:40px;flex:none;border-radius:50%;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:16px;color:var(--ink)}
 .rv .qa b{font-size:16px;line-height:1.3}.rv .qa span{display:block;font-weight:600;font-size:14px;color:var(--muted)}
 .rv .lnk{min-height:48px;font-size:16px;align-self:flex-start;margin:-8px 0}
 .rv-v{display:flex;justify-content:center;margin-top:16px}
-@media (max-width:767px){.rv-g{columns:1}.rv{padding:52px 20px 20px;margin-bottom:16px}.rv p{font-size:17px}.rv-v .btn{width:100%}}
+@media (max-width:1023px){.rv-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.rv-g{grid-template-columns:minmax(0,1fr);gap:16px}.rv{padding:52px 20px 20px}.rv p{font-size:17px}.rv-v .btn{width:100%}}
 .qg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .q{position:relative;margin:0;background:#fff;border-radius:var(--r-card);padding:56px 28px 24px;box-shadow:0 0 0 1px var(--line),0 12px 32px rgba(15,20,24,.05);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 .qg .q::before{content:"\201C";position:absolute;left:24px;top:14px;font:700 76px/.8 var(--f);color:var(--ink);opacity:.16}
@@ -228,7 +229,7 @@ section.sec{padding:96px 0}
   const R = (window.KRrecenze || []).map((r, i) => [...r, i]).filter((r, i, A) => A.findIndex(x => x[2].trim() === r[2].trim()) === i), G = document.getElementById("rvG"), V = document.getElementById("rvV"); let n = 0;
   const dalsi = () => {
     /* od indexu 69 je v 1. poli nadpis ze starého webu, ne jméno: titulek karty, bez podpisu (O-OBS-2 čeká na Marka) */
-    R.slice(n, n + 9).forEach(([jm, , tx, zdroj, , i]) => { const nadpis = i >= 69;
+    R.slice(n, n + 9).sort((a, b) => Math.min(a[2].trim().length, 380) - Math.min(b[2].trim().length, 380)).forEach(([jm, , tx, zdroj, , i]) => { const nadpis = i >= 69;
       const li = document.createElement("li"); li.className = "rv" + (tx.length > 380 ? " zk" : "");
       li.innerHTML = (nadpis ? `<h3 class="rv-t">${esc(jm)}</h3>` : "") + `<p>${esc(tx.trim())}</p>` + (nadpis ? (zdroj ? `<div class="qa"><b><span>${esc(zdroj)}</span></b></div>` : "") : `<div class="qa"><i aria-hidden="true">${esc(jm.trim().charAt(0).toUpperCase())}</i><b>${esc(jm)}${zdroj ? `<span>${esc(zdroj)}</span>` : ""}</b></div>`) ;
       if (tx.length > 380) li.querySelector("p").insertAdjacentHTML("afterend", `<button type="button" class="lnk" aria-expanded="false">Číst celou recenzi</button>`);

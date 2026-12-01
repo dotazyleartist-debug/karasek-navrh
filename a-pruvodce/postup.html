@@ -83,34 +83,30 @@ section.sec{padding:96px 0}
 .pas img{width:72px;height:72px;border-radius:var(--r-btn);object-fit:cover;flex:none}
 .pas b{display:block;font-size:16px;font-weight:800;color:var(--modra,#0869eb)}
 .pas small{display:block;font-size:16px;font-weight:600;color:var(--muted)}
-/* kroky */
+/* kroky: svislá osa (kroužek s číslem + čára) a karta s fotkou přes celou výšku */
 .kroky{list-style:none;margin:0;padding:0}
-.krok{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;padding:48px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
-.krok:first-child{border-top:0}
-.krok:nth-child(even) .kf{order:2}
-.kf{margin:0}
-.kf img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r-card);background:var(--soft)}
-.kf figcaption{font-size:16px;line-height:1.5;color:var(--muted);margin-top:8px;font-weight:600}
-.kn{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--modra,#0869eb);color:#fff;font-size:22px;font-weight:800;margin-bottom:16px}
-.kt h2{font-size:26px;line-height:1.2}
+.krok{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 32px;padding:0 0 32px;scroll-margin-top:90px}
+.krok:last-child{padding-bottom:0}
+.krok::before{content:"";position:absolute;left:26px;top:28px;bottom:-28px;width:4px;border-radius:2px;background:var(--modra-200,#abcfff)}
+.krok:last-child::before{display:none}
+.kn{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--modra,#0869eb);color:#fff;font-size:24px;font-weight:800;box-shadow:0 0 0 8px #fff}
+.kk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 12px 32px rgba(15,20,24,.05)}
+.kf{position:relative;margin:0;aspect-ratio:3/2;background:var(--soft)}
+.kf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#krok-1 .kf img{object-position:50% 30%}
+#krok-4 .kf img{object-position:50% 22%}
+.kf figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.94);font-size:16px;line-height:1.4;color:var(--ink);font-weight:600}
+.kt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:36px 40px}
+.kt h2{font-size:30px;line-height:1.15}
 .kt .sh{margin-top:10px;max-width:56ch}
-.kt .vm{margin-top:16px;display:grid;gap:10px;max-width:56ch}
-.kt .vm b{font-weight:800}
-.kt .tag{display:inline-block;margin-top:16px;padding:8px 14px;border-radius:999px;background:var(--modra-50,#ebf4ff);font-weight:700;font-size:16px;line-height:1.4}
+.kt .vm{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.kt .vm p{padding:14px 16px;border-radius:12px;background:var(--modra-50,#ebf4ff);font-size:17px;line-height:1.5}
+.kt .vm b{display:block;font-weight:800}
+.kt .tag{display:inline-block;margin-top:16px;padding:8px 14px;border-radius:999px;background:var(--modra-100,#dcf0fa);font-weight:700;font-size:16px;line-height:1.4}
 .kt .tag a{text-underline-offset:4px}
 .kt .cit{margin:18px 0 0;padding:2px 0 2px 18px;border-left:4px solid var(--modra-200,#abcfff);max-width:56ch}
 .kt .cit p{font-size:18px}
 .kt .cit cite{display:block;font-style:normal;font-size:16px;font-weight:600;color:var(--muted)}
-/* časová osa */
-.osa-h{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between;margin-bottom:40px}
-.osa-h p{color:var(--muted);max-width:480px}
-.osa{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:3px solid var(--ink)}
-.osa li{position:relative;padding:28px 16px 0 0}
-.osa li::before{content:"";position:absolute;top:-11px;left:0;width:19px;height:19px;border-radius:50%;background:var(--modra,#0869eb);box-shadow:0 0 0 4px #fff}
-.osa h3{font-size:20px;line-height:1.25}
-.osa p{margin-top:6px;font-size:16px;line-height:1.5;color:var(--muted)}
-.osa-p{margin-top:32px;padding:20px 24px;border-radius:var(--r-card);background:var(--modra-50,#ebf4ff);max-width:820px}
-.osa-p b{font-weight:800}
 /* podmínky */
 .pod-h{margin-bottom:32px}
 .pod-h p{margin-top:8px;color:var(--muted)}
@@ -120,7 +116,9 @@ section.sec{padding:96px 0}
 .pod dd{margin:10px 0 0}
 /* dotazy */
 .faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
+.faq .kd{position:sticky;top:96px}
 .faq .kd-l{color:var(--muted);margin-top:12px;max-width:360px}
+.faq .kd-a{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:20px}
 .fq{border-top:2px solid var(--ink)}
 .fq details{border-bottom:1px solid var(--line)}
 .fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:64px;padding:12px 0;font-weight:700;font-size:20px;line-height:1.3}
@@ -139,9 +137,10 @@ section.sec{padding:96px 0}
 .dojed .kde svg{flex:none;width:22px;height:22px;margin-top:3px}
 @media (max-width:1100px){
   .pas{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .krok,.faq{gap:40px}
-  .osa{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:32px;border-top:0}
-  .osa li{border-top:3px solid var(--ink)}
+  .faq{gap:40px}
+  .kk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .kt{padding:28px}
+  .kt .vm{grid-template-columns:minmax(0,1fr)}
   .pod{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:820px){
@@ -152,20 +151,28 @@ section.sec{padding:96px 0}
   .pas img{display:none}
   .pas b{display:inline;margin-right:8px}
   .pas small{display:none}
-  .krok{grid-template-columns:minmax(0,1fr);gap:20px;padding:32px 0}
-  .krok:nth-child(even) .kf{order:0}
+  .krok{grid-template-columns:40px minmax(0,1fr);gap:0 14px;padding-bottom:24px}
+  .krok::before{left:18px;top:20px;bottom:-20px;width:3px}
+  .kn{width:40px;height:40px;font-size:18px;box-shadow:0 0 0 6px #fff}
+  .kk{grid-template-columns:minmax(0,1fr);border-radius:18px}
+  .kf{aspect-ratio:3/2}
+  .kt{padding:20px 18px 22px}
   .kt h2{font-size:24px}
-  .osa{grid-template-columns:minmax(0,1fr);row-gap:0;border-top:0;border-left:3px solid var(--ink);margin-left:8px}
-  .osa li{border-top:0;padding:0 0 24px 24px}
-  .osa li::before{top:4px;left:-12px}
-  .osa-p{padding:16px 18px}
+  .kt .tag{border-radius:14px}
   .pod>div{padding:20px}
   .pod dt{font-size:24px}
   .faq{grid-template-columns:minmax(0,1fr);gap:24px}
+  .faq .kd{position:static}
   .fq summary{font-size:18px}
   .dojed{grid-template-columns:minmax(0,1fr);border-radius:18px}
   .dojed figure{min-height:0;aspect-ratio:16/10}
   .dojed .tx{padding:24px 18px 28px}
+}
+@media (max-width:700px){
+  .kf{aspect-ratio:auto;position:static}
+  .kf img{position:static;aspect-ratio:4/3;height:auto}
+  #krok-1 .kf img,#krok-4 .kf img{object-position:50% 20%}
+  .kf figcaption{position:static;border-radius:0;background:var(--soft);padding:10px 18px}
 }
 </style>
 <link rel="stylesheet" href="vzhled.css?v=20261201s">
@@ -205,9 +212,11 @@ section.sec{padding:96px 0}
 <div class="wrap">
   <ol class="kroky">
     <li class="krok" id="krok-1">
-      <figure class="kf"><img decoding="async" src="../assets/lide/sauer.jpg" alt="Ing. Nick Sauer, obchodně-technický specialista" width="900" height="900" loading="lazy" style="object-position:50% 30%"><figcaption>Ing. Nick Sauer, obchodně-technický specialista</figcaption></figure>
+      <span class="kn" aria-hidden="true">1</span>
+      <div class="kk">
+      <figure class="kf"><img decoding="async" src="../assets/lide/sauer.jpg" alt="Ing. Nick Sauer, obchodně-technický specialista" width="900" height="900" loading="lazy"><figcaption>Ing. Nick Sauer, obchodně-technický specialista</figcaption></figure>
+
       <div class="kt">
-        <span class="kn" aria-hidden="true">1</span>
         <h2>Poptávka</h2>
         <p class="sh">Napíšete nebo zavoláte. Stačí fotka a přibližné rozměry.</p>
         <div class="vm">
@@ -217,14 +226,17 @@ section.sec{padding:96px 0}
         <span class="tag">Nabídka je nezávazná a zdarma</span>
         <blockquote class="cit"><p>„Firmu bych zvolil znovu.“</p><cite>Jakub Vaníček</cite></blockquote>
       </div>
+      </div>
     </li>
 
     <li class="krok" id="krok-2">
+      <span class="kn" aria-hidden="true">2</span>
+      <div class="kk">
       <figure class="kf"><img decoding="async" src="../assets/video/video-move-showroom.jpg" alt="Snímek z videa Patio Living Move 3.0, posuvné zasklení Karásek" width="1100" height="450" loading="lazy"><figcaption>Snímek z videa Patio Living Move 3.0.</figcaption></figure>
+
       <div class="kt">
-        <span class="kn" aria-hidden="true">2</span>
-        <h2>Schůzka ve showroomu (nepovinná)</h2>
-        <p class="sh">Kdo chce, prohlédne si systémy naživo v Českých Budějovicích. Jste-li z dálky, vzorky přivezeme na zaměření.</p>
+        <h2>Showroom</h2>
+        <p class="sh">Nepovinné. Kdo chce, prohlédne si systémy naživo v Českých Budějovicích. Jste-li z dálky, vzorky přivezeme na zaměření.</p>
         <div class="vm">
           <p><b>Vy:</b> přijedete se podívat a vyzkoušíte si, jak se posuvné zasklení otevírá a zavírá.</p>
           <p><b>My:</b> ukážeme vám systémy naživo a probereme vaše představy.</p>
@@ -232,80 +244,80 @@ section.sec{padding:96px 0}
         <span class="tag"><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5</a>, Po–Pá 8–16</span>
         <blockquote class="cit"><p>„Přestože jsme si vybrali výrobce, který sídlí 265 km od našeho domova, rozhodně toho nelitujeme.“</p><cite>Weidlichová</cite></blockquote>
       </div>
+      </div>
     </li>
 
     <li class="krok" id="krok-3">
+      <span class="kn" aria-hidden="true">3</span>
+      <div class="kk">
       <figure class="kf"><img decoding="async" src="../assets/foto/29555.jpg" alt="Nová sezónní zimní zahrada s hnědou hliníkovou konstrukcí a polykarbonátovou střechou" width="1400" height="1050" loading="lazy"><figcaption>Zimní zahradu jsme zaměřili laserem ještě přes původní dřevěnou pergolu.</figcaption></figure>
+
       <div class="kt">
-        <span class="kn" aria-hidden="true">3</span>
         <h2>Zaměření</h2>
         <p class="sh">Přijedeme k vám, zaměříme a navrhneme řešení přesně pro váš dům.</p>
         <div class="vm">
           <p><b>Vy:</b> domluvíte termín, zpřístupníte místo stavby a ukážete, co chcete zasklít nebo postavit.</p>
           <p><b>My:</b> přijedeme, vše přesně zaměříme a navrhneme řešení pro váš dům, konstrukci i kotvení.</p>
         </div>
+        <span class="tag">Termín montáže vám řekneme při zaměření</span>
+      </div>
       </div>
     </li>
 
     <li class="krok" id="krok-4">
-      <figure class="kf"><img decoding="async" src="../assets/lide/vkarasek.jpg" alt="Viktor Karásek, jednatel a obchodně-technický specialista" width="900" height="900" loading="lazy" style="object-position:50% 22%"><figcaption>Viktor Karásek, jednatel a obchodně-technický specialista</figcaption></figure>
+      <span class="kn" aria-hidden="true">4</span>
+      <div class="kk">
+      <figure class="kf"><img decoding="async" src="../assets/lide/vkarasek.jpg" alt="Viktor Karásek, jednatel a obchodně-technický specialista" width="900" height="900" loading="lazy"><figcaption>Viktor Karásek, jednatel a obchodně-technický specialista</figcaption></figure>
+
       <div class="kt">
-        <span class="kn" aria-hidden="true">4</span>
         <h2>Návrh a smlouva</h2>
         <p class="sh">Dostanete finální projekt a smlouvu s pevnou cenou.</p>
         <div class="vm">
           <p><b>Vy:</b> odsouhlasíte projekt, podepíšete smlouvu a složíte zálohu.</p>
           <p><b>My:</b> podle zaměření zpracujeme finální projekt. Do smlouvy napíšeme přesnou cenu, která se do konce nezmění.</p>
         </div>
-        <span class="tag">Cena ve smlouvě je konečná</span>
+        <span class="tag">Cena ve smlouvě je konečná · záloha obvykle 60 %</span>
         <blockquote class="cit"><p>„Vše dle dohody.“</p><cite>Loška</cite></blockquote>
+      </div>
       </div>
     </li>
 
     <li class="krok" id="krok-5">
+      <span class="kn" aria-hidden="true">5</span>
+      <div class="kk">
       <figure class="kf"><img decoding="async" src="../assets/foto/17372.jpg" alt="Celoroční zimní zahrada s izolačním zasklením Patio Living Therm" width="1400" height="1050"><figcaption>Konstrukce z lepeného dřeva BSH se u nás dělá na CNC.</figcaption></figure>
+
       <div class="kt">
-        <span class="kn" aria-hidden="true">5</span>
         <h2>Výroba</h2>
         <p class="sh">Vše vyrábíme na zakázku podle zaměření.</p>
         <div class="vm">
           <p><b>Vy:</b> připravíte místo, jak jsme se domluvili při zaměření, například podlahu pro kolejnici.</p>
           <p><b>My:</b> vyrobíme konstrukci, zasklení a doplňky na míru a domluvíme s vámi den montáže.</p>
         </div>
+        <span class="tag">Termín montáže závisí na sezoně a vytížení</span>
+      </div>
       </div>
     </li>
 
     <li class="krok" id="krok-6">
+      <span class="kn" aria-hidden="true">6</span>
+      <div class="kk">
       <figure class="kf"><img decoding="async" src="../assets/foto/23300.jpg" alt="Sezónní zimní zahrada s bezrámovým zasklením Patio Living Move u rodinného domu" width="1400" height="1050" loading="lazy"><figcaption>Zimní zahradu o délce 7,2 m jsme na severu Čech namontovali za dva dny.</figcaption></figure>
+
       <div class="kt">
-        <span class="kn" aria-hidden="true">6</span>
         <h2>Montáž</h2>
         <p class="sh">Montujeme po celé České republice. Zabere to obvykle 1 až 3 dny.</p>
         <div class="vm">
           <p><b>Vy:</b> uvolníte místo, v den montáže jste k dispozici a po montáži zaplatíte doplatek.</p>
           <p><b>My:</b> ve sjednaný den přijedeme, stavbu sestavíme, vše vysvětlíme a hotovou stavbu předáme.</p>
         </div>
+        <span class="tag">Montáž trvá obvykle 1 až 3 dny · doplatek po montáži</span>
         <blockquote class="cit"><p>„Ve sjednaný den přijeli pánové na montáž a za jeden den byla zimní zahrada hotová.“</p><cite>Tetřevová</cite></blockquote>
+      </div>
       </div>
     </li>
   </ol>
 </div>
-</section>
-
-<section class="sec" aria-labelledby="h-osa">
-  <div class="wrap">
-    <div class="sek-h"><div><h2 id="h-osa">Časová osa</h2><p>Od poptávky po doplatek, v tomto pořadí.</p></div></div>
-    <ol class="osa">
-      <li><h3>Poptávka</h3></li>
-      <li><h3>Předběžná nabídka</h3><p>zdarma</p></li>
-      <li><h3>Zaměření</h3></li>
-      <li><h3>Smlouva a záloha</h3></li>
-      <li><h3>Čekání na termín a výroba</h3></li>
-      <li><h3>Montáž</h3><p>1–3 dny</p></li>
-      <li><h3>Doplatek</h3><p>po montáži</p></li>
-    </ol>
-    <p class="osa-p"><b>Čekání na termín:</b> termín montáže závisí na sezoně a vytížení; řekneme vám ho při zaměření.</p>
-  </div>
 </section>
 
 <section class="sec" aria-labelledby="h-pod">
@@ -314,16 +326,17 @@ section.sec{padding:96px 0}
     <dl class="pod">
       <div><dt>Zdarma</dt><dd>Nabídka je nezávazná a zdarma. Nic neplatíte za to, že se zeptáte.</dd></div>
       <div><dt>Záloha obvykle 60 %</dt><dd>Záloha při podpisu smlouvy je obvykle 60 % ceny zakázky. Doplatek platíte až po montáži, bez příplatků za vícepráce.</dd></div>
-      <div><dt>Cena je konečná</dt><dd>Cena uvedená ve smlouvě je konečná.</dd></div>
+      <div><dt>Cena je konečná</dt><dd>Cena uvedená ve smlouvě je konečná. Přesnou cenu napíšeme do smlouvy podle zaměření a do konce se nezmění.</dd></div>
     </dl>
   </div>
 </section>
 
 <section class="sec" id="dotazy" aria-labelledby="h-faq">
   <div class="wrap faq">
-    <div>
+    <div class="kd">
       <h2 id="h-faq">Časté dotazy</h2>
-      <p class="kd-l">Nenašli jste svůj? <button type="button" class="lnk" data-poptat="" data-tema="Dotaz k postupu">Zeptejte se nás</button></p>
+      <p class="kd-l">Nenašli jste svůj? Zavolejte nám nebo pošlete poptávku.</p>
+      <div class="kd-a"><button type="button" class="btn btn-line" data-poptat="" data-tema="Dotaz k postupu">Zeptejte se nás</button><a class="lnk" href="tel:+420777727328">Zavolat 777&nbsp;727&nbsp;328</a></div>
     </div>
     <div class="fq" id="fq"></div>
   </div>

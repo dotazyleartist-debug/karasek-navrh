@@ -79,7 +79,12 @@ body .rhero h1{font-size:54px;line-height:1.06;letter-spacing:-.03em}
 .facts li+li{padding-left:24px;border-left:1px solid var(--line)}
 .facts b{font-size:26px;line-height:1.15;letter-spacing:-.02em}
 .facts span{font-size:15px;color:var(--muted);font-weight:600}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sek-gap,24px)}
+.grid3{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sek-gap,24px)}
+.grid3>*{grid-column:span 2}
+.grid3>:last-child:nth-child(3n+1){grid-column:span 6}
+.grid3>:nth-last-child(2):nth-child(3n+1),.grid3>:last-child:nth-child(3n+2){grid-column:span 3}
+.grid3 .fk{height:clamp(240px,22vw,320px)}
+.grid3 .fk img{height:100%;aspect-ratio:auto}
 .none{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px 32px;border-radius:var(--r-card);background:var(--soft);margin-bottom:28px}
 .none h3{font-size:24px}
 .none p{margin-top:6px;color:var(--muted);max-width:720px}
@@ -105,6 +110,9 @@ body .rhero h1{font-size:54px;line-height:1.06;letter-spacing:-.03em}
   .facts li+li{border-top:1px solid var(--line)}
   .facts b{font-size:21px}
   .grid3{grid-template-columns:minmax(0,1fr);gap:14px}
+  .grid3>*,.grid3>:last-child:nth-child(3n+1),.grid3>:nth-last-child(2):nth-child(3n+1),.grid3>:last-child:nth-child(3n+2){grid-column:auto}
+  .grid3 .fk{height:auto}
+  .grid3 .fk img{height:100%;aspect-ratio:4/3}
   .none{grid-template-columns:minmax(0,1fr);padding:20px 18px;gap:16px}
   .none .btn{width:100%;min-height:52px}
   .svc{gap:10px}
@@ -125,7 +133,7 @@ body .rhero h1{font-size:54px;line-height:1.06;letter-spacing:-.03em}
   <div class="phd-g" id="rBody"></div>
 </div></section>
 <section class="sec" aria-labelledby="h-real"><div class="wrap" id="rReal"></div></section>
-<section class="sec soft" aria-labelledby="h-svc">
+<section class="sec" aria-labelledby="h-svc">
   <div class="wrap">
     <div class="sek-h"><div><h2 id="h-svc">Co pro vás postavíme</h2><p>Typy, parametry a hotové stavby ke každé službě.</p></div><a class="lnk" href="sluzby.html">Všechny služby a typy<svg class="arr" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     <ul class="svc" id="rSvc"></ul>
@@ -181,7 +189,7 @@ body .rhero h1{font-size:54px;line-height:1.06;letter-spacing:-.03em}
   $("#rReal").innerHTML = `<div class="sek-h"><div><h2 id="h-real">Realizace ${r.v}</h2><p>${S.length ? "Stavby, u kterých lokalitu uvádíme v popisu realizace." : "Ukázky z tohoto regionu na webu zatím nemáme označené."}</p></div></div>
 ${S.length ? `<div class="grid3">${S.slice(0, MAX).map(karta).join("")}</div><p class="vsechny"><a class="lnk" href="realizace.html?lokalita=${r.lok}">Všechny realizace ${r.v} (${S.length})<svg class="arr" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p><p class="note">U většiny zveřejněných staveb lokalitu zatím neuvádíme. Další ukázky najdete ve <a href="realizace.html">všech realizacích</a>.</p>`
   : `<div class="none"><div><h3>Ukázky ${r.v} připravujeme</h3><p>Mezitím se podívejte na hotové stavby z jiných míst. Systémy i provedení jsou stejné.</p></div><a class="btn btn-line" href="realizace.html">Všechny realizace</a></div><div class="grid3">${jine.map(karta).join("")}</div>`}`;
-  $("#rSvc").innerHTML = SL.map(([k, n, f]) => `<li style="--kc:var(--kat-${k})"><a class="fk" href="kategorie.html?oblast=${k}"><img decoding="async" src="../assets/foto/${f}.jpg" alt="" loading="lazy" width="944" height="708"><span class="ft-t"><b>${n}</b><span>${KR.filter({ typ: k }).length} ${KR.stavbyNom(KR.filter({ typ: k }).length)} ve fotogalerii</span></span></a></li>`).join("");
+  $("#rSvc").innerHTML = SL.map(([k, n, f]) => `<li style="--kc:var(--kat-${k})"><a class="fk" href="kategorie.html?oblast=${k}"><img decoding="async" src="../assets/foto/${f}.jpg" alt="" loading="eager" width="944" height="708"><span class="ft-t"><b>${n}</b><span>${KR.filter({ typ: k }).length} ${KR.stavbyNom(KR.filter({ typ: k }).length)} ve fotogalerii</span></span></a></li>`).join("");
   $("#rNote").innerHTML = key === "jizni-cechy"
     ? "Markýzy, venkovní žaluzie a rolety a vnitřní zastínění realizujeme pouze v Jižních Čechách. <a href=\"kategorie.html?oblast=stineni\">Stínění</a>"
     : `Markýzy, venkovní žaluzie a rolety a vnitřní zastínění realizujeme pouze v Jižních Čechách. Co z <a href="kategorie.html?oblast=stineni">stínění</a> postavíme ${r.v}, vám řekneme při poptávce.`;
