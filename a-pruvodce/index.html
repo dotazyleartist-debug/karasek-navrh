@@ -82,7 +82,7 @@ p{margin:0}
   linear-gradient(90deg,rgba(10,14,17,.72) 0%,rgba(10,14,17,.42) 48%,rgba(10,14,17,.08) 78%),
   linear-gradient(0deg,rgba(10,14,17,.66) 0%,rgba(10,14,17,0) 45%)}
 .hero-in{position:relative;height:100%;display:flex;flex-direction:column;padding-top:84px;padding-bottom:196px}
-.hero h1{font-size:56px;line-height:1.1;max-width:1000px;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero h1{font-size:64px;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.25)}
 .hero h1 .rot{display:flex;align-items:flex-end;height:1.67em;margin-bottom:-.36em;overflow:hidden}
 .rw{display:inline-block;padding-bottom:.45em;transition:opacity .45s ease,transform .45s ease}
 .rw.out{opacity:0;transform:translateY(-.35em)}
@@ -551,7 +551,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   <div class="pf" id="pf" aria-hidden="true"><img alt="" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img alt="" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
   <div class="shade"></div>
   <div class="wrap hero-in">
-    <h1><span class="sr">Zimní zahrady, zasklení teras, pergoly a stínění na míru od roku 1995</span><span aria-hidden="true">Zimní zahrady, zasklení teras, pergoly a stínění na míru</span></h1>
+    <h1><span class="sr">Zimní zahrady, zasklení teras, pergoly a stínění na míru od roku 1995</span><span class="rot" aria-hidden="true"><span class="rw" id="rw" style="--k:var(--kat-zahrada)">Zimní zahrada<span class="pq">,</span></span></span><span class="rs" id="rs" aria-hidden="true">kterou využijete celý rok<span class="pq">.</span></span></h1>
     <a class="nv" id="nv" href="stavba.html?id=17372"><i class="dot" id="nvDot" style="--c:var(--zahrada)"></i><span><span id="nvL">Na videu:</span> <b id="nvName">Celoroční zimní zahrada a izolační posuvné zasklení Patio Living Therm</b></span><svg aria-hidden="true"><use href="#i-sip"/></svg></a>
     <div class="vctl">
       <a class="btn btn-red hero-cta" href="poptavka.html">Nezávazná poptávka</a>
@@ -824,7 +824,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
     // 26. 11. 2026 (klient): v hero jen 4 produkty, slovo v barvě kategorie; druhý řádek u stínění je návrh k odsouhlasení
     // [stavba, slovo, barva, 2. řádek, střed výřezu na mobilu (jako ken-burns.py MOB_X)]; stejné stavby a pořadí jako ve smyčce videa
     const ROT = [["17372", "Zimní zahrada,", "zahrada", "kterou využijete celý rok.", 40], ["24199", "Zasklená terasa,", "zaskleni", "kterou využijete celý rok.", 45], ["18873", "Pergola,", "pergola-txt", "kterou využijete celý rok.", 50], ["23329", "Stínění,", "stineni", "které využijete celé léto.", 40]];
-    const nv = $("#nv"), pfI = $$("#pf img");
+    const rw = $("#rw"), rs = $("#rs"), nv = $("#nv"), pfI = $$("#pf img");
     const src = id => `../assets/foto/${id}${mobile ? "-m" : ""}.jpg`;
     let cur = 0, pfN = 0, pre = -1, wasLive = null;
     const swap = i => {
@@ -834,11 +834,15 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
         b.style.objectPosition = mobile ? `${mx}% 50%` : "50% 50%"; b.src = src(id);
         b.classList.add("on"); a.classList.remove("on");
       }
-      nv.classList.add("out");
+      rw.classList.add("out"); nv.classList.add("out"); rs.classList.add("out");
       setTimeout(() => {
+        // text jen z konstanty ROT, koncová interpunkce do .pq (bez mezery před čárkou)
+        rw.innerHTML = w.replace(/([,.])$/, '<span class="pq">$1</span>'); rw.style.setProperty("--k", `var(--kat-${k})`);
+        rs.innerHTML = r2.replace(/([,.])$/, '<span class="pq">$1</span>'); rs.classList.remove("out");
         $("#nvL").textContent = foto ? "Na fotce:" : "Na videu:";
         $("#nvName").textContent = st.n; $("#nvDot").style.setProperty("--c", `var(--${k.replace("-txt", "")})`); nv.href = "stavba.html?id=" + id;
-        nv.classList.remove("out");
+        rw.classList.remove("out"); rw.classList.add("pre"); nv.classList.remove("out");
+        requestAnimationFrame(() => requestAnimationFrame(() => rw.classList.remove("pre")));
       }, 450);
     };
     if (!live()) $("#nvL").textContent = "Na fotce:";
