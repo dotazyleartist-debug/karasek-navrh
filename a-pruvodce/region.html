@@ -79,14 +79,17 @@ body .rhero h1{font-size:54px;line-height:1.06;letter-spacing:-.03em}
 .facts li+li{padding-left:24px;border-left:1px solid var(--line)}
 .facts b{font-size:26px;line-height:1.15;letter-spacing:-.02em}
 .facts span{font-size:15px;color:var(--muted);font-weight:600}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sek-gap,24px)}
 .none{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px 32px;border-radius:var(--r-card);background:var(--soft);margin-bottom:28px}
 .none h3{font-size:24px}
 .none p{margin-top:6px;color:var(--muted);max-width:720px}
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sek-gap,24px);list-style:none;margin:0;padding:0}
 .svc .fk b{text-decoration:underline;text-decoration-color:var(--kc);text-decoration-thickness:4px;text-underline-offset:7px;text-decoration-skip-ink:none}
-.note{margin-top:24px;padding:16px 20px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background:#fff;font-weight:600;max-width:860px}
-.reg{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;list-style:none;padding:0}
+.note{margin-top:24px;padding:0;background:none;box-shadow:none;font-weight:500;font-size:15px;line-height:1.55;color:var(--muted);max-width:none}
+.note a{color:var(--ink);font-weight:700}
+.reg-h{font-size:22px;margin:var(--sek-h2,32px) 0 16px}
+.reg{display:flex;flex-wrap:wrap;gap:10px;margin:0;list-style:none;padding:0}
+.vsechny{margin-top:var(--sek-h2,32px)}
 .reg a{display:inline-flex;min-height:44px;align-items:center;padding:0 16px;border-radius:10px;box-shadow:inset 0 0 0 1px #c3cad0;text-decoration:none;font-weight:700}
 .reg a[aria-current]{box-shadow:inset 0 0 0 2px var(--ink)}
 @media (max-width:1100px){ body .rhero h1{font-size:46px} .svc{grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -109,28 +112,33 @@ body .rhero h1{font-size:54px;line-height:1.06;letter-spacing:-.03em}
   .svc .fk .ft-t b{font-size:16px;text-decoration-thickness:3px;text-underline-offset:5px}
 }
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261201r">
+<link rel="stylesheet" href="vzhled.css?v=20261201s">
 </head>
-<body data-page="region">
+<body data-page="region" class="rytmus">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
 
 <header id="hd"></header>
 
 <main id="obsah">
-<div class="wrap">
+<section class="phd" aria-labelledby="h1"><div class="wrap">
   <nav class="crumbs" aria-label="Drobečková navigace"></nav>
-  <div id="rBody"></div>
-</div>
+  <div class="phd-g" id="rBody"></div>
+</div></section>
 <section class="sec" aria-labelledby="h-real"><div class="wrap" id="rReal"></div></section>
 <section class="sec soft" aria-labelledby="h-svc">
   <div class="wrap">
-    <div class="head"><h2 id="h-svc">Co pro vás postavíme</h2><p>Typy, parametry a hotové stavby ke každé službě. <a href="sluzby.html">Všechny služby a typy</a></p></div>
+    <div class="sek-h"><div><h2 id="h-svc">Co pro vás postavíme</h2><p>Typy, parametry a hotové stavby ke každé službě.</p></div><a class="lnk" href="sluzby.html">Všechny služby a typy<svg class="arr" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     <ul class="svc" id="rSvc"></ul>
     <p class="note" id="rNote"></p>
-    <h2 style="font-size:22px;margin-top:40px">Další regiony</h2>
+    <h3 class="reg-h" id="h-reg">Další regiony</h3>
     <ul class="reg" id="rReg"></ul>
   </div>
 </section>
+<section class="dalsi" aria-labelledby="h-dalsi"><div class="wrap dalsi-g">
+  <div><h2 id="h-dalsi">Chcete stavbu ve svém regionu?</h2><p>Pošlete rozměry a pár fotek místa. Poradíme se systémem i postupem.</p></div>
+  <div class="dalsi-a"><button type="button" class="btn btn-red" data-poptat="">Nezávazná poptávka</button><a class="btn btn-line" href="tel:+420777727328">777 727 328</a>
+  <p class="dalsi-x">Infolinka Po–Pá 8–16 · Showroom Nemanická 5, České Budějovice</p></div>
+</div></section>
 </main>
 
 <footer id="kontakt"></footer>
@@ -151,7 +159,10 @@ body .rhero h1{font-size:54px;line-height:1.06;letter-spacing:-.03em}
   const regL = Object.entries(R).map(([k, x]) => `<li><a class="reg-a" href="region.html?r=${k}"${k === key ? ' aria-current="page"' : ""}>${x.n}</a></li>`).join("");
   if (!r) {
     document.title = "Region nenalezen | Karásek s.r.o.";
-    $("#rBody").innerHTML = `<div class="rhero" style="grid-template-columns:1fr"><div><h1>Vyberte region</h1><p class="lead">Tento odkaz na region neznáme. Vyberte jeden z regionů nebo se podívejte na všechny hotové stavby.</p><ul class="reg">${regL}</ul><div class="acts"><a class="btn btn-line" href="realizace.html">Všechny realizace</a></div></div></div>`;
+    $("#rBody").innerHTML = `<div class="phd-t"><h1 id="h1">Vyberte region</h1><p class="phd-lead">Tento odkaz na region neznáme. Vyberte jeden z regionů nebo se podívejte na všechny hotové stavby.</p><div class="phd-a"><a class="btn btn-red" href="realizace.html">Všechny realizace</a></div></div>`;
+    $("#rBody").style.gridTemplateColumns = "minmax(0,1fr)";
+    $("#rReal").closest("section").remove();
+    const so = $("#rSvc").closest("section"); so.innerHTML = `<div class="wrap"><h2 class="sr-only" style="position:absolute;left:-9999px">Další regiony</h2><h3 class="reg-h" style="margin-top:0">Další regiony</h3><ul class="reg">${regL}</ul></div>`; so.classList.remove("soft");
     return;
   }
   const S = r.lok ? KR.filter({ lokalita: r.lok }) : [];
@@ -159,21 +170,16 @@ body .rhero h1{font-size:54px;line-height:1.06;letter-spacing:-.03em}
   const hero = S[0] || KR.stavby.find(s => s.id === r.foto) || KR.stavby[0];
   const jine = KR.stavby.filter(s => !S.includes(s) && s !== hero).slice(0, 3);
   const karta = s => `<a class="fk" href="stavba.html?id=${s.id}"><img decoding="async" src="../assets/foto/${s.id}.jpg" alt="${esc(s.n)}" loading="lazy" width="944" height="708"><span class="ft-t"><span>${s.typ.map(t => KR.label.typ[t]).join(" + ")}${s.lok ? " · " + esc(KR.label.lokalita[s.lok]) : ""}</span><b>${esc(s.n)}</b></span></a>`;
-  $("#rBody").innerHTML = `<section class="rhero" aria-labelledby="h1">
-  <div>
-    <h1 id="h1">Zimní zahrady, zasklení teras a pergoly <span>${r.v}</span></h1>
-    <p class="lead">Karásek s.r.o. staví zimní zahrady, zasklení teras, pergoly a stínění od roku 1995. Sídlíme v Českých Budějovicích, kde máme showroom. ${key === "jizni-cechy" ? "Systémy si u nás prohlédnete naživo." : "Jste-li z dálky, vzorky přivezeme na zaměření."}</p>
-    <div class="acts"><button type="button" class="btn btn-red" data-poptat="">Nezávazná poptávka</button><a class="lnk" href="tel:+420777727328">+420 777 727 328</a></div>
+  $("#rBody").innerHTML = `<div class="phd-t">
+    <h1 id="h1">Zimní zahrady, zasklení teras a pergoly ${r.v}</h1>
+    <p class="phd-lead">Karásek s.r.o. staví zimní zahrady, zasklení teras, pergoly a stínění od roku 1995. Sídlíme v Českých Budějovicích, kde máme showroom. ${key === "jizni-cechy" ? "Systémy si u nás prohlédnete naživo." : "Jste-li z dálky, vzorky přivezeme na zaměření."}</p>
+    <div class="phd-a"><button type="button" class="btn btn-red" data-poptat="">Nezávazná poptávka</button><a class="lnk" href="tel:+420777727328">+420 777 727 328</a></div>
+    <p class="phd-x">Od roku 1995 · 6500+ realizací · Showroom 250 m², <a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a>, Po–Pá 8–16</p>
   </div>
-  <figure><a class="fk" href="stavba.html?id=${hero.id}"><img decoding="async" src="../assets/foto/${hero.id}.jpg" alt="${esc(hero.n)}" width="944" height="708" fetchpriority="high"><span class="ft-t"><span>${S.length ? "Realizace " + r.v : "Ukázka realizace"}</span><b>${esc(hero.n)}</b></span></a></figure>
-</section>
-<ul class="facts" aria-label="Ve zkratce">
-  <li><b>od roku 1995</b><span>Karásek s.r.o.</span></li>
-  <li><b>Showroom 250 m²</b><span>${'<a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">'}Nemanická 5, České Budějovice</a>, Po–Pá 8–16</span></li>
-  <li><b>6500+</b><span>realizací celkem</span></li>
-</ul>`;
-  $("#rReal").innerHTML = `<div class="head"><h2 id="h-real">Realizace ${r.v}</h2><p>${S.length ? "Stavby, u kterých lokalitu uvádíme v popisu realizace." : "Ukázky z tohoto regionu na webu zatím nemáme označené."}</p></div>
-${S.length ? `<div class="grid3">${S.map(karta).join("")}</div><p class="note">U většiny zveřejněných staveb lokalitu zatím neuvádíme. Další ukázky najdete ve <a href="realizace.html">všech realizacích</a>.</p>`
+  <figure class="phd-v"><img decoding="async" src="../assets/foto/${hero.id}.jpg" alt="${esc(hero.n)}" width="944" height="708" fetchpriority="high"></figure>`;
+  const MAX = 9;
+  $("#rReal").innerHTML = `<div class="sek-h"><div><h2 id="h-real">Realizace ${r.v}</h2><p>${S.length ? "Stavby, u kterých lokalitu uvádíme v popisu realizace." : "Ukázky z tohoto regionu na webu zatím nemáme označené."}</p></div></div>
+${S.length ? `<div class="grid3">${S.slice(0, MAX).map(karta).join("")}</div><p class="vsechny"><a class="lnk" href="realizace.html?lokalita=${r.lok}">Všechny realizace ${r.v} (${S.length})<svg class="arr" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p><p class="note">U většiny zveřejněných staveb lokalitu zatím neuvádíme. Další ukázky najdete ve <a href="realizace.html">všech realizacích</a>.</p>`
   : `<div class="none"><div><h3>Ukázky ${r.v} připravujeme</h3><p>Mezitím se podívejte na hotové stavby z jiných míst. Systémy i provedení jsou stejné.</p></div><a class="btn btn-line" href="realizace.html">Všechny realizace</a></div><div class="grid3">${jine.map(karta).join("")}</div>`}`;
   $("#rSvc").innerHTML = SL.map(([k, n, f]) => `<li style="--kc:var(--kat-${k})"><a class="fk" href="kategorie.html?oblast=${k}"><img decoding="async" src="../assets/foto/${f}.jpg" alt="" loading="lazy" width="944" height="708"><span class="ft-t"><b>${n}</b><span>${KR.filter({ typ: k }).length} ${KR.stavbyNom(KR.filter({ typ: k }).length)} ve fotogalerii</span></span></a></li>`).join("");
   $("#rNote").innerHTML = key === "jizni-cechy"
@@ -182,6 +188,6 @@ ${S.length ? `<div class="grid3">${S.map(karta).join("")}</div><p class="note">U
   $("#rReg").innerHTML = regL;
 })();
 </script>
-<script src="pripominky.js?v=20261201d" defer></script>
+<script src="pripominky.js?v=20261201e" defer></script>
 </body>
 </html>

@@ -79,7 +79,7 @@ section.sec{padding:96px 0}
 .phd-v.rv{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:0;background:var(--modra-50,#ebf4ff);overflow:hidden}
 .vid{position:relative;height:100%;aspect-ratio:9/16;background:#222}
 .vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
-.pl{position:absolute;left:50%;transform:translateX(-50%);bottom:20px;z-index:2;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;min-height:48px;background:#fff;color:var(--ink);border:0;border-radius:999px;padding:6px 18px 6px 8px;font:700 16px/1 var(--f);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.pl{position:absolute;left:24px;bottom:24px;z-index:2;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;min-height:48px;background:#fff;color:var(--ink);border:0;border-radius:999px;padding:6px 18px 6px 8px;font:700 16px/1 var(--f);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .pl i{width:34px;height:34px;border-radius:50%;background:var(--modra,#0869eb);display:grid;place-items:center}
 .pl svg{width:14px;height:14px}
 .vq{align-self:center;padding:32px 40px}
@@ -98,17 +98,17 @@ section.sec{padding:96px 0}
 .rv .qa b{font-size:16px;line-height:1.3}.rv .qa span{display:block;font-weight:600;font-size:14px;color:var(--muted)}
 .rv .lnk{min-height:48px;font-size:16px;align-self:flex-start;margin:-8px 0}
 .rv-v{display:flex;justify-content:center;margin-top:16px}
-#vse{background:var(--soft)}
 @media (max-width:767px){.rv-g{columns:1}.rv{padding:52px 20px 20px;margin-bottom:16px}.rv p{font-size:17px}.rv-v .btn{width:100%}}
 .qg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .q{position:relative;margin:0;background:#fff;border-radius:var(--r-card);padding:56px 28px 24px;box-shadow:0 0 0 1px var(--line),0 12px 32px rgba(15,20,24,.05);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 .qg .q::before{content:"\201C";position:absolute;left:24px;top:14px;font:700 76px/.8 var(--f);color:var(--ink);opacity:.16}
 .q p{font-size:19px;line-height:1.5;font-weight:500;letter-spacing:-.005em}
 .q cite{font-style:normal;font-weight:700;font-size:16px}
-.gl{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:28px;border-radius:var(--r-card);background:#fff;box-shadow:inset 0 0 0 2px var(--modra,#0869eb);text-decoration:none}
+.gl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;margin-top:var(--sek-gap,24px);padding:28px 32px;border-radius:var(--r-card);background:#fff;box-shadow:inset 0 0 0 2px var(--modra,#0869eb)}
+.gl b{display:block}.gl-a{display:flex;flex-wrap:wrap;gap:0 28px}
+.phd-vid .vid{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
 .gl b{font-size:22px;line-height:1.25}
 .gl span{font-size:16px;color:var(--muted)}
-.gl u{font-weight:700;text-underline-offset:4px;text-decoration-color:var(--modra,#0869eb);text-decoration-thickness:2px}
 .proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .more{display:flex;gap:8px 28px;align-items:center;margin-top:32px;flex-wrap:wrap}
 @media (max-width:1100px){.vq p{font-size:26px}.vq{padding:24px}.proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -124,11 +124,13 @@ section.sec{padding:96px 0}
   .more{flex-direction:column;align-items:stretch}
   .more .btn{width:100%}
 }
+.nw{white-space:nowrap}
+@media (max-width:700px){.q-x{display:none}}
 .vq-c{margin-top:12px;font-size:16px;line-height:1.5;font-weight:600;color:var(--muted)}
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261201r">
+<link rel="stylesheet" href="vzhled.css?v=20261201s">
 </head>
-<body data-page="recenze" data-oblast="">
+<body data-page="recenze" data-oblast="" class="rytmus">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -148,47 +150,49 @@ section.sec{padding:96px 0}
         <div class="phd-a">
           <button type="button" class="btn btn-red" data-poptat="">Poptat</button>
           <a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=Kar%C3%A1sek+s.r.o.+Nemanick%C3%A1+5+%C4%8Cesk%C3%A9+Bud%C4%9Bjovice" target="_blank" rel="noopener">Všechny recenze na Google</a>
-          <a class="lnk" href="https://search.google.com/local/writereview?placeid=ChIJr0o5iCJOc0cRoy8q6BdCYsI" target="_blank" rel="noopener">Napsat recenzi na Google</a>
         </div>
-        <p class="phd-x"><span class="kr-hv" aria-hidden="true">★★★★★</span> 4,9 z&nbsp;5 na Googlu · 110 recenzí (k&nbsp;11.&nbsp;11.&nbsp;2026)</p>
+        <p class="phd-x"><span class="kr-hv" aria-hidden="true">★★★★★</span> 4,9 z&nbsp;5 na Googlu · <span class="nw">110 recenzí (k&nbsp;11.&nbsp;11.&nbsp;2026)</span></p>
       </div>
-      <figure class="phd-v rv">
+      <figure class="phd-v phd-vid">
         <div class="vid" data-yt="puPVwrDFp3w">
-          <img decoding="async" src="../assets/video/video-recenze-zakaznice.jpg" alt="Zákaznice vypráví o své zimní zahradě" width="404" height="720">
+          <img decoding="async" src="../assets/foto/25190.jpg" alt="Samonosná sezónní zimní zahrada u dřevostavby" width="944" height="708">
           <button type="button" class="pl"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>Pustit video recenzi</button>
         </div>
-        <figcaption class="vq-c">Video recenze: zákaznice vypráví o své zimní zahradě.</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:var(--s-6,48px)" aria-labelledby="h-cit">
+<section class="sec" aria-labelledby="h-cit">
   <div class="wrap">
-    <div class="ch"><h2 id="h-cit">Slovy zákazníků</h2><p>Firmy.cz: 98,9 % z 38 hodnocení (k&nbsp;11.&nbsp;11.&nbsp;2026).</p></div>
+    <div class="sek-h"><div><h2 id="h-cit">Slovy zákazníků</h2><p>Firmy.cz: 98,9 % z 38 hodnocení (k&nbsp;11.&nbsp;11.&nbsp;2026).</p></div></div>
     <div class="qg">
       <blockquote class="q"><p>„Firmu bych zvolil znovu.“</p><cite>Jakub Vaníček</cite></blockquote>
       <blockquote class="q"><p>„Ve sjednaný den přijeli pánové na montáž a za jeden den byla zimní zahrada hotová.“</p><cite>Tetřevová</cite></blockquote>
-      <blockquote class="q"><p>„Přestože jsme si vybrali výrobce, který sídlí 265 km od našeho domova, rozhodně toho nelitujeme.“</p><cite>Weidlichová</cite></blockquote>
-      <blockquote class="q"><p>„Ochotní řemeslníci, vše vysvětlili ukázali, na místě bez problémů sestavili. Zimní zahrada je moc pěkná.“</p><cite>Pajdla</cite></blockquote>
-      <blockquote class="q"><p>„Zasklívali nám pergolu a vše dopadlo skvěle.“</p><cite>Poláková</cite></blockquote>
-      <blockquote class="q"><p>„Vše dle dohody. Vysoká kvalita zasklení i práce.“</p><cite>Loška</cite></blockquote>
-      <a class="gl" href="https://www.google.com/maps/search/?api=1&amp;query=Kar%C3%A1sek+s.r.o.+Nemanick%C3%A1+5+%C4%8Cesk%C3%A9+Bud%C4%9Bjovice" target="_blank" rel="noopener"><b>Další recenze najdete přímo na Googlu</b><span>Google 4,9 ze 110 recenzí, k&nbsp;11.&nbsp;11.&nbsp;2026</span><u>Všechny recenze na Google</u></a>
+      <blockquote class="q q-x"><p>„Přestože jsme si vybrali výrobce, který sídlí 265 km od našeho domova, rozhodně toho nelitujeme.“</p><cite>Weidlichová</cite></blockquote>
+
+    </div>
+    <div class="gl">
+      <div><b>Další recenze najdete přímo na Googlu</b><span>Google 4,9 ze 110 recenzí, k&nbsp;11.&nbsp;11.&nbsp;2026</span></div>
+      <div class="gl-a">
+        <a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=Kar%C3%A1sek+s.r.o.+Nemanick%C3%A1+5+%C4%8Cesk%C3%A9+Bud%C4%9Bjovice" target="_blank" rel="noopener">Všechny recenze na Google</a>
+        <a class="lnk" href="https://search.google.com/local/writereview?placeid=ChIJr0o5iCJOc0cRoy8q6BdCYsI" target="_blank" rel="noopener">Napsat recenzi na Google</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="vse" aria-labelledby="h-vse">
+<section class="sec soft" id="vse" aria-labelledby="h-vse">
   <div class="wrap">
-    <div class="ch"><h2 id="h-vse">Co nám napsali zákazníci</h2><p id="rvP">Recenze přesně tak, jak je zákazníci napsali.</p></div>
+    <div class="sek-h"><div><h2 id="h-vse">Co nám napsali zákazníci</h2><p id="rvP">Recenze přesně tak, jak je zákazníci napsali.</p></div></div>
     <ul class="rv-g" id="rvG"></ul>
     <div class="rv-v"><button type="button" class="btn btn-line" id="rvV">Ukázat další recenze</button></div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:0" aria-labelledby="h-st">
+<section class="sec" aria-labelledby="h-st">
   <div class="wrap">
-    <div class="ch"><h2 id="h-st">Podívejte se, co jsme postavili</h2><p>Výběr z hotových staveb.</p></div>
+    <div class="sek-h"><div><h2 id="h-st">Podívejte se, co jsme postavili</h2><p>Výběr z hotových staveb.</p></div></div>
     <div class="proof" id="proof"></div>
     <div class="more">
       <a class="btn btn-line" href="realizace.html">Všechny hotové stavby</a>
@@ -244,6 +248,6 @@ section.sec{padding:96px 0}
   }));
 })();
 </script>
-<script src="pripominky.js?v=20261201d" defer></script>
+<script src="pripominky.js?v=20261201e" defer></script>
 </body>
 </html>

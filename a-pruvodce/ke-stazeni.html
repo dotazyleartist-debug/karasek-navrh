@@ -44,8 +44,9 @@ p{margin:0}
 .dalsi-x{flex-basis:100%;font-size:16px;line-height:1.5;color:var(--muted);margin-top:4px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .ksec{padding:0 0 var(--s-12,96px)}
-.kg{padding:32px 0;border-top:1px solid var(--line)}
-.kg:first-child{border-top:0;padding-top:0}
+.arr{width:20px;height:20px;flex:none}
+.kg{padding:48px 0 0;margin-top:48px;border-top:1px solid var(--line)}
+.kg:first-child{border-top:0;padding-top:0;margin-top:0}
 .kg-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;justify-content:space-between;margin-bottom:8px}
 .kg h2{font-size:30px;line-height:1.15}
 .kl{list-style:none;margin:0;padding:0}
@@ -62,7 +63,7 @@ p{margin:0}
   .phd{padding:0 0 28px}
   .phd h1{font-size:34px;line-height:1.12}
   .phd-lead{font-size:18px;margin-top:12px}
-  .kg{padding:24px 0}
+  .kg{padding:40px 0 0;margin-top:40px}
   .kg h2{font-size:24px;line-height:1.18}
   .kl li{flex-direction:column;align-items:flex-start;padding:4px 0 10px}
   .kl a{min-height:48px}
@@ -73,9 +74,9 @@ p{margin:0}
   .dalsi-a .btn{width:100%}
 }
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261201r">
+<link rel="stylesheet" href="vzhled.css?v=20261201s">
 </head>
-<body data-page="kestazeni" data-oblast="">
+<body data-page="kestazeni" data-oblast="" class="rytmus">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
 
 <header id="hd"></header>
@@ -84,12 +85,18 @@ p{margin:0}
 <section class="phd">
   <div class="wrap">
     <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Ke stažení</span></nav>
+    <div class="phd-g">
+    <div class="phd-t">
     <h1 id="h1">Ke stažení: katalogy a dokumenty</h1>
     <p class="phd-lead">Katalogy našich výrobků a dokumenty ke smlouvě. Ceny v nich neuvádíme: cenu vám spočítáme po zaměření zdarma.</p>
+    <div class="phd-a"><button type="button" class="btn btn-red" data-poptat="">Poptat</button><a class="lnk" href="radce.html">Jak vybrat<svg class="arr" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </div>
+    <figure class="phd-v"><img src="../assets/foto/29532.jpg" alt="Bezrámové zasklení Patio Living Move do dřevěné pergoly" width="944" height="708" decoding="async"></figure>
+    </div>
   </div>
 </section>
 
-<section class="ksec">
+<section class="sec">
   <div class="wrap" id="kz"></div>
 </section>
 
@@ -142,6 +149,6 @@ p{margin:0}
 })();
 </script>
 
-<script src="pripominky.js?v=20261201d" defer></script>
+<script src="pripominky.js?v=20261201e" defer></script>
 </body>
 </html>

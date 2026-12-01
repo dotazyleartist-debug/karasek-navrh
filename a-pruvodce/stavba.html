@@ -57,7 +57,8 @@ p{margin:0}
 .note{margin:0 0 20px;padding:14px 18px;border-radius:12px;background:var(--soft);font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
 
 /* detail: vlevo fotky a text (2/3), vpravo lepicí box akce (1/3) */
-.det{display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:48px;align-items:start;padding-bottom:72px}
+.det{display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:48px;align-items:start;padding-bottom:var(--sek-y,64px)}
+body.rytmus #obsah>section.stv{padding-block:0}
 .lcol{display:flex;flex-direction:column;min-width:0}
 .meta{font-size:16px;font-weight:700;color:var(--muted);margin-bottom:10px}
 .tech{margin:8px 0 0;font-size:16px;font-weight:600;color:var(--muted)}
@@ -131,19 +132,19 @@ p{margin:0}
 .text .body li::before{content:"";position:absolute;left:2px;top:21px;width:10px;height:10px;border-radius:2px;background:var(--modra)}
 .text .body b{font-weight:700}
 .par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border-top:1px solid var(--line);max-width:760px}
-.par>div{display:grid;gap:2px;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
-.par dt{font-size:16px;font-weight:600;color:var(--muted)}
-.par dd{margin:0;font-size:17px;font-weight:700}
 
 /* box akce vpravo (PC) */
-.ask{position:sticky;top:100px}
+.ask{position:sticky;top:96px;align-self:start}
 .kf-box{background:#fff;border-radius:var(--r-card);padding:24px 26px 22px;box-shadow:0 0 0 1px var(--line),0 18px 40px rgba(15,20,24,.08)}
-.fakta{margin:0 0 20px;display:grid;gap:12px}
-.fakta div{display:grid;gap:0}
-.fakta dt{font-size:16px;font-weight:600;color:var(--muted)}
-.fakta dd{margin:0;font-size:18px;font-weight:700}
-.ask-pop{margin:0 0 18px;padding-bottom:18px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.55;color:var(--ink)}
-.fakta{max-height:calc(100vh - 330px);overflow:auto}
+.fakta{margin:0 0 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;max-height:calc(100vh - 360px);overflow:auto}
+.fakta .fk,.par .fk{display:flex;gap:14px;align-items:center;min-width:0}
+.fakta .fk{grid-column:1/-1}
+.fakta .fk.pul{grid-column:auto}
+.fk>svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fk>div{min-width:0;display:grid;gap:2px}
+.fk dt{font-size:15px;font-weight:600;color:var(--muted);line-height:1.3}
+.fk dd{margin:0;font-size:17px;font-weight:700;line-height:1.35}
+.par .fk{padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
 .blk-par{display:none}
 .ask .btn{width:100%;min-height:52px}
 .ask-tel{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:10px;font-size:17px;font-weight:700;text-decoration:none;color:var(--ink)}
@@ -182,7 +183,7 @@ section.sec{padding:72px 0}
   html{scroll-padding-top:72px}
   .crumbs{font-size:16px;padding:14px 0 12px}
   /* poslední drobeček na mobilu zkrácený (ellipsis), ne skrytý: BreadcrumbList = viditelné drobečky */
-  .det{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:40px}
+  .det{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:var(--sek-y,56px)}
   /* mobil: fotka nahoře na celou šířku, pod ní štítek, H1 a hlavní tlačítko */
   .gal{order:-1;margin:0 -16px 16px}
   .gal .main{border-radius:0;aspect-ratio:4/3;max-height:42vh}
@@ -194,7 +195,8 @@ section.sec{padding:72px 0}
   .sum{display:block;margin-top:16px}
   .sum .btn{width:100%;min-height:56px}
   .ask{display:none}
-  .blk-par{display:block}
+  .blk-par{display:block;margin-top:24px}
+  .blk-par h2{font-size:24px;margin-bottom:8px}
   .blk{margin-top:32px}
   .blk h2{font-size:26px;margin-bottom:12px}
   .text h3{font-size:20px;margin-top:8px}
@@ -223,9 +225,9 @@ section.sec{padding:72px 0}
   .lb .lb-x{padding:0 10px;font-size:15px}
 }
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261201r">
+<link rel="stylesheet" href="vzhled.css?v=20261201s">
 </head>
-<body data-page="stavba" data-oblast="zaskleni">
+<body data-page="stavba" data-oblast="zaskleni" class="rytmus">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -244,7 +246,7 @@ section.sec{padding:72px 0}
   <div class="lb-strip" id="lbT" aria-label="Náhledy"></div>
 </dialog>
 <main id="obsah">
-<div class="wrap">
+<section class="stv" aria-label="Detail stavby"><div class="wrap">
   <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><a href="realizace.html">Realizace</a><span aria-hidden="true">/</span><a id="cObl" href="realizace.html?typ=zaskleni">Zasklení teras</a><span aria-hidden="true">/</span><span aria-current="page" id="cName"></span></nav>
   <p class="note" id="note" role="status" hidden></p>
 
@@ -260,14 +262,14 @@ section.sec{padding:72px 0}
         <div class="thumbs" id="thumbs" role="group" aria-label="Další fotky stavby" hidden></div>
       </div>
       <div class="sum"><button type="button" class="btn btn-red" id="mAsk" data-poptat="">Chci podobnou</button></div>
+      <section class="blk blk-par" aria-labelledby="h-par">
+        <h2 id="h-par">Parametry stavby</h2>
+        <dl class="par" id="par"></dl>
+      </section>
       <section class="blk" aria-labelledby="h-co">
         <h2 id="h-co">Co jsme na stavbě dělali</h2>
         <div class="text" id="text"></div>
         <a class="lnk orig" id="orig" href="https://karasek.cz/reference/" target="_blank" rel="noopener">Celý popis na karasek.cz<span class="sr"> (otevře se nové okno)</span></a>
-      </section>
-      <section class="blk blk-par" aria-labelledby="h-par">
-        <h2 id="h-par">Parametry stavby</h2>
-        <dl class="par" id="par"></dl>
       </section>
     </article>
     <aside class="ask" id="askBox" aria-label="Poptat podobnou stavbu">
@@ -278,11 +280,11 @@ section.sec{padding:72px 0}
       </div>
     </aside>
   </div>
-</div>
+</div></section>
 
 <section id="podobne" class="sec" aria-labelledby="h-pod">
   <div class="wrap">
-    <div class="head"><h2 id="h-pod">Podobné stavby</h2><p>Další hotové realizace stejného typu.</p></div>
+    <div class="sek-h"><div><h2 id="h-pod">Podobné stavby</h2><p>Další hotové realizace stejného typu.</p></div></div>
     <div class="grid" id="grid"></div>
     <div class="more">
       <a class="lnk" id="moreF" href="realizace.html">Všechny stavby</a>
@@ -356,10 +358,22 @@ document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
 
   // parametry (systémy s krátkým vysvětlením v závorce)
   const popis = k => (KR.systemPopis && KR.systemPopis[k]) || KR.label.system[k];
-  const P = [["Typ stavby", typy], ["Systém a materiál", s.sys.map(popis).join(", ")], ["Barva konstrukce", s.barva && KR.label.barva[s.barva]], ...(s.rozmer || []), ["Místo", lok], ["Fotky z", kdy]].filter(p => p[1]);
-  $("#par").innerHTML = P.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
-  // box vpravo (PC, Mark 1. 12.): stejné parametry jako dole (dole se na PC skryjí); krátký popis se doplní u textu
-  $("#fakta").innerHTML = P.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+  const IK = {
+    typ: '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>',
+    sys: '<path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+    barva: '<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.600 6-11 6-11z"/>',
+    rozmer: '<path d="M3 8h18v8H3zM7 8v4M11 8v3M15 8v4M19 8v3"/>',
+    vyska: '<path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/>',
+    misto: '<path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',
+    datum: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>'
+  };
+  const ikona = k => /výška/i.test(k) ? "vyska" : /Rozměr/i.test(k) ? "rozmer" : k === "Typ stavby" ? "typ" : /^Systém/.test(k) ? "sys" : /^Barva/.test(k) ? "barva" : k === "Místo" ? "misto" : "datum";
+  const P = [["Typ stavby", typy], ["Systém a materiál", s.sys.map(popis).join(", ")], ["Barva konstrukce", s.barva && KR.label.barva[s.barva]], ...(s.rozmer || []), ["Místo", lok], ["Realizace", kdy]].filter(p => p[1]);
+  const polozka = ([k, v], pul) => { const i = ikona(k);
+    return `<div class="fk${pul && (i === "rozmer" || i === "vyska") ? " pul" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true">${IK[i]}</svg><div><dt>${k}</dt>` + `<dd>${esc(v)}</dd>` + `</div></div>`; };
+  $("#par").innerHTML = P.map(p => polozka(p, false)).join("");
+  // box vpravo (PC): stejné parametry s ikonkami; rozměr a výška vedle sebe, systémy jako štítky
+  $("#fakta").innerHTML = P.map(p => polozka(p, true)).join("");
 
   // konec stránky: formulář rovnou ve stránce (i na mobilu) a miniatura stavby
   KRpoptat.vlozit($("#askF"), { id: s.id });
@@ -470,8 +484,6 @@ document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
   /* převod obsahu (30. 11.): s.bloky = doslovná struktura textu ze starého webu [["p",t]|["h3",t]|["ul",[bod|[štítek,zbytek]]]] */
   if (Array.isArray(s.bloky) && s.bloky.length) textH = s.bloky.map(([k, v]) => k === "h3" ? `<h3>${esc(v)}</h3>` : k === "ul" ? `<ul class="body">${v.map(b => `<li>${Array.isArray(b) ? `<b>${esc(b[0])}:</b> ${esc(b[1])}` : esc(b)}</li>`).join("")}</ul>` : `<p>${esc(v)}</p>`).join("");
   $("#text").innerHTML = textH;
-  // krátký popis do boxu vpravo: první věta textu stavby (doslovně), jen když je rozumně krátká
-  { const v1 = vetyZ(raw)[0] || ""; if (v1.length >= 40 && v1.length <= 240) $("#fakta").insertAdjacentHTML("beforebegin", `<p class="ask-pop">${esc(v1)}</p>`); }
 
   // podobné stavby (3 karty stejného typu) a odkaz na všechny
   const sc = x => x.sys.filter(k => s.sys.includes(k)).length + (x.barva && x.barva === s.barva ? 1 : 0);
@@ -481,6 +493,6 @@ document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
   $("#moreF").href = "realizace.html?typ=" + o; $("#moreF").textContent = `Všechny stavby: ${oPl.toLowerCase()}`;
 })();
 </script>
-<script src="pripominky.js?v=20261201d" defer></script>
+<script src="pripominky.js?v=20261201e" defer></script>
 </body>
 </html>
