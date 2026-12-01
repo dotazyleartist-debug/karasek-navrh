@@ -129,11 +129,10 @@ section.sec{padding:96px 0}
   .mil h3{font-size:20px}
   .sr{grid-template-columns:minmax(0,1fr);gap:20px}
 }
-/* hero s videem na pozadí (1. 12. 2026): fotka vždy, video jen PC bez omezení pohybu, výška pevná (bez CLS) */
+/* hero s fotkou na pozadí (1. 12. 2026, Mark: „Jen fotka“), výška pevná (bez CLS) */
 body.rytmus main>section.oh{position:relative;isolation:isolate;overflow:hidden;padding:0;height:min(72vh,680px);min-height:560px;display:flex;color:#fff;background:#0b3a52}
-.oh-p,.oh-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
-.oh-v{z-index:-2;opacity:0;transition:opacity .8s}
-.oh-v.on{opacity:1}
+.oh-p{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-3}
+@media (max-width:700px){.oh-p{object-position:50% 40%}}
 .oh-s{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,24,34,.74) 0%,rgba(6,24,34,.62) 45%,rgba(6,24,34,.82) 100%)}
 .oh-in{display:flex;flex-direction:column;width:100%}
 .oh .crumbs,.oh .crumbs a{color:#fff}
@@ -171,7 +170,6 @@ body.rytmus main>section.oc+section.ov{padding-top:var(--sek-y)!important}
   .oh-a{flex-direction:column;align-items:stretch;width:100%;margin-top:24px}
   .oh-a .btn{width:100%;white-space:normal}
   .oh-c{padding:16px 0 36px}
-  .oh-v{display:none}
 }
 </style>
 <link rel="stylesheet" href="vzhled.css?v=20261201s">
@@ -184,7 +182,6 @@ body.rytmus main>section.oc+section.ov{padding-top:var(--sek-y)!important}
 <main id="obsah">
 <section class="phd oh" aria-labelledby="h-oh">
   <picture><source media="(max-width: 700px)" srcset="../assets/video/hero-mobil-poster.jpg" width="720" height="1280"><img class="oh-p" width="1920" height="1080" decoding="async" fetchpriority="high" src="../assets/video/hero-pc-poster.jpg" alt=""></picture>
-  <video class="oh-v" id="ohv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="../assets/video/hero-pc.mp4?v=20261128g"></video>
   <div class="oh-s" aria-hidden="true"></div>
   <div class="wrap oh-in">
     <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">O nás</span></nav>
@@ -280,14 +277,6 @@ document.querySelector("#tvarVid .pl").addEventListener("click", e => {
   f.title = "Video: Rostislav Karásek ukazuje zimní zahradu Patio Living Therm"; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
   box.querySelector("img").remove(); e.currentTarget.remove(); box.appendChild(f); f.focus();
 });
-/* video v hlavičce: jen PC, ne při omezení pohybu ani úsporných datech, spustí se až po načtení stránky */
-(() => { const v = document.getElementById("ohv"); if (!v) return;
-  const mq = matchMedia("(prefers-reduced-motion: reduce)"), wide = matchMedia("(min-width: 701px)"), sd = navigator.connection && navigator.connection.saveData;
-  const go = () => { if (mq.matches || !wide.matches || sd || v.src) return; v.preload = "auto"; v.src = v.dataset.src; v.play().then(() => v.classList.add("on")).catch(() => {}); };
-  mq.addEventListener && mq.addEventListener("change", () => { if (mq.matches) { v.pause(); v.classList.remove("on"); } });
-  const start = () => { if (!("IntersectionObserver" in window)) return go(); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); go(); } }).observe(v); };
-  document.readyState === "complete" ? setTimeout(start, 300) : addEventListener("load", () => setTimeout(start, 300));
-})();
 /* „Kde montujeme“: jednotné znění ze sdílené funkce, bez ní zůstává výchozí text */
 if (window.KRkde) { const p = document.getElementById("kdeP"), r = window.KRkde("", ""); if (typeof r === "string") p.innerHTML = r; else if (r && r.nodeType) p.replaceChildren(r); }
 </script>

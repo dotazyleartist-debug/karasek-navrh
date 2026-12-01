@@ -362,7 +362,7 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
   .kf input[type=text],.kf input[type=tel],.kf input[type=email]{min-height:52px}
   .mbar{display:none!important}
   /* Mark 30. 11. 2026: lišta V1 („1b“) – Zavolat + Nezávazná poptávka, popisky slovy */
-  body.s-bn{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
+  body.s-bn{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
   .bn{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .2s}
   .bn>a,.bn>button{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border:0;border-radius:12px;font:700 16px/1 var(--f);text-decoration:none;cursor:pointer;padding:0 12px;white-space:nowrap}
   .bn .bn-tel{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #c3cad0}
