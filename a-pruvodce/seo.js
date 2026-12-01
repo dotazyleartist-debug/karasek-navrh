@@ -62,7 +62,7 @@
   const SOUBOR = { "index.html": "uvod", "": "uvod", "sluzby.html": "sluzby", "kategorie.html": "kategorie", "produkt.html": "produkt", "realizace.html": "realizace",
     "stavba.html": "stavba", "recenze.html": "recenze", "radce.html": "radce", "postup.html": "postup", "showroom.html": "showroom", "o-nas.html": "onas",
     "kontakt.html": "kontakt", "poptavka.html": "poptavka", "dekujeme.html": "dekujeme", "videa.html": "videa", "region.html": "region",
-    "ochrana-osobnich-udaju.html": "gdpr", "cookies.html": "cookies" };
+    "ochrana-osobnich-udaju.html": "gdpr", "cookies.html": "cookies", "clanek.html": "clanek" };
   const SLUZBA = { zahrada: "Zimní zahrady", zaskleni: "Zasklení teras a pergol", pergola: "Pergoly", stineni: "Stínění" };
   const KRAJ = { "jizni-cechy": "Jihočeský kraj", plzensko: "Plzeňský kraj", vysocina: "Kraj Vysočina" };
   /* archivy realizací: doložená je jen /kategorie/zimni-zahrady/; ostatní termíny typů NEOVĚŘENO (O-TEC-2), proto parametr na /realizace/.
@@ -91,6 +91,13 @@
       const typy = s.typ.map(t => KR.label.typ[t]).join(" + "), lok = s.lok ? ", " + KR.label.lokalita[s.lok] : "";
       return { klic: "stavba", s, url: s.odkaz, h1: KR.nazev ? KR.nazev(s)[0] : s.n, title: fit(s.n, 60 - 20) + " – realizace Karásek",
         desc: fitD(`${s.n}. ${typy}${lok}: fotky, systém, barva a parametry hotové stavby. Podobnou vám spočítáme po zaměření zdarma.`) };
+    }
+    /* článek rádce: data z rejstříku KRclanky [slug, název, datum, rubriky, popis, hlavní fotka]; články zůstávají v kořeni webu (/<slug>/) */
+    if (p === "clanek") {
+      const r = (window.KRclanky || []).find(x => x[0] === q.get("c"));
+      if (!r) return { klic: "clanek", nf: true };
+      return { klic: "clanek", c: r, url: `${K}/${r[0]}/`, h1: r[1], title: `${r[1]} | Karásek s.r.o.`, desc: r[4] || undefined,
+        img: r[5] ? abs(`../assets/clanky/${r[5]}`) : undefined };
     }
     if (p === "realizace") {
       const f = filtry(q);
@@ -150,6 +157,11 @@
   };
 
   const drobky = () => {
+    if (page() === "clanek") {
+      const I = info(); if (!I.c) return null;
+      const C = [["index.html", "Úvod"], ["radce.html", "Jak vybrat"], ["", I.h1]];
+      return { "@type": "BreadcrumbList", itemListElement: C.map(([h, n], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: i === C.length - 1 ? I.url : cil(abs(h)) })) };
+    }
     if (typeof window.KRcesta !== "function") return null;
     const C = window.KRcesta();
     return { "@type": "BreadcrumbList", itemListElement: C.map(([h, n], i) => ({ "@type": "ListItem", position: i + 1, name: n,
@@ -181,6 +193,11 @@
       G.push({ ...web, "@type": "CollectionPage", ...(p === "realizace" ? { mainEntity: { "@type": "ItemList", numberOfItems: L.length,
         itemListElement: L.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.n, url: s.odkaz })) } } : {}) });
     }
+    if (p === "clanek" && I.c) {
+      G.push({ "@type": "BlogPosting", "@id": I.url + "#clanek", headline: I.h1, ...(I.desc ? { description: I.desc } : {}), url: I.url,
+        mainEntityOfPage: { "@type": "WebPage", "@id": I.url }, inLanguage: "cs", ...(I.c[2] ? { datePublished: I.c[2] } : {}),
+        ...(I.img ? { image: I.img } : {}), author: { "@id": FID }, publisher: { "@id": FID } });
+    }
     if (p === "stavba" && I.s) {
       const th = [...document.querySelectorAll("#thumbs button:not(.vid) img")].map(i => [i.getAttribute("src").replace(/-t\.jpg$/, ".jpg"), i.getAttribute("alt")]);
       const im = (th.length ? th : [[`../assets/foto/${I.s.id}.jpg`, I.s.n]]).map(([s, c]) => fotka(s, c));
@@ -197,6 +214,7 @@
 
   function hlavniFoto(I) {
     if (I.s) return abs(`../assets/foto/${I.s.id}.jpg`);
+    if (I.img) return I.img;
     if (page() === "uvod") return abs("../assets/video/hero-pc-poster.jpg");
     const i = document.querySelector('main img[fetchpriority="high"]') || [...document.querySelectorAll("main img")].find(x => /\.jpe?g/.test(x.getAttribute("src") || ""));
     return abs(i ? i.getAttribute("src") : "../assets/foto/29570.jpg");
