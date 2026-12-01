@@ -1,12 +1,11 @@
 /* Vrstva připomínek k návrhu webu Karásek (jen prototyp na GitHub Pages, do WordPressu nepatří).
-   Tlačítko „Poznámky“ je vidět na každé stránce návrhu; klíč (CFG.klic) posílá skript sám a chrání jen zápis do tabulky.
-   ?pripominky=vypnout tlačítko v tomto prohlížeči schová, ?pripominky=zapnout vrátí. Bez CFG.api běží ukázkový režim (ukládá jen do tohoto prohlížeče).
+   Tlačítko „Poznámky“ se ukáže jen s klíčem: odkaz ?pripominky=KLÍČ ho uloží do prohlížeče a pak je tlačítko na každé stránce návrhu.
+   ?pripominky=vypnout tlačítko v tomto prohlížeči schová, ?pripominky=zapnout klíč smaže. Bez klíče se nic nevykreslí a nic neposílá. Bez CFG.api běží ukázkový režim (ukládá jen do tohoto prohlížeče).
    Úložiště: Google tabulka + Apps Script (05-realizace/2026-12-01-pripominky/Code.gs). Cizí logiku webu nemění. */
 (function () {
   "use strict";
   var CFG = {
     api: "https://script.google.com/macros/s/AKfycbw3NcRRKRpVHUs3v_VdGVikEipfzWhBU98VKBqE0mPO9jiULmBUIemxmjDMvOuNzoe48Q/exec", // URL webové aplikace Apps Script (…/exec); prázdné = ukázkový režim
-    klic: "l97xh1ubvlqg", // musí sedět s KLIC v Code.gs; posílá se sám, nikdo ho nemusí znát
     snimekLib: "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
     verze: "20261201g"
   };
@@ -25,14 +24,14 @@
   function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
 
   /* klíč z URL → prohlížeč; parametr z adresy uklidíme, ostatní parametry (id stavby…) zůstanou */
-  /* tlačítko je vidět vždy; klíč z konfigurace jen chrání zápis. ?pripominky=vypnout ho v tomto prohlížeči schová, ?pripominky=zapnout vrátí */
+  /* klíč v souboru není: bez ?pripominky=KLÍČ (nebo uloženého klíče v prohlížeči) se vrstva nevykreslí a nic se nenačítá ani neposílá */
   var klic = lsGet(LS_KLIC);
-  if (klic === "-") klic = null; else if (!klic) klic = CFG.klic;
+  if (klic === "-") klic = null;
   var qs = new URLSearchParams(location.search);
   if (qs.has("pripominky")) {
     var v = (qs.get("pripominky") || "").trim();
     if (v === "vypnout") { lsSet(LS_KLIC, "-"); klic = null; }
-    else if (!v || v === "zapnout") { lsSet(LS_KLIC, null); klic = CFG.klic; }
+    else if (!v || v === "zapnout") { lsSet(LS_KLIC, null); klic = null; }
     else { lsSet(LS_KLIC, v); klic = v; }
     qs.delete("pripominky");
     var zbytek = qs.toString();
@@ -40,7 +39,7 @@
   }
   if (!klic) {
     var bezKlice = document.getElementById("krp-prehled");
-    if (bezKlice) bezKlice.innerHTML = '<p class="krp-prazdne">Poznámky jsou v tomto prohlížeči vypnuté. Zapnete je odkazem s ?pripominky=zapnout na konci adresy.</p>';
+    if (bezKlice) bezKlice.innerHTML = '<p class="krp-prazdne">Přehled poznámek je jen pro odkaz s klíčem.</p>';
     return;
   }
 
