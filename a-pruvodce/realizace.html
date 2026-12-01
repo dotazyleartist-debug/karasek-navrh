@@ -5,7 +5,7 @@
 <meta charset="utf-8"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Realizace zimních zahrad, zasklení a pergol | Karásek</title>
-<meta name="description" content="995 zveřejněných realizací z více než 6500 staveb. Filtrujte podle typu, systému, barvy a kraje, u každé stavby fotky a parametry.">
+<meta name="description" content="957 zveřejněných realizací z více než 6500 staveb. Filtrujte podle typu, systému, barvy a kraje, u každé stavby fotky a parametry.">
 <meta name="kr:cilova-url" content="https://karasek.cz/realizace/">
 <script src="seo.js?v=20261128d" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -199,7 +199,7 @@ p{margin:0}
       <ul class="proof" aria-label="Hodnocení a fakta">
         <li class="g"><b class="gn">4,9</b><svg aria-hidden="true"><use href="#i-star"/></svg><span><b>Google</b>, ze 110 recenzí k&nbsp;11.&nbsp;11.&nbsp;2026</span></li>
         <li><b>Firmy.cz</b><span>98,9 % k&nbsp;11.&nbsp;11.&nbsp;2026</span></li>
-        <li><b>6500+</b> realizací celkem, z toho 995 zveřejněných</li>
+        <li><b>6500+</b> realizací celkem, z toho <span data-kr-pocet>957</span> zveřejněných</li>
       </ul>
     </div>
   </div>
@@ -230,7 +230,7 @@ p{margin:0}
     <div class="acts" id="acts" aria-label="Aktivní filtry"></div>
   </div>
   <div class="rgrid" id="grid"></div>
-  <p class="after"><button type="button" class="btn btn-red" data-poptat="">Nezávazná poptávka</button><a href="https://karasek.cz/reference/">Všech 995 zveřejněných realizací na karasek.cz</a></p>
+  <p class="after"><button type="button" class="btn btn-red" data-poptat="">Nezávazná poptávka</button></p>
 </section>
 </main>
 
@@ -348,5 +348,7 @@ p{margin:0}
   update(false);
 })();
 </script>
+<script>/* počet zveřejněných realizací z dat (převod obsahu 30. 11.), v textu záloha 957 */
+(() => { const n = window.KR && KR.stavby && KR.stavby.length; if (n > 32) document.querySelectorAll("[data-kr-pocet]").forEach(e => e.textContent = n); })();</script>
 </body>
 </html>

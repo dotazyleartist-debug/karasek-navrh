@@ -650,3 +650,46 @@ a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{
     document.head.appendChild(sc);
   }
 })();
+
+/* Jemné animace (Mark 30. 11.): načtení čísel od nuly a lehké odhalení sekcí a karet; jen opacity a transform, bez JS i při reduced-motion je vše hned vidět */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const de = document.documentElement; de.classList.add("js-anim");
+  const NUM = /^(\d{1,3}(?:[  ]\d{3})+|\d+)(?:,(\d+))?([\s ]*(?:%|m²)?\+?)$/;
+  const NSEL = ".proof b,.pd b,.facts b,.rv-n b,.gn", RSEL = "main section .head,main .card,main .pick,main blockquote.q";
+  const pend = new Set(), seen = new WeakSet();
+  let zacal = false;
+  const mer = (o) => { o.b.textContent = o.txt; o.b.style.minWidth = ""; const d = getComputedStyle(o.b).display;
+    if (d === "inline") o.b.style.display = "inline-block";
+    o.b.style.minWidth = o.b.getBoundingClientRect().width + "px"; };
+  const fmt = (o, v) => { let i = Math.floor(v), s = o.d ? v.toFixed(o.d.length) : String(i);
+    let [ci, de2] = s.split("."); if (o.sep) ci = ci.replace(/\B(?=(\d{3})+(?!\d))/g, o.sep);
+    return ci + (de2 ? "," + de2 : "") + o.suf; };
+  const hotovo = (o) => { pend.delete(o); o.b.textContent = o.txt; o.b.style.minWidth = ""; o.b.style.display = ""; if (!o.b.getAttribute("style")) o.b.removeAttribute("style"); };
+  const spust = (o) => { if (o.run || !pend.has(o)) return; o.run = true; mer(o); const t0 = performance.now(), D = 1000;
+    const f = (t) => { if (!pend.has(o)) return; const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      if (k >= 1) return hotovo(o); o.b.textContent = fmt(o, o.v * e); requestAnimationFrame(f); };
+    o.b.textContent = fmt(o, 0); requestAnimationFrame(f); };
+  const ionum = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ionum.unobserve(e.target); spust(e.target._kn); } }), { threshold: .6 });
+  const cislo = (b) => { if (seen.has(b) || b.children.length) return; seen.add(b);
+    const txt = b.textContent, m = NUM.exec(txt); if (!m) return;
+    const sep = (m[1].match(/[  ]/) || [""])[0], v = parseFloat(m[1].replace(/[  ]/g, "") + (m[2] ? "." + m[2] : ""));
+    const o = { b, txt, v, d: m[2] || "", sep, suf: m[3] }; b._kn = o; pend.add(o);
+    mer(o); b.textContent = fmt(o, 0); ionum.observe(b); };
+  const rvi = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; rvi.unobserve(e.target);
+    const el = e.target; el.classList.add("ani-in"); setTimeout(() => el.classList.remove("ani-rv", "ani-in"), 600 + (parseFloat(el.style.getPropertyValue("--ani-d")) || 0) * 1000); }), { rootMargin: "0px 0px -6% 0px" });
+  const odhal = (el) => { if (seen.has(el)) return; seen.add(el);
+    const r = el.getBoundingClientRect(); if (!r.height || r.top < innerHeight || r.right < 0 || r.left > innerWidth) return;
+    const sib = [...(el.parentElement ? el.parentElement.children : [])].filter(x => x.matches(RSEL)), i = sib.indexOf(el);
+    if (i > 0) el.style.setProperty("--ani-d", Math.min(i, 5) * .06 + "s");
+    el.classList.add("ani-rv"); rvi.observe(el); };
+  const sken = () => { document.querySelectorAll(NSEL).forEach(cislo); document.querySelectorAll(RSEL).forEach(odhal); };
+  /* pojistka: tisk, snímky a stránka bez interakce ukážou vše hned (nic nezůstane neviditelné ani na nule) */
+  const vse = () => { pend.forEach(hotovo); document.querySelectorAll(".ani-rv").forEach(el => { el.classList.remove("ani-rv", "ani-in"); }); };
+  let rAF = 0; const plan = () => { if (!rAF) rAF = requestAnimationFrame(() => { rAF = 0; sken(); }); };
+  sken();
+  new MutationObserver(plan).observe(document.body, { childList: true, subtree: true });
+  let inter = false; ["scroll", "pointerdown", "keydown", "touchstart", "wheel"].forEach(n => addEventListener(n, () => { inter = true; }, { once: true, passive: true }));
+  addEventListener("load", () => setTimeout(() => { if (!inter) vse(); }, 4000));
+  addEventListener("beforeprint", vse);
+})();
