@@ -448,3 +448,24 @@ html.js-anim .ani-rv.ani-in{opacity:1;transform:none}
   .btn:hover:not(:active),.card:hover{transform:none}
 }
 @media print{ html.js-anim .ani-rv{opacity:1;transform:none;transition:none} }
+
+/* 18. Premium rytmus podstránek (Mark 1. 12. večer: „premium spacing“, laťka = Jak vybrat / radce.html).
+   Zapíná se třídou body.rytmus. Mezi sekcemi vždy jedna mezera --sek-y (8px mřížka): bílá za bílou nemá horní odsazení,
+   světle modrá sekce (.soft) má odsazení z obou stran, hero (.phd, spodek 48) + 16 = 64 k první sekci, na konci vždy .dalsi.
+   Tokeny pro ostatní stránky: --sek-y (64/56), --sek-h2 (mezera pod nadpisem sekce 32/24), --sek-gap (mřížky karet 24/16). */
+:root{--sek-y:64px;--sek-h2:32px;--sek-gap:24px}
+@media (max-width:820px){ :root{--sek-y:56px;--sek-h2:24px;--sek-gap:16px} }
+body.rytmus main>section:not(.phd):not(.dalsi){padding-block:var(--sek-y)}
+body.rytmus main>section:not(.phd):not(.dalsi):not(.soft)+section:not(.soft):not(.dalsi){padding-top:0}
+body.rytmus main>.phd+section:not(.soft):not(.dalsi){padding-top:var(--s-2)}
+body.rytmus main>.phd{padding-bottom:var(--s-6)}
+body.rytmus main>.dalsi{margin-top:0}
+body.rytmus .soft{background:var(--modra-50)}
+/* hlavička sekce: nadpis + krátký perex, pak obsah vždy stejně daleko */
+body.rytmus .sek-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px var(--s-6);margin:0 0 var(--sek-h2)}
+body.rytmus .sek-h h2{font-size:var(--fs-h2);line-height:1.12;margin:0}
+body.rytmus .sek-h p{margin:var(--s-1) 0 0;color:var(--muted);font-size:var(--fs-body);line-height:1.6;max-width:62ch}
+body.rytmus .sek-h>div{min-width:0}
+/* .dalsi s formulářem: text nahoře u formuláře, ne uprostřed prázdné plochy */
+.dalsi:has(form) .dalsi-g,.dalsi:has(.kf-box) .dalsi-g{align-items:start}
+@media (min-width:821px){ .dalsi:has(form) .dalsi-g>div:first-child,.dalsi:has(.kf-box) .dalsi-g>div:first-child{position:sticky;top:120px} }
