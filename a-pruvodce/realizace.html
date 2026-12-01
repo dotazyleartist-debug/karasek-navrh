@@ -215,7 +215,7 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
   <div class="phd-g">
   <div class="phd-t">
     <h1>Naše realizace</h1>
-    <p class="phd-lead">Skutečné stavby, které jsme navrhli a namontovali. Vyberte typ, systém, barvu nebo lokalitu a u každé pošlete poptávku na podobnou.</p>
+    <p class="phd-lead">Skutečné stavby, které jsme navrhli a namontovali. Vyberte typ, systém nebo barvu a u každé pošlete poptávku na podobnou.</p>
     <div class="phd-a"><button type="button" class="btn btn-red" data-poptat="">Nezávazná poptávka</button><a class="lnk" href="radce.html">Jak vybrat<svg class="arr" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     <ul class="cisla3 phd-x" aria-label="Hodnocení a počet realizací">
       <li><b class="cn"><span class="cs" aria-hidden="true">★</span> 4,9</b><span class="cl">110 recenzí Google</span></li>
@@ -235,7 +235,6 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
       <div class="sheet-head"><h2 id="fh">Filtry</h2><button type="button" class="sheet-close" id="sheetClose"><svg aria-hidden="true"><use href="#i-x-ink"/></svg>Zavřít</button></div>
       <div class="dd" data-k="system"><p class="dd-l" id="l-system">Systém nebo materiál</p><button type="button" class="ddf" aria-expanded="false" aria-controls="p-system"></button><div class="pop" id="p-system" role="group" aria-labelledby="l-system"></div></div>
       <div class="dd" data-k="barva"><p class="dd-l" id="l-barva">Barva konstrukce</p><button type="button" class="ddf" aria-expanded="false" aria-controls="p-barva"></button><div class="pop" id="p-barva" role="group" aria-labelledby="l-barva"></div></div>
-      <div class="dd" data-k="lokalita"><p class="dd-l" id="l-lokalita">Lokalita</p><button type="button" class="ddf" aria-expanded="false" aria-controls="p-lokalita"></button><div class="pop" id="p-lokalita" role="group" aria-labelledby="l-lokalita"></div></div>
       <div class="sheet-foot">
         <button type="button" class="btn btn-line" id="sheetClear">Zrušit vše</button>
         <button type="button" class="btn btn-red" id="sheetDone">Ukázat stavby</button>
@@ -263,7 +262,7 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
 
 <footer id="kontakt"></footer>
 <script src="web.js?v=20261130u"></script>
-<script src="realizace-data.js?v=20261130u"></script>
+<script src="realizace-data.js?v=20261201lok"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -271,7 +270,7 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const clean = f => { for (const k of KEYS) if (f[k] && !D.label[k][f[k]]) f[k] = ""; return f; };
   let f = clean(D.fromURL());
-  const NAZEV = { system: "Systém", barva: "Barva", lokalita: "Lokalita" };
+  const NAZEV = { system: "Systém", barva: "Barva" };
   const mq = matchMedia("(max-width: 820px)");
 
   // --- volby ---
@@ -279,7 +278,6 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
   $("#tabs").innerHTML = `<button type="button" class="tab" data-k="typ" data-v="">Vše <span></span></button>` + D.typy.map(([k, , pl]) => `<button type="button" class="tab" data-k="typ" data-v="${k}">${pl} <span></span></button>`).join("");
   $("#p-system").innerHTML = D.systemy.map(([g, list]) => `<span class="sub">${g}</span>${list.map(([k, n]) => opt("system", k, n)).join("")}`).join("");
   $("#p-barva").innerHTML = D.barvy.map(([k, n, c]) => opt("barva", k, `<span class="sw" style="background:${c}"></span>${n}`)).join("");
-  $("#p-lokalita").innerHTML = D.lokality.map(([k, n]) => opt("lokalita", k, n)).join("") + `<p class="note">Lokalitu uvádíme jen u staveb, kde je v popisu.</p>`;
 
   const PAGE = 24; let shown = PAGE;
   const grid = $("#grid"), count = $("#count"), acts = $("#acts");

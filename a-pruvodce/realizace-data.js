@@ -174,8 +174,8 @@ window.KR = (() => {
     if (!PLNA.has(s.id) && o.b.length) s.vytah =o.b.map(([t, v]) => t === "ul" ? v.map(x => Array.isArray(x) ? x.join(": ") : x).join(" ") : v).join(" ");
     if (o.popis) s.popis = o.popis;
   };
-  const KEYS = ["typ", "system", "barva", "lokalita"];
-  // filtr: f = {typ, system, barva, lokalita}, prázdná hodnota = vše
+  const KEYS = ["typ", "system", "barva"]; /* lokalita jako filtr pryč (Mark 1. 12. 2026), parametr ?lokalita= se ignoruje */
+  // filtr: f = {typ, system, barva}, prázdná hodnota = vše; lokalita v match zůstává jen pro starý kód, ve filtru není
   const match = (s, f) =>
     (!f.typ || s.typ.includes(f.typ)) &&
     (!f.system || s.sys.includes(f.system)) &&
