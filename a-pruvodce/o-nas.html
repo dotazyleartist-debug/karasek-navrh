@@ -133,6 +133,10 @@ section.sec{padding:96px 0}
 body.rytmus main>section.oh{position:relative;isolation:isolate;overflow:hidden;padding:0;height:min(72vh,680px);min-height:560px;display:flex;color:#fff;background:#0b3a52}
 .oh-p{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-3}
 @media (max-width:700px){.oh-p{object-position:50% 40%}}
+/* video O nás: vlastní klidná smyčka 10,8 s (assets/video/onas-smycka.py), jiné fotky než úvod; mobil a omezený pohyb = jen fotka */
+.oh-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity .8s ease}
+.oh-v.on{opacity:1}
+@media (max-width:700px),(prefers-reduced-motion:reduce){.oh-v{display:none}}
 .oh-s{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,24,34,.74) 0%,rgba(6,24,34,.62) 45%,rgba(6,24,34,.82) 100%)}
 .oh-in{display:flex;flex-direction:column;width:100%}
 .oh .crumbs,.oh .crumbs a{color:#fff}
@@ -160,7 +164,7 @@ body.rytmus main>section.oc+section.ov{padding-top:var(--sek-y)!important}
 @media (max-width:820px){
   .cis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 0}
   .cis li:nth-child(odd){border-left:0}
-  .cis b{font-size:30px}
+  .cis b{font-size:24px}
   .ov .phd-v{margin:0 -16px;max-width:none}
 }
 @media (max-width:700px){
@@ -181,13 +185,14 @@ body.rytmus main>section.oc+section.ov{padding-top:var(--sek-y)!important}
 
 <main id="obsah">
 <section class="phd oh" aria-labelledby="h-oh">
-  <picture><source media="(max-width: 700px)" srcset="../assets/video/hero-mobil-poster.jpg" width="720" height="1280"><img class="oh-p" width="1920" height="1080" decoding="async" fetchpriority="high" src="../assets/video/hero-pc-poster.jpg" alt=""></picture>
+  <picture><source media="(max-width: 700px)" srcset="../assets/video/onas-mobil-poster.jpg" width="720" height="1280"><img class="oh-p" width="1600" height="900" decoding="async" fetchpriority="high" src="../assets/video/onas-pc-poster.jpg" alt=""></picture>
+  <video class="oh-v" muted loop playsinline preload="none" poster="../assets/video/onas-pc-poster.jpg" aria-hidden="true" tabindex="-1" data-webm="../assets/video/onas-pc.webm" data-mp4="../assets/video/onas-pc.mp4"></video>
   <div class="oh-s" aria-hidden="true"></div>
   <div class="wrap oh-in">
     <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">O nás</span></nav>
     <div class="oh-c">
       <h1 id="h-oh">Rodinná firma z Českých Budějovic</h1>
-      <p class="oh-l">Od roku 1992 vyrábíme, zaměřujeme a montujeme zimní zahrady, zasklení teras, pergoly a stínění. Showroom máme v Českých Budějovicích.</p>
+      <p class="oh-l">Od roku 1992 vyrábíme, zaměřujeme a montujeme zimní zahrady, zasklení teras, pergoly a stínění.</p>
       <div class="oh-a">
         <button type="button" class="btn btn-red" data-poptat="" data-tema="Showroom">Domluvit návštěvu showroomu</button>
         <a class="btn btn-bila" href="realizace.html">Prohlédnout realizace</a>
@@ -267,7 +272,7 @@ body.rytmus main>section.oc+section.ov{padding-top:var(--sek-y)!important}
 
 <footer id="kontakt"></footer>
 
-<script src="realizace-data.js?v=20261130u"></script>
+<script src="realizace-data.js?v=20261201lok"></script>
 <script src="web.js?v=20261130u"></script>
 <script>
 /* YouTube až po kliknutí (bez cookies před souhlasem) */
@@ -279,6 +284,16 @@ document.querySelector("#tvarVid .pl").addEventListener("click", e => {
 });
 /* „Kde montujeme“: jednotné znění ze sdílené funkce, bez ní zůstává výchozí text */
 if (window.KRkde) { const p = document.getElementById("kdeP"), r = window.KRkde("", ""); if (typeof r === "string") p.innerHTML = r; else if (r && r.nodeType) p.replaceChildren(r); }
+</script>
+<script>
+/* hero video: načte se jen na PC bez omezeného pohybu, do té doby je vidět fotka */
+(function(){var v=document.querySelector(".oh-v");if(!v||!window.matchMedia)return;
+var mq=matchMedia("(min-width:701px) and (prefers-reduced-motion:no-preference)");
+function go(){if(!mq.matches){v.pause();return}if(!v.dataset.on){v.dataset.on="1";
+v.innerHTML='<source src="'+v.dataset.webm+'" type="video/webm"><source src="'+v.dataset.mp4+'" type="video/mp4">';v.load()}
+var p=v.play();if(p&&p.catch)p.catch(function(){})}
+v.addEventListener("playing",function(){v.classList.add("on")});
+go();if(mq.addEventListener)mq.addEventListener("change",go)})();
 </script>
 <script src="pripominky.js?v=20261201g" defer></script>
 </body>

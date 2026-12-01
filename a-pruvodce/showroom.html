@@ -167,7 +167,72 @@ section.sec{padding:96px 0}
   .box h2{font-size:24px}
 }
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261201r">
+<link rel="stylesheet" href="vzhled.css?v=20261201s">
+<style>
+
+/* mapa: statický obrázek (OSM) + špendlík uprostřed; celý obrázek je odkaz na trasu */
+.kmap{position:relative;margin:0;border-radius:var(--r-card,16px);overflow:hidden;background:#e8edf0;box-shadow:0 0 0 1px var(--line,#dde2e5)}
+.kmap-a{position:absolute;inset:0;display:block;color:var(--ink);text-decoration:none}
+.kmap picture,.kmap img{display:block;width:100%;height:100%}
+.kmap img{object-fit:cover;object-position:50% 50%;transition:transform .4s}
+.kmap-a:hover img{transform:scale(1.02)}
+.kmap-pin{position:absolute;left:50%;top:50%;width:40px;height:52px;transform:translate(-50%,-100%);color:var(--modra,#0869eb);filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.kmap-l{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-100% - 62px));background:#fff;border-radius:10px;padding:8px 14px;font-size:16px;line-height:1.3;font-weight:700;white-space:nowrap;box-shadow:0 4px 16px rgba(15,20,24,.2);text-align:center}
+.kmap-l small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.kmap-go{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:#fff;border-radius:10px;font-size:16px;font-weight:700;color:var(--modra-h,#075bcc);box-shadow:0 2px 10px rgba(15,20,24,.15)}
+.kmap-a:hover .kmap-go{text-decoration:underline;text-underline-offset:4px}
+.kmap-c{position:absolute;right:0;bottom:0;z-index:1;background:rgba(255,255,255,.85);font-size:12px;line-height:1.4;padding:2px 8px;border-top-left-radius:8px;color:#333}
+.kmap-c a{color:inherit}
+.kmap-a:focus-visible{outline-offset:-4px}
+@media (prefers-reduced-motion:reduce){.kmap img{transition:none}}
+.btn .arr{width:20px;height:20px}
+.sr-map{aspect-ratio:16/10;margin-top:24px}
+@media (max-width:820px){ .kmap-go{left:auto;right:12px;bottom:26px;min-height:44px;font-size:15px} .kmap-c{right:auto;left:0;border-top-left-radius:0;border-top-right-radius:8px} }
+
+@media (max-width:820px){ .sr-map{aspect-ratio:4/3;margin-top:16px} }
+/* vycentrovaný hero s fotkou přes celou šířku + pruh údajů (1. 12. 2026, Mark: „jak si udělal O nás … tak podobně chci i showroom i jak to probíhá i kontakt“); vzor o-nas.html */
+main>section.oh{position:relative;isolation:isolate;overflow:hidden;padding:0!important;height:min(72vh,680px);min-height:560px;display:flex;color:#fff;background:#0b3a52}
+main>section.oh .oh-p{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 55%;z-index:-3}
+main>section.oh .oh-s{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,24,34,.74) 0%,rgba(6,24,34,.62) 45%,rgba(6,24,34,.82) 100%)}
+main>section.oh .oh-in{display:flex;flex-direction:column;width:100%}
+main>section.oh .crumbs,main>section.oh .crumbs a{color:#fff}
+main>section.oh .crumbs a{text-decoration-color:rgba(255,255,255,.7)}
+main>section.oh .oh-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 0 48px}
+main>section.oh h1{font-size:var(--fs-h1,52px);line-height:1.08;letter-spacing:-.022em;max-width:18ch;margin:0;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+main>section.oh .oh-l{font-size:21px;line-height:1.55;max-width:46ch;margin:20px 0 0;color:#fff}
+main>section.oh h1,main>section.oh .oh-l{text-wrap:balance}
+main>section.oh .oh-a{display:flex;flex-wrap:wrap;gap:12px 16px;justify-content:center;margin-top:32px}
+.btn-bila{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.btn-bila:hover{background:#fff;color:var(--ink)}
+/* pruh údajů pod hero */
+main>section.oc{padding:48px 0 var(--sek-y,64px)!important;background:#fff}
+main>section.oc+section:not(.soft):not(.dark){padding-top:0!important}
+.cis{list-style:none;margin:0 auto;padding:0;display:flex;justify-content:center;max-width:960px}
+.cis li{flex:1 1 0;min-width:0;padding:4px 16px;border-left:1px solid var(--line);text-align:center}
+.cis li:first-child{border-left:0}
+.cis b{display:block;font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.cis b a{color:inherit;text-decoration:underline;text-decoration-color:var(--modra,#0869eb);text-decoration-thickness:2px;text-underline-offset:6px}
+.cis b a:hover{color:var(--modra-h,#075bcc)}
+.cis li>span{display:block;margin-top:4px;font-size:15px;line-height:1.4;color:var(--muted);font-weight:600}
+@media (max-width:1100px){main>section.oh h1{font-size:44px}.cis b{font-size:28px}}
+@media (max-width:820px){
+  .cis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 0}
+  .cis li:nth-child(odd){border-left:0}
+  .cis li:last-child:nth-child(odd){grid-column:1/-1}
+  .cis li{padding:4px 8px}
+  .cis b{font-size:24px}
+}
+@media (max-width:700px){
+  main>section.oh{height:auto;min-height:600px}
+  main>section.oh .oh-p{object-position:50% 40%}
+  main>section.oh h1{font-size:34px;line-height:1.12}
+  main>section.oh .oh-l{font-size:18px;margin-top:14px}
+  main>section.oh .oh-a{flex-direction:column;align-items:stretch;width:100%;margin-top:24px}
+  main>section.oh .oh-a .btn{width:100%;white-space:normal}
+  main>section.oh .oh-c{padding:16px 0 36px}
+  main>section.oc{padding:32px 0 var(--sek-y,56px)!important}
+}
+</style>
 </head>
 <body data-page="showroom">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -175,28 +240,32 @@ section.sec{padding:96px 0}
 <header id="hd"></header>
 
 <main id="obsah">
-<div class="wrap">
-  <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Showroom</span></nav>
-
-  <section class="hero" aria-labelledby="h1">
-    <div>
-      <h1 id="h1">Showroom v Českých Budějovicích</h1>
-      <p class="lead">Přijďte se podívat, probrat terasu nad fotkami a rozměry a odnést si jasný další krok. Posuvné systémy si prohlédnete naživo.</p>
-      <div class="btns">
-        <a class="btn btn-ink" href="#navsteva">Domluvit návštěvu</a>
-        <a class="btn btn-line" href="https://mapy.cz/?q=Nemanick%C3%A1%205%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener">Naplánovat trasu</a>
+<section class="phd oh" aria-labelledby="h1">
+  <picture><source media="(max-width: 700px)" srcset="../assets/foto/29532.jpg" width="1400" height="1050"><img class="oh-p" src="../assets/video/video-move-showroom.jpg" width="1100" height="450" alt="" decoding="async" fetchpriority="high"></picture>
+  <div class="oh-s" aria-hidden="true"></div>
+  <div class="wrap oh-in">
+    <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Showroom</span></nav>
+    <div class="oh-c">
+      <h1 id="h1">Showroom v&nbsp;Českých Budějovicích</h1>
+      <p class="oh-l">Posuvné systémy si u nás vyzkoušíte naživo.</p>
+      <div class="oh-a">
+        <a class="btn btn-red" href="#navsteva">Domluvit návštěvu</a>
+        <a class="btn btn-bila" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener">Naplánovat trasu</a>
       </div>
     </div>
-    <figure><img decoding="async" src="../assets/foto/29532.jpg" alt="Bezrámové zasklení Patio Living Move na dřevěné pergole" width="1100" height="450" fetchpriority="high"><figcaption>Bezrámové zasklení Patio Living Move, ukázka realizace. Vše uvidíte v showroomu, <a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a>.</figcaption></figure>
-  </section>
+  </div>
+</section>
 
-  <ul class="facts" aria-label="Showroom ve zkratce">
-    <li><b>250 m²</b><span>plocha showroomu</span></li>
-    <li><b>Po–Pá 8–16</b><span>otevírací doba</span></li>
-    <li><b>Zdarma</b><span>parkování u showroomu</span></li>
-    <li><b>Areál Řempa</b><span><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, 370 10 České Budějovice</a></span></li>
-  </ul>
-</div>
+<section class="sec oc" aria-label="Showroom ve zkratce">
+  <div class="wrap">
+    <ul class="cis">
+      <li><b><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5</a></b><span>adresa</span></li>
+      <li><b>Po–Pá 8–16</b><span>otevírací doba</span></li>
+      <li><b>Zdarma</b><span>parkování</span></li>
+      <li><b>250 m²</b><span>plocha showroomu</span></li>
+    </ul>
+  </div>
+</section>
 
 <section class="sec" aria-labelledby="h-sys">
   <div class="wrap">
@@ -245,6 +314,15 @@ section.sec{padding:96px 0}
     <div>
       <h2 id="h-nav">Kde nás najdete</h2>
       <address class="addr"><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, Areál Řempa<span>370 10 České Budějovice</span></a></address>
+      <figure class="kmap sr-map">
+  <a class="kmap-a" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Mapa: showroom Karásek, Nemanická 5, České Budějovice. Otevřít trasu v Mapách Google">
+    <picture><source srcset="../assets/mapa-showroom.webp" type="image/webp"><img src="../assets/mapa-showroom.jpg" alt="" width="1600" height="1000" decoding="async" loading="lazy"></picture>
+    <span class="kmap-l" aria-hidden="true">Karásek · showroom<small>Nemanická 5, Areál Řempa</small></span>
+    <svg class="kmap-pin" aria-hidden="true" viewBox="0 0 40 52" width="40" height="52"><path d="M20 1C9.5 1 1 9.3 1 19.6 1 33.5 20 51 20 51s19-17.5 19-31.4C39 9.3 30.5 1 20 1z" fill="currentColor" stroke="#fff" stroke-width="2"/><circle cx="20" cy="19.5" r="7" fill="#fff"/></svg>
+    <span class="kmap-go" aria-hidden="true">Naplánovat trasu<svg class="arr" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a>
+  <small class="kmap-c">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">přispěvatelé OpenStreetMap</a></small>
+</figure>
       <dl class="vd">
         <dt>Otevřeno</dt><dd>Po–Pá 8–16</dd>
         <dt>Parkování</dt><dd>zdarma</dd>
@@ -267,7 +345,7 @@ section.sec{padding:96px 0}
 
 <footer id="kontakt"></footer>
 
-<script src="realizace-data.js?v=20261130u"></script>
+<script src="realizace-data.js?v=20261201lok"></script>
 <script src="web.js?v=20261130u"></script>
 <script>
 (() => {
