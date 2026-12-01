@@ -228,7 +228,9 @@
     meta("name", "kr:cilova-url", I.url);
     /* H1 z mapy jen u stránek, které skládá skript (typy produktů, archiv realizací); statické stránky ho mají v HTML */
     const h = document.querySelector("main h1");
-    if (h && I.h1 && (p === "produkt" || p === "realizace") && !h.children.length) h.textContent = I.h1;
+    /* typ produktu: H1 dává produkt.html (TYP.h), seo.js ho nepřepisuje; název v Service schema = skutečné H1 stránky */
+    if (p === "produkt") { if (h && h.textContent.trim()) I.h1 = h.textContent.trim(); }
+    else if (h && I.h1 && p === "realizace" && !h.children.length) h.textContent = I.h1;
     meta("property", "og:title", I.title); meta("property", "og:description", I.desc);
     meta("property", "og:type", "website"); meta("property", "og:locale", "cs_CZ"); meta("property", "og:site_name", "Karásek s.r.o.");
     meta("property", "og:image", hlavniFoto(I)); meta("name", "twitter:card", "summary_large_image");
