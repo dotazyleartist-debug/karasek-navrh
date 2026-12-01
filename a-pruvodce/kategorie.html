@@ -459,7 +459,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   .var .go .btn{flex:1}
 }
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261201r">
+<link rel="stylesheet" href="vzhled.css?v=20261201mob">
 </head>
 <body data-page="kategorie" data-o="zahrada" data-oblast="zahrada">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -660,7 +660,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 </main>
 
 <footer id="kontakt"></footer>
-<script src="web.js?v=20261130u"></script>
+<script src="web.js?v=20261201mob"></script>
 
 <div class="mbar">
   <a class="call" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
@@ -668,7 +668,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 </div>
 
 <script src="realizace-data.js?v=20261201lok"></script>
-<script src="obsah-sluzeb.js"></script><script src="katalog.js"></script><script src="sluzby-doplnky.js"></script>
+<script src="obsah-sluzeb.js"></script><script src="katalog.js"></script><script src="sluzby-doplnky.js?v=20261201mob"></script>
 <script>
 /* Obsah 4 oblastí. Jen fakta z BRIEF.md a z textů staveb (realizace-data.js / prehled-realizaci.json); popisy variant
    jsou zkrácené věty z textů konkrétních staveb, na které varianta odkazuje. Recenze nejsou přiřazené ke stavbám. */
@@ -897,6 +897,7 @@ const CITACE = {
     });
     const n = $$('#katalog [id^="k-"]').length;
     if (n) $(".acts").insertAdjacentHTML("beforeend", `<a href="#vse" class="all">Všechny typy <b>(${n})</b></a>`);
+    $(".acts .all") && $(".acts .all").addEventListener("click", () => { const d = $("#vse details"); if (d) d.open = true; });
   }
   if (typeof window.KRsrovnani === "function" && zkus(window.KRsrovnani, $("#srovnaniObsah"))) $("#srovnani").hidden = false;
   /* Zasklení (test zákazníků 1. 12.): věta o stávající pergole a porovnání systémů hned pod hero, ne až na konci stránky */
@@ -919,6 +920,7 @@ const CITACE = {
   const naKartu = () => {
     if (!/^#k-/.test(location.hash)) return;
     const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (!el) return;
+    const dd = el.closest("details"); if (dd) dd.open = true;
     el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
     el.classList.remove("hl"); void el.offsetWidth; el.classList.add("hl");
     setTimeout(() => el.classList.remove("hl"), 2400);

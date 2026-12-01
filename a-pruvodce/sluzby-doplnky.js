@@ -7,6 +7,7 @@
 .kd-h{font-size:34px;line-height:1.12;margin:0 0 8px}
 .kd-l{color:var(--muted,#4a545c);font-size:17px;max-width:680px;margin:0 0 24px}
 .kd-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.kd-d>summary{display:none}
 .kd-c{scroll-margin-top:96px;border:1px solid var(--line,#dde2e5);border-radius:14px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px;background:#fff;transition:box-shadow .3s,border-color .3s}
 .kd-c h3{font-size:19px;line-height:1.25}
 .kd-c p{font-size:15px;line-height:1.5;color:var(--muted,#4a545c);flex:1}
@@ -44,6 +45,13 @@
 @media (max-width:820px){
   .kd{padding:36px 0}.kd-h{font-size:26px}.kd-l{font-size:16px;margin-bottom:18px}
   .kd-g{grid-template-columns:1fr;gap:10px}.kd-c{padding:16px}
+  /* mobil 1. 12. (design-eye): přehled opakuje typy z karet výš → sbalený, jedno tlačítko Poptat, odkazy s plochou 44 px */
+  .kd-d>summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 18px;border:1.5px solid #c3cad0;border-radius:12px;background:#fff;font:700 17px/1.2 var(--f,inherit);cursor:pointer;list-style:none}
+  .kd-d>summary::-webkit-details-marker{display:none}
+  .kd-d>summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.2px 2.2px 0;transform:translateY(-3px) rotate(45deg);flex:none}
+  .kd-d[open]>summary{margin-bottom:12px}.kd-d[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+  .kd-a{gap:0 20px}.kd-a a{padding:12px 0;font-size:16px}
+  body .kd .kd-a button{order:-1;flex-basis:100%;min-height:48px;margin-bottom:2px;padding:0 16px;border-radius:12px;background:var(--red,#1a6fe0);color:#fff;text-decoration:none;font-size:16px}
   .kf summary{font-size:16px;padding:15px 0}.kf .kf-a{font-size:15px}
   .ks-t{display:none}.ks-m{display:grid}
   .ks-e .btn{width:100%}
@@ -62,10 +70,11 @@
     el.classList.add("kd");
     el.innerHTML = `<div class="wrap"><h2 class="kd-h" id="kd-h-${oblast}">Všechno, co u nás najdete</h2>
 <p class="kd-l">Přehled všech variant a doplňků. U každé se můžete podívat na hotové stavby nebo rovnou poslat poptávku.</p>
+<details class="kd-d"${matchMedia("(max-width:700px)").matches ? "" : " open"}><summary>Ukázat všechny varianty (${K.length})</summary>
 <ul class="kd-g" aria-labelledby="kd-h-${oblast}">${K.map(p => {
       const q = p.f ? "realizace.html?" + new URLSearchParams(p.f) : "";
       return `<li class="kd-c" id="k-${esc(p.k)}"><h3>${esc(p.n)}</h3><p>${esc(p.t)}</p><div class="kd-a"><a href="produkt.html?o=${oblast}&p=${esc(p.k)}">Detail typu<span class="sr"> – ${esc(p.n)}</span></a>${q ? `<a href="${q}">Hotové stavby<span class="sr"> – ${esc(p.n)}</span></a>` : ""}<button type="button" data-k="${esc(p.k)}">Poptat<span class="sr"> ${esc(p.n)}</span></button></div></li>`;
-    }).join("")}</ul>
+    }).join("")}</ul></details>
 <p class="kd-src">Zdroj popisů: <a href="https://karasek.cz/produkty/" target="_blank" rel="noopener">karasek.cz/produkty</a></p></div>`;
     el.querySelectorAll(".kd-a button").forEach(b => b.addEventListener("click", () => {
       const p = K.find(x => x.k === b.dataset.k); poptat({ tema: p.n, oblast });
@@ -73,6 +82,7 @@
     const zvyrazni = () => {
       const h = decodeURIComponent(location.hash || ""); if (!/^#k-/.test(h)) return;
       const c = el.querySelector(h.replace(/[^#\w-]/g, "")); if (!c) return;
+      const dd = c.closest("details"); if (dd) dd.open = true; /* na mobilu je přehled sbalený */
       const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
       c.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "start" });
       c.classList.add("kd-on"); setTimeout(() => c.classList.remove("kd-on"), 2400);

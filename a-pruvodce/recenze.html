@@ -102,7 +102,8 @@ section.sec{padding:96px 0}
 @media (max-width:767px){.rv-g{grid-template-columns:minmax(0,1fr);gap:16px}.rv{padding:52px 20px 20px}.rv p{font-size:17px}.rv-v .btn{width:100%}}
 .qg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .q{position:relative;margin:0;background:#fff;border-radius:var(--r-card);padding:56px 28px 24px;box-shadow:0 0 0 1px var(--line),0 12px 32px rgba(15,20,24,.05);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-.qg .q::before{content:"\201C";position:absolute;left:24px;top:14px;font:700 76px/.8 var(--f);color:var(--ink);opacity:.16}
+/* velká dekorativní uvozovka pryč (mobil 1. 12.: kreslila se přes text a s uvozovkami v textu byly dvojité) */
+.qg .q{padding-top:28px}
 .q p{font-size:19px;line-height:1.5;font-weight:500;letter-spacing:-.005em}
 .q cite{font-style:normal;font-weight:700;font-size:16px}
 .gl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;margin-top:var(--sek-gap,24px);padding:28px 32px;border-radius:var(--r-card);background:#fff;box-shadow:inset 0 0 0 2px var(--modra,#0869eb)}
@@ -129,7 +130,7 @@ section.sec{padding:96px 0}
 @media (max-width:700px){.q-x{display:none}}
 .vq-c{margin-top:12px;font-size:16px;line-height:1.5;font-weight:600;color:var(--muted)}
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261201s">
+<link rel="stylesheet" href="vzhled.css?v=20261201mob">
 </head>
 <body data-page="recenze" data-oblast="" class="rytmus">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -149,7 +150,7 @@ section.sec{padding:96px 0}
         <h1 id="h1">Co říkají zákazníci</h1>
         <p class="phd-lead">Citace jsou z veřejných recenzí. Zákaznice vypráví i na videu.</p>
         <div class="phd-a">
-          <button type="button" class="btn btn-red" data-poptat="">Poptat</button>
+          <button type="button" class="btn btn-red" data-poptat="">Nezávazná poptávka</button>
           <a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=Kar%C3%A1sek+s.r.o.+Nemanick%C3%A1+5+%C4%8Cesk%C3%A9+Bud%C4%9Bjovice" target="_blank" rel="noopener">Všechny recenze na Google</a>
         </div>
         <p class="phd-x"><span class="kr-hv" aria-hidden="true">★★★★★</span> 4,9 z&nbsp;5 na Googlu · <span class="nw">110 recenzí (k&nbsp;11.&nbsp;11.&nbsp;2026)</span></p>
@@ -205,7 +206,7 @@ section.sec{padding:96px 0}
 <section class="dalsi" id="poptavka-cta" aria-labelledby="h-zav"><div class="wrap dalsi-g">
   <div><h2 id="h-zav">Chcete být další spokojený zákazník?</h2><p>Pošlete poptávku a my se ozveme s předběžnou nezávaznou nabídkou. Zdarma.</p></div>
   <div class="dalsi-a">
-    <button type="button" class="btn btn-red" data-poptat="">Poptat</button>
+    <button type="button" class="btn btn-red" data-poptat="">Nezávazná poptávka</button>
     <a class="btn btn-line" href="tel:+420777727328"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg>777 727 328</a>
     <p class="dalsi-x">Infolinka Po–Pá 8–16 · Showroom Nemanická 5, České Budějovice</p>
   </div>
@@ -216,7 +217,7 @@ section.sec{padding:96px 0}
 
 <script src="recenze-data.js?v=20261130u"></script>
 <script src="realizace-data.js?v=20261201lok"></script>
-<script src="web.js?v=20261130u"></script>
+<script src="web.js?v=20261201mob"></script>
 <script>
 (() => {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

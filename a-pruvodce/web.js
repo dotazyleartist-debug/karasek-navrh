@@ -97,6 +97,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
 .ft ul+h3{margin-top:28px}
 .ft a{color:#fff;text-underline-offset:4px}
 .ft li a{text-decoration:none}
+@media (max-width:820px){ .ft li a{display:inline-block;padding:9px 0;margin:-9px 0} .ft .low a.kr-trasa.kr-trasa{display:inline-block;padding:12px 0;margin:-12px 0} } /* dotykové plochy ≥ 44 px bez posunu sazby */
 .ft li a:hover{text-decoration:underline}
 .ft .all{font-weight:700;text-decoration:underline!important}
 .ft .strip{display:flex;height:6px;border-radius:3px;overflow:hidden;width:180px;margin-top:22px}
@@ -143,6 +144,10 @@ body:has(.hd-menu.open) .bn{display:none!important}
   .hm-l a svg{width:20px;height:20px}
   .hm-c{margin:0;display:grid;gap:12px}
   .hm-c .btn{min-height:56px;font-size:18px;white-space:nowrap}
+  /* Showroom a Kontakt hned pod Zavolat (test person 1. 12.: „nahoře Zavolat, Showroom, Kontakt“) */
+  .hm-q{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hm-q a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;box-shadow:inset 0 0 0 1.5px #c3cad0;font:700 17px/1 var(--f);color:var(--ink);text-decoration:none}
+  .hm-q a[aria-current]{box-shadow:inset 0 0 0 2px var(--ink)}
   .hm-note{margin:10px 0 22px;color:var(--muted);font-size:16px;text-align:center}
   .hm-adr{margin:22px 0 0;color:var(--muted);font-size:16px;line-height:1.5}
   .hm-adr a{color:var(--ink);font-weight:700;text-underline-offset:4px}
@@ -197,6 +202,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
   <div class="hm-top"><img src="../assets/logo.svg?v=20261126" alt="Karásek" width="84" height="42"><button type="button" class="hm-x"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Zavřít</button></div>
   <div class="hm-c">
     <a class="btn btn-line" href="tel:+420777727328">${TEL.replace("<svg", '<svg width="20" height="20"')}Zavolat 777&nbsp;727&nbsp;328</a>
+    <div class="hm-q"><a href="${P.showroom}"${ca(page === "showroom")}>Showroom</a><a href="${P.kontakt}"${ca(page === "kontakt")}>Kontakt</a></div>
     <a class="btn btn-red" href="${ask}" data-hd-ask>Nezávazná poptávka</a>
   </div>
   <p class="hm-note">Infolinka Po–Pá 8–16</p>
@@ -207,10 +213,8 @@ body:has(.hd-menu.open) .bn{display:none!important}
     <li><a href="realizace.html"${ca(realiz)}>Realizace${SIP}</a></li>
     <li><a href="radce.html"${ca(page === "radce")}>Jak vybrat${SIP}</a></li>
     <li><a href="${P.postup}"${ca(page === "postup")}>Jak to probíhá${SIP}</a></li>
-    <li><a href="${P.showroom}"${ca(page === "showroom")}>Showroom${SIP}</a></li>
     <li><a href="${P.recenze}"${ca(page === "recenze")}>Recenze${SIP}</a></li>
     <li><a href="${P.onas}"${ca(page === "onas")}>O nás${SIP}</a></li>
-    <li><a href="${P.kontakt}"${ca(page === "kontakt")}>Kontakt${SIP}</a></li>
   </ul>
   <p class="hm-adr">Showroom: <a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a> · Po–Pá 8–16</p>
 </div>`;
@@ -332,6 +336,8 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
 .kf-f label i{font-style:normal;font-weight:500;color:var(--muted)}
 .kf input[type=text],.kf input[type=tel],.kf input[type=email],.kf textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid #6b757c;border-radius:10px;background:#fff;font:500 17px/1.4 var(--f);color:var(--ink)}
 .kf textarea{min-height:100px;resize:vertical}
+/* mobil 1. 12.: předvyplněná zpráva (stavba) musí být vidět celá, volby záměru pod sebou, popisky 16 px */
+@media (max-width:820px){ .kf textarea{min-height:150px;field-sizing:content;max-height:340px} .kf-ch label{font-size:16px} .kf-ch.kf-ch1{grid-template-columns:1fr} .kf-ch.kf-ch1 label{min-height:52px} }
 @media (min-width:821px){ .kp .kf{gap:12px} .kp .kf textarea{min-height:72px} .kp-body{padding:20px 28px 24px} .kp .kp-st{margin-bottom:14px} .kp .kp-lead{margin:6px 0 14px} .kp .kf-ch label{min-height:52px} }
 .kf input:focus,.kf textarea:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
 .kf [aria-invalid="true"]{border-color:#b51f28!important;box-shadow:inset 0 0 0 1px #b51f28}
@@ -427,7 +433,7 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
     const s = najdi(o.id), p = "kf" + (++nForm), ob = o.oblast || (s ? s.typ[0] : "");
     const radio = (name, v, t, on) => `<label><input type="radio" name="${name}" value="${v}"${on ? " checked" : ""}><span class="r" aria-hidden="true"></span>${t}</label>`;
     const fld = (n, lab, typ, ac, req, extra = "") => `<div class="kf-f"><label for="${p}${n}">${lab}</label><input type="${typ}" id="${p}${n}" name="${n}" autocomplete="${ac}"${typ === "tel" ? ' inputmode="tel"' : ""}${req ? ` required aria-describedby="${p}${n}E"` : ""} value="${esc(keep[n] || "")}"${extra}>${req ? `<p class="kf-err" id="${p}${n}E"></p>` : ""}</div>`;
-    const zamer = s ? `<fieldset><legend>Co si přejete?</legend><div class="kf-ch">${radio("zamer", "podobna", "Chci podobnou stavbu", o.zamer !== "info")}${radio("zamer", "info", "Chci víc informací o této stavbě", o.zamer === "info")}</div></fieldset>` : "";
+    const zamer = s ? `<fieldset><legend>Co si přejete?</legend><div class="kf-ch kf-ch1">${radio("zamer", "podobna", "Chci podobnou stavbu", o.zamer !== "info")}${radio("zamer", "info", "Chci víc informací o této stavbě", o.zamer === "info")}</div></fieldset>` : "";
     el.innerHTML = `<form class="kf" novalidate>
   ${s ? zamer : `<fieldset><legend>O co máte zájem?</legend><div class="kf-ch">${OBL.map(([k, n]) => radio("oblast", k, n, k === ob)).join("")}</div></fieldset>`}
   <div class="kf-2">${fld("jmeno", "Jméno a příjmení", "text", "name", true)}${fld("telefon", "Telefon", "tel", "tel", true)}${fld("email", 'E-mail <i>(nepovinný)</i>', "email", "email", false)}${fld("obec", "Obec", "text", "address-level2", false)}</div>
