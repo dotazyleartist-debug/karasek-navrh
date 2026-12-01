@@ -142,6 +142,9 @@ p{margin:0}
 .fakta div{display:grid;gap:0}
 .fakta dt{font-size:16px;font-weight:600;color:var(--muted)}
 .fakta dd{margin:0;font-size:18px;font-weight:700}
+.ask-pop{margin:0 0 18px;padding-bottom:18px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.55;color:var(--ink)}
+.fakta{max-height:calc(100vh - 330px);overflow:auto}
+.blk-par{display:none}
 .ask .btn{width:100%;min-height:52px}
 .ask-tel{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:10px;font-size:17px;font-weight:700;text-decoration:none;color:var(--ink)}
 .ask-tel svg{width:18px;height:18px;flex:none}
@@ -191,6 +194,7 @@ section.sec{padding:72px 0}
   .sum{display:block;margin-top:16px}
   .sum .btn{width:100%;min-height:56px}
   .ask{display:none}
+  .blk-par{display:block}
   .blk{margin-top:32px}
   .blk h2{font-size:26px;margin-bottom:12px}
   .text h3{font-size:20px;margin-top:8px}
@@ -261,7 +265,7 @@ section.sec{padding:72px 0}
         <div class="text" id="text"></div>
         <a class="lnk orig" id="orig" href="https://karasek.cz/reference/" target="_blank" rel="noopener">Celý popis na karasek.cz<span class="sr"> (otevře se nové okno)</span></a>
       </section>
-      <section class="blk" aria-labelledby="h-par">
+      <section class="blk blk-par" aria-labelledby="h-par">
         <h2 id="h-par">Parametry stavby</h2>
         <dl class="par" id="par"></dl>
       </section>
@@ -350,13 +354,12 @@ document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
   $("#mAsk").dataset.poptat = s.id; $("#askB").dataset.poptat = s.id;
   $("#orig").href = s.odkaz;
 
-  // box akce vpravo (PC)
-  $("#fakta").innerHTML = [["Typ", typy], ["Místo", lok], ["Fotky z", kdy]].filter(p => p[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
-
   // parametry (systémy s krátkým vysvětlením v závorce)
   const popis = k => (KR.systemPopis && KR.systemPopis[k]) || KR.label.system[k];
   const P = [["Typ stavby", typy], ["Systém a materiál", s.sys.map(popis).join(", ")], ["Barva konstrukce", s.barva && KR.label.barva[s.barva]], ...(s.rozmer || []), ["Místo", lok], ["Fotky z", kdy]].filter(p => p[1]);
   $("#par").innerHTML = P.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+  // box vpravo (PC, Mark 1. 12.): stejné parametry jako dole (dole se na PC skryjí); krátký popis se doplní u textu
+  $("#fakta").innerHTML = P.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
 
   // konec stránky: formulář rovnou ve stránce (i na mobilu) a miniatura stavby
   KRpoptat.vlozit($("#askF"), { id: s.id });
@@ -467,6 +470,8 @@ document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
   /* převod obsahu (30. 11.): s.bloky = doslovná struktura textu ze starého webu [["p",t]|["h3",t]|["ul",[bod|[štítek,zbytek]]]] */
   if (Array.isArray(s.bloky) && s.bloky.length) textH = s.bloky.map(([k, v]) => k === "h3" ? `<h3>${esc(v)}</h3>` : k === "ul" ? `<ul class="body">${v.map(b => `<li>${Array.isArray(b) ? `<b>${esc(b[0])}:</b> ${esc(b[1])}` : esc(b)}</li>`).join("")}</ul>` : `<p>${esc(v)}</p>`).join("");
   $("#text").innerHTML = textH;
+  // krátký popis do boxu vpravo: první věta textu stavby (doslovně), jen když je rozumně krátká
+  { const v1 = vetyZ(raw)[0] || ""; if (v1.length >= 40 && v1.length <= 240) $("#fakta").insertAdjacentHTML("beforebegin", `<p class="ask-pop">${esc(v1)}</p>`); }
 
   // podobné stavby (3 karty stejného typu) a odkaz na všechny
   const sc = x => x.sys.filter(k => s.sys.includes(k)).length + (x.barva && x.barva === s.barva ? 1 : 0);
