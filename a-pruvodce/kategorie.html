@@ -684,7 +684,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 </main>
 
 <footer id="kontakt"></footer>
-<script src="web.js?v=20261202body"></script>
+<script src="web.js?v=20261202foto"></script>
 
 <div class="mbar">
   <a class="call" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
@@ -692,7 +692,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 </div>
 
 <script src="realizace-data.js?v=20261201lok"></script>
-<script src="obsah-sluzeb.js"></script><script src="katalog.js"></script><script src="sluzby-doplnky.js?v=20261202body"></script>
+<script src="obsah-sluzeb.js"></script><script src="katalog.js"></script><script src="sluzby-doplnky.js?v=20261202foto"></script>
 <script>
 /* Obsah 4 oblastí. Jen fakta z BRIEF.md a z textů staveb (realizace-data.js / prehled-realizaci.json); popisy variant
    jsou zkrácené věty z textů konkrétních staveb, na které varianta odkazuje. Recenze nejsou přiřazené ke stavbám. */
@@ -909,6 +909,9 @@ const CITACE = {
       const vn = vk ? varN(a || o, vk) : "";
       if (vn) f.zprava.value = `Dobrý den, zajímá mě varianta: ${vn}. `;
       if (msg) f.zprava.value = msg;
+      /* předvyplněná varianta je v plné poptávce → přepnout z „fotky“ (na mobilu výchozí) */
+      const cf = (vn || msg) && f.querySelector("input[name=cesta][value=form]");
+      if (cf && !cf.checked) { cf.checked = true; cf.dispatchEvent(new Event("change", { bubbles: true })); }
     }
     document.documentElement.style.scrollBehavior = "auto";
     (mobile ? $("#form") : $("#poptavka")).scrollIntoView({ block: "start" });

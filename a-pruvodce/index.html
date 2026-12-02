@@ -791,7 +791,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 <div class="lbbg" id="lbbg" hidden></div>
 
 <footer id="kontakt"></footer>
-<script src="web.js?v=20261202body"></script>
+<script src="web.js?v=20261202foto"></script>
 
 <div class="mbar">
   <a class="call" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
@@ -961,7 +961,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   function ask(a, msg) {
     const f = $("#form form");
     if (f && a) { const r = f.querySelector(`input[name=oblast][value=${a}]`); if (r) r.checked = true; }
-    if (f && msg) f.zprava.value = msg;
+    if (f && msg) { f.zprava.value = msg; const cf = f.querySelector("input[name=cesta][value=form]"); if (cf && !cf.checked) { cf.checked = true; cf.dispatchEvent(new Event("change", { bubbles: true })); } }
     // na formulář (ne na začátek sekce): tlačítko odeslání zůstane ve viewportu i na notebooku
     $("#form").scrollIntoView();
     setTimeout(() => { const j = $("#form input[name=jmeno]"); if (j) j.focus({ preventScroll: true }); }, reduce ? 0 : 500);
