@@ -14,6 +14,13 @@
 .kd-a{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px}
 .kd-a a,.kd-a button{font:700 15px/1.3 var(--f,inherit);color:var(--ink,#0f1418);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .kd-a a:hover,.kd-a button:hover{text-decoration-thickness:2px}
+/* bod 2 (Mark 1. 12.): jedno hlavní tlačítko Detail typu, „Hotové stavby“ a „Poptat“ textové odkazy */
+.kd-a{align-items:center;gap:10px 22px}
+.kd-o{display:flex;flex-wrap:wrap;gap:0 20px}
+body .kd .kd-a .kd-o a,body .kd .kd-a .kd-o button{color:var(--ink,#0f1418);text-decoration-color:var(--modra,#1a6fe0);text-decoration-thickness:2px}
+.kd .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.kd .kd-a a.kd-b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--modra,#1a6fe0);color:#fff;text-decoration:none}
+.kd .kd-a a.kd-b:hover{background:var(--modra-h,#155bb8)}
 .kd-c.kd-on{border-color:var(--ink,#0f1418);box-shadow:0 0 0 1px var(--ink,#0f1418),0 14px 32px rgba(15,20,24,.12)}
 .kd-src{font-size:14px;color:var(--muted,#4a545c);margin-top:14px}
 .kd-src a{color:inherit;text-underline-offset:3px}
@@ -50,8 +57,8 @@
   .kd-d>summary::-webkit-details-marker{display:none}
   .kd-d>summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.2px 2.2px 0;transform:translateY(-3px) rotate(45deg);flex:none}
   .kd-d[open]>summary{margin-bottom:12px}.kd-d[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
-  .kd-a{gap:0 20px}.kd-a a{padding:12px 0;font-size:16px}
-  body .kd .kd-a button{order:-1;flex-basis:100%;min-height:48px;margin-bottom:2px;padding:0 16px;border-radius:12px;background:var(--red,#1a6fe0);color:#fff;text-decoration:none;font-size:16px}
+  .kd-a{gap:2px 20px}.kd-a a,.kd-a button{padding:12px 0;font-size:16px}
+  .kd .kd-a a.kd-b{flex-basis:100%;min-height:48px;padding:0 16px;border-radius:12px}
   .kf summary{font-size:16px;padding:15px 0}.kf .kf-a{font-size:15px}
   .ks-t{display:none}.ks-m{display:grid}
   .ks-e .btn{width:100%}
@@ -73,7 +80,7 @@
 <details class="kd-d"${matchMedia("(max-width:700px)").matches ? "" : " open"}><summary>Ukázat všechny varianty (${K.length})</summary>
 <ul class="kd-g" aria-labelledby="kd-h-${oblast}">${K.map(p => {
       const q = p.f ? "realizace.html?" + new URLSearchParams(p.f) : "";
-      return `<li class="kd-c" id="k-${esc(p.k)}"><h3>${esc(p.n)}</h3><p>${esc(p.t)}</p><div class="kd-a"><a href="produkt.html?o=${oblast}&p=${esc(p.k)}">Detail typu<span class="sr"> – ${esc(p.n)}</span></a>${q ? `<a href="${q}">Hotové stavby<span class="sr"> – ${esc(p.n)}</span></a>` : ""}<button type="button" data-k="${esc(p.k)}">Poptat<span class="sr"> ${esc(p.n)}</span></button></div></li>`;
+      return `<li class="kd-c" id="k-${esc(p.k)}"><h3>${esc(p.n)}</h3><p>${esc(p.t)}</p><div class="kd-a"><a class="kd-b" href="produkt.html?o=${oblast}&p=${esc(p.k)}">Detail typu<span class="sr"> – ${esc(p.n)}</span></a><span class="kd-o">${q ? `<a href="${q}">Hotové stavby<span class="sr"> – ${esc(p.n)}</span></a>` : ""}<button type="button" data-k="${esc(p.k)}">Poptat<span class="sr"> ${esc(p.n)}</span></button></span></div></li>`;
     }).join("")}</ul></details>
 <p class="kd-src">Zdroj popisů: <a href="https://karasek.cz/produkty/" target="_blank" rel="noopener">karasek.cz/produkty</a></p></div>`;
     el.querySelectorAll(".kd-a button").forEach(b => b.addEventListener("click", () => {

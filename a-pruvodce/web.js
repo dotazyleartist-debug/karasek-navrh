@@ -105,6 +105,14 @@ body:has(.hd-menu.open) .bn{display:none!important}
 .ft .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:#b7c0c6}
 .ft .low nav{display:flex;gap:24px;flex-wrap:wrap}
 .ft .low a{color:#fff}
+/* bod 4 (Mark 1. 12.): pruh jednoho slibu pod úvodem a v patičce; doloženo: kontakt „Zaměření zdarma“, dekujeme „nabídka zdarma“ + „smlouva s pevnou cenou“, faq-data „1-3 dny“ */
+.slib{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 36px;font:700 17px/1.35 var(--f);color:var(--ink)}
+.slib li{display:flex;align-items:center;gap:10px}
+.slib svg{flex:none;width:22px;height:22px;color:var(--modra,#1a6fe0)}
+.slib-pas{background:var(--modra-50,#eef7fc);padding:22px 0;margin-top:40px}
+.ft .slib{display:flex;gap:10px 36px;justify-content:flex-start;color:#fff;padding-bottom:32px;margin-bottom:40px;border-bottom:1px solid rgba(255,255,255,.16)}
+.ft .slib svg{color:#8fc7ee}
+@media (max-width:820px){ .slib{display:grid;grid-template-columns:1fr;gap:10px;font-size:16px;justify-content:start} .slib svg{width:20px;height:20px} .slib-pas{padding:20px 0;margin-top:28px} .ft .slib{display:grid;padding-bottom:24px;margin-bottom:28px} }
 @media (max-width:1359px){ .hd-tel span{display:none} .hd-tel{padding-left:16px} }
 @media (max-width:1180px){ .hd-nav{gap:16px} .hd .wrap{gap:14px} }
 @media (max-width:1100px){
@@ -254,11 +262,16 @@ body:has(.hd-menu.open) .bn{display:none!important}
     addEventListener("keydown", e => { if (e.key !== "Escape") return; if (menu.classList.contains("open")) setMenu(false); else if (mega.classList.contains("open")) { setM(false); sl.focus(); } });
   }
 
+  /* bod 4: pruh slibu – úvod (prvek [data-slib]) a patička */
+  const SLIB = ["Zaměření a nabídka zdarma", "Pevná cena ve smlouvě", "Montáž obvykle 1–3 dny", "Showroom v Českých Budějovicích"];
+  const slibHtml = () => `<ul class="slib" aria-label="Co vám slibujeme">${SLIB.map(t => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".14"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}</li>`).join("")}</ul>`;
+  document.querySelectorAll("[data-slib]").forEach(el => { el.classList.add("slib-pas"); el.innerHTML = `<div class="wrap">${slibHtml()}</div>`; });
+
   const ft = document.getElementById("kontakt");
   if (ft && ft.tagName === "FOOTER") {
     ft.className = "ft";
     const li = (h, n, ex = "") => `<li><a href="${h}"${ex}>${n}</a></li>`;
-    ft.innerHTML = `<div class="wrap"><nav class="cols" aria-label="Mapa webu">
+    ft.innerHTML = `<div class="wrap">${slibHtml()}<nav class="cols" aria-label="Mapa webu">
   <div><img src="../assets/logo-bila.svg?v=20261126" alt="Karásek" width="112" height="56" loading="lazy" decoding="async"><p>Karásek s.r.o.<br><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a><br>Showroom Po–Pá 8–16<br><a href="tel:+420777727328">+420&nbsp;777&nbsp;727&nbsp;328</a><br>IČO 25164589</p></div>
   <div class="fs"><h3>Služby</h3><ul>${SL.map(([k, n]) => li(`kategorie.html?oblast=${k}`, n)).join("")}${li("sluzby.html", "Všechny služby", ' class="all"')}</ul>
     <h3>Regiony</h3><ul>${REG.map(([k, n]) => li(`region.html?r=${k}`, n)).join("")}</ul></div>
@@ -434,32 +447,52 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
     const radio = (name, v, t, on) => `<label><input type="radio" name="${name}" value="${v}"${on ? " checked" : ""}><span class="r" aria-hidden="true"></span>${t}</label>`;
     const fld = (n, lab, typ, ac, req, extra = "") => `<div class="kf-f"><label for="${p}${n}">${lab}</label><input type="${typ}" id="${p}${n}" name="${n}" autocomplete="${ac}"${typ === "tel" ? ' inputmode="tel"' : ""}${req ? ` required aria-describedby="${p}${n}E"` : ""} value="${esc(keep[n] || "")}"${extra}>${req ? `<p class="kf-err" id="${p}${n}E"></p>` : ""}</div>`;
     const zamer = s ? `<fieldset><legend>Co si přejete?</legend><div class="kf-ch kf-ch1">${radio("zamer", "podobna", "Chci podobnou stavbu", o.zamer !== "info")}${radio("zamer", "info", "Chci víc informací o této stavbě", o.zamer === "info")}</div></fieldset>` : "";
-    el.innerHTML = `<form class="kf" novalidate>
-  ${s ? zamer : `<fieldset><legend>O co máte zájem?</legend><div class="kf-ch">${OBL.map(([k, n]) => radio("oblast", k, n, k === ob)).join("")}</div></fieldset>`}
-  <div class="kf-2">${fld("jmeno", "Jméno a příjmení", "text", "name", true)}${fld("telefon", "Telefon", "tel", "tel", true)}${fld("email", 'E-mail <i>(nepovinný)</i>', "email", "email", false)}${fld("obec", "Obec", "text", "address-level2", false)}</div>
-  <div class="kf-f"><label for="${p}z">Zpráva</label><textarea id="${p}z" name="zprava" rows="3" placeholder="Co plánujete, přibližné rozměry, co se vám líbí…">${esc(keep.zprava || zprava(s, o.zamer === "info" ? "info" : "podobna", o.tema))}</textarea></div>
-  <div class="kf-up" data-kup></div>
+    /* bod 5 (Mark 1. 12.): nejrychlejší cesta „Pošlete fotku terasy“ (fotka + telefon) jako první volba nahoře; ne u formuláře ke konkrétní stavbě */
+    const cesta = s ? "" : `<fieldset class="kf-cs"><legend>Jak nám chcete napsat?</legend><div class="kf-ch kf-ch1">${radio("cesta", "foto", `<span class="kf-ct"><b>Pošlete fotku terasy</b><small><b>Nejrychlejší:</b> stačí fotka a telefon</small></span>`, o.cesta === "foto")}${radio("cesta", "form", `<span class="kf-ct"><b>Vyplnit poptávku</b><small>Co plánujete, rozměry, zpráva</small></span>`, o.cesta !== "foto")}</div></fieldset>`;
+    el.innerHTML = `<form class="kf" novalidate data-cesta="${o.cesta === "foto" && !s ? "foto" : "form"}">
+  ${cesta}
+  ${s ? zamer : `<fieldset class="kf-pl"><legend>O co máte zájem?</legend><div class="kf-ch">${OBL.map(([k, n]) => radio("oblast", k, n, k === ob)).join("")}</div></fieldset>`}
+  <div class="kf-2">${fld("jmeno", "Jméno a příjmení", "text", "name", true).replace('class="kf-f"', 'class="kf-f kf-pl"')}${fld("telefon", "Telefon", "tel", "tel", true)}${fld("email", 'E-mail <i>(nepovinný)</i>', "email", "email", false).replace('class="kf-f"', 'class="kf-f kf-pl"')}${fld("obec", "Obec", "text", "address-level2", false).replace('class="kf-f"', 'class="kf-f kf-pl"')}</div>
+  <div class="kf-f kf-pl"><label for="${p}z">Zpráva</label><textarea id="${p}z" name="zprava" rows="3" placeholder="Co plánujete, přibližné rozměry, co se vám líbí…">${esc(keep.zprava || zprava(s, o.zamer === "info" ? "info" : "podobna", o.tema))}</textarea></div>
+  <div class="kf-up"><div data-kup></div><p class="kf-err" id="${p}fE"></p></div>
   ${s ? `<input type="hidden" name="stavba" value="${s.id}">` : ""}
   <p class="kf-gd">Odesláním souhlasíte se zpracováním údajů pro vyřízení poptávky. <a href="ochrana-osobnich-udaju.html">Jak s údaji nakládáme</a></p>
   <button type="submit" class="btn btn-red">Odeslat poptávku</button>
   <p class="kf-tel">nebo zavolejte <a href="tel:+420777727328">777&nbsp;727&nbsp;328</a></p>
 </form>`;
     const f = el.querySelector("form"), ta = f.zprava;
-    window.KRpriloha(f.querySelector("[data-kup]"));
+    const kup = window.KRpriloha(f.querySelector("[data-kup]"));
+    const KUP0 = [kup.querySelector(".kup-l").innerHTML, kup.querySelector(".kup-h").textContent, kup.querySelector(".kup-b").textContent];
+    const fE = document.getElementById(p + "fE"), odeslat = f.querySelector("button[type=submit]"), fIn = kup.querySelector("input[type=file]");
+    fIn.setAttribute("aria-describedby", fIn.getAttribute("aria-describedby") + " " + p + "fE");
+    const nastavCestu = c => {
+      f.dataset.cesta = c; const foto = c === "foto";
+      kup.querySelector(".kup-l").innerHTML = foto ? "Fotka terasy" : KUP0[0];
+      kup.querySelector(".kup-h").textContent = foto ? "Vyfoťte terasu nebo místo, kam stavbu chcete. Stačí jedna fotka z telefonu." : KUP0[1];
+      kup.querySelector(".kup-b").textContent = foto ? "Vyfotit nebo vybrat fotku" : KUP0[2];
+      odeslat.textContent = foto ? "Poslat fotku" : "Odeslat poptávku";
+      fE.textContent = "";
+    };
+    if (!s) nastavCestu(f.dataset.cesta);
     el.dispatchEvent(new CustomEvent("kf-rezim", { detail: { s }, bubbles: true }));
     f.addEventListener("change", e => {
+      if (e.target.name === "cesta") { nastavCestu(e.target.value); return; }
+      if (e.target.name === "prilohy" && fE.textContent) fE.textContent = "";
       if (e.target.name !== "zamer" || !s) return;
       const v = e.target.value;
       if (ta.value === zprava(s, v === "info" ? "podobna" : "info")) ta.value = zprava(s, v);
     });
     f.addEventListener("submit", e => {
       e.preventDefault();
-      const tel = (f.telefon.value.match(/\d/g) || []).length >= 9;
+      const tel = (f.telefon.value.match(/\d/g) || []).length >= 9, foto = f.dataset.cesta === "foto";
+      const fin = kup.querySelector("input[type=file]");
       const chyby = [
-        [f.jmeno, f.jmeno.value.trim().length < 2 ? "Napište, prosím, své jméno." : ""],
+        foto && [fin, fin.files.length ? "" : "Přidejte, prosím, fotku terasy.", fE],
+        !foto && [f.jmeno, f.jmeno.value.trim().length < 2 ? "Napište, prosím, své jméno." : ""],
         [f.telefon, tel ? "" : "Napište telefon, ať se vám můžeme ozvat."]
-      ];
-      chyby.forEach(([i, t]) => { i.setAttribute("aria-invalid", String(!!t)); document.getElementById(i.getAttribute("aria-describedby")).textContent = t; });
+      ].filter(Boolean);
+      chyby.forEach(([i, t, e]) => { i.setAttribute("aria-invalid", String(!!t)); (e || document.getElementById(i.getAttribute("aria-describedby"))).textContent = t; });
+      if (foto) f.jmeno.setAttribute("aria-invalid", "false");
       const prvni = chyby.find(c => c[1]); if (prvni) { prvni[0].focus(); return; }
       /* demo: bez sítě; po kontrole polí přesměrování na děkovnou stránku (oblast = výběr ukázek realizací) */
       const vo = (f.oblast && f.oblast.value) || (s ? s.typ[0] : "");
@@ -490,7 +523,18 @@ a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{
 .kup-x{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;font:700 15px/1 var(--f);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .kup-x:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
 @media (max-width:820px){ .kup-b{width:100%} }
-.kf-ch label:last-child:nth-child(odd){grid-column:1/-1}`;
+.kf-ch label:last-child:nth-child(odd){grid-column:1/-1}
+/* bod 5: volba cesty – „Pošlete fotku terasy“ (fotka + telefon) / plná poptávka */
+.kf-cs{order:-2}
+.kf-cs .kf-ch{grid-template-columns:1fr 1fr}
+.kf-ct{display:grid;gap:3px}
+.kf-ct b{font-size:16px;font-weight:700}
+.kf-ct small{font-size:15px;font-weight:500;color:#3d474e}
+.kf-ct small b{font-weight:700;color:var(--ink)}.kf[data-cesta=foto] .kf-pl{display:none}
+.kf[data-cesta=foto] .kf-up{order:-1}
+.kf[data-cesta=foto] .kf-2{grid-template-columns:1fr}
+.kf-up{display:grid;gap:6px;min-width:0}
+@media (max-width:520px){ .kf-cs .kf-ch{grid-template-columns:1fr} }`;
 
   let kp, opener;
   const fokusovatelne = r => [...r.querySelectorAll('a[href],button:not([disabled]),input:not([type=hidden]),textarea,[tabindex="-1"].kf-dik')].filter(x => x.getClientRects().length);
