@@ -202,8 +202,8 @@ section.sec{padding:72px 0}
   .thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 16px 6px;margin-top:10px}
   .thumbs button{flex:0 0 120px;height:90px;aspect-ratio:auto;scroll-snap-align:start}
   .meta{margin-bottom:6px}
-  /* H1 max 3 řádky i u nejdelšího názvu: velikost podle délky (--zn = počet znaků, nastaví skript), 30 px u krátkých */
-  .det h1{font-size:clamp(19px,calc((100vw - 32px) * 4.8 / var(--zn,40)),30px);line-height:1.15}
+  /* koordinace 4. 12.: spodní mez 24 px (čitelnost 40–60 let má přednost), 6 nejdelších názvů smí mít 4 řádky. Dřív: H1 max 3 řádky i u nejdelšího názvu: velikost podle délky (--zn = počet znaků, nastaví skript), 30 px u krátkých */
+  .det h1{font-size:clamp(24px,calc((100vw - 32px) * 4.8 / var(--zn,40)),30px);line-height:1.15}
   .sum{display:block;margin-top:16px}
   .sum .btn{width:100%;min-height:56px}
   .ask{display:contents}
