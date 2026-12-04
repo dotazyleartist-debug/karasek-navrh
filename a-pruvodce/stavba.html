@@ -256,8 +256,17 @@ section.sec{padding:72px 0}
   .lb .lb-ask{padding:0 10px;font-size:15px}
   .lb .lb-x{padding:0 10px;font-size:15px}
 }
+/* hodnocení 4. 12. (bod 8): box s parametry zhuštěný – řádky podle obsahu, systémy jako štítky (tenká linka, bez výplně) */
+@media (min-width:821px){
+.det.txt-out .fakta,.fakta{grid-auto-rows:auto;align-content:start;flex:0 0 auto;gap:0 20px}
+.det .fakta .fk{border-bottom:1px solid var(--line);padding:12px 0}
+.det .fakta .fk:nth-last-child(1){border-bottom:0}
+.det .ask,.det.txt-out .ask .kf-box{align-self:start}
+}
+.fakta .stt{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.fakta .stt span{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:4px;font-size:15px;font-weight:600;line-height:1.35;color:var(--ink)}
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261201mob">
+<link rel="stylesheet" href="vzhled.css?v=20261204hod">
 </head>
 <body data-page="stavba" data-oblast="zaskleni" class="rytmus">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -352,7 +361,7 @@ const STAV = (() => {
 document.body.dataset.oblast = STAV.s ? STAV.s.typ[0] : "zaskleni";
 document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
 </script>
-<script src="web.js?v=20261204pk"></script>
+<script src="web.js?v=20261204hod"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -402,7 +411,8 @@ document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
   const ikona = k => /výška/i.test(k) ? "vyska" : /Rozměr/i.test(k) ? "rozmer" : k === "Typ stavby" ? "typ" : /^Systém/.test(k) ? "sys" : /^Barva/.test(k) ? "barva" : k === "Místo" ? "misto" : "datum";
   const P = [["Typ stavby", typy], ["Systém a materiál", s.sys.map(popis).join(", ")], ["Barva konstrukce", s.barva && KR.label.barva[s.barva]], ...(s.rozmer || []), ["Místo", lok], ["Realizace", kdy]].filter(p => p[1]);
   const polozka = ([k, v], pul) => { const i = ikona(k);
-    return `<div class="fk${pul && (i === "rozmer" || i === "vyska") ? " pul" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true">${IK[i]}</svg><div><dt>${k}</dt>` + `<dd>${esc(v)}</dd>` + `</div></div>`; };
+    const dd = pul && i === "sys" ? `<dd class="stt">${s.sys.map(x => `<span>${esc(popis(x))}</span>`).join("")}</dd>` : `<dd>${esc(v)}</dd>`;
+    return `<div class="fk${pul && (i === "rozmer" || i === "vyska") ? " pul" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true">${IK[i]}</svg><div><dt>${k}</dt>` + dd + `</div></div>`; };
   $("#par").innerHTML = P.map(p => polozka(p, false)).join("");
   // box vpravo (PC): stejné parametry s ikonkami; rozměr a výška vedle sebe, systémy jako štítky
   $("#fakta").innerHTML = P.map(p => polozka(p, true)).join("");

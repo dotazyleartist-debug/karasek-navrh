@@ -156,7 +156,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
   .hm-c .btn{min-height:56px;font-size:18px;white-space:nowrap}
   /* Showroom a Kontakt hned pod Zavolat (test person 1. 12.: „nahoře Zavolat, Showroom, Kontakt“) */
   .hm-q{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .hm-q a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;box-shadow:inset 0 0 0 1.5px #c3cad0;font:700 17px/1 var(--f);color:var(--ink);text-decoration:none}
+  .hm-q a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:var(--r-btn,12px);box-shadow:inset 0 0 0 1.5px #c3cad0;font:700 17px/1 var(--f);color:var(--ink);text-decoration:none}
   .hm-q a[aria-current]{box-shadow:inset 0 0 0 2px var(--ink)}
   .hm-note{margin:10px 0 22px;color:var(--muted);font-size:16px;text-align:center}
   .hm-adr{margin:22px 0 0;color:var(--muted);font-size:16px;line-height:1.5}
@@ -191,10 +191,8 @@ body:has(.hd-menu.open) .bn{display:none!important}
   <nav class="hd-nav" aria-label="Hlavní menu">
     <button type="button" class="hd-sl${["kategorie", "produkt", "sluzby", "region"].includes(page) ? " cur" : ""}" aria-expanded="false" aria-controls="hdMega">Služby</button>
     <a href="realizace.html"${ca(realiz)}>Realizace</a>
-    <a href="radce.html"${ca(page === "radce")}>Jak vybrat</a>
     <a href="${P.postup}"${ca(page === "postup")}>Jak to probíhá</a>
     <a href="${P.showroom}"${ca(page === "showroom")}>Showroom</a>
-    <a href="${P.onas}"${ca(page === "onas")}>O nás</a>
     <a href="${P.kontakt}"${ca(page === "kontakt")}>Kontakt</a>
   </nav>
   <a class="hd-tel" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328">${TEL}<span>+420&nbsp;777&nbsp;727&nbsp;328</span></a>
@@ -299,7 +297,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
   const kdy = d => { if (!d) return ""; const [y, m] = d.split("-"); return `${MES[+m - 1]} ${y}`; };
 
   st.textContent += `
-.rk{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.rk{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:var(--r-card,16px);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .rk .ph{position:relative;overflow:hidden;background:var(--soft)}
 .rk .ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .rk .rk-b{position:absolute;left:12px;bottom:12px;z-index:1;padding:6px 12px;border-radius:8px;background:#fff;color:var(--ink);font:700 16px/1.2 var(--f);box-shadow:0 1px 6px rgba(0,0,0,.25)}
@@ -385,7 +383,7 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
   /* Mark 30. 11. 2026: lišta V1 („1b“) – Zavolat + Nezávazná poptávka, popisky slovy */
   body.s-bn{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
   .bn{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .2s}
-  .bn>a,.bn>button{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border:0;border-radius:12px;font:700 16px/1 var(--f);text-decoration:none;cursor:pointer;padding:0 12px;white-space:nowrap}
+  .bn>a,.bn>button{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border:0;border-radius:var(--r-btn,12px);font:700 16px/1 var(--f);text-decoration:none;cursor:pointer;padding:0 12px;white-space:nowrap}
   .bn .bn-tel{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #c3cad0}
   .bn .bn-tel svg{width:19px;height:19px;color:var(--red)}
   .bn .bn-red{background:var(--red);color:#fff}

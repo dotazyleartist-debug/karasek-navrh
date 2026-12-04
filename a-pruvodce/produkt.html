@@ -569,7 +569,7 @@ body{font-size:18px}
 }
 [id^="r-"]{scroll-margin-top:100px}
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261201mob">
+<link rel="stylesheet" href="vzhled.css?v=20261204hod">
 <script src="seo.js?v=20261201h1" defer></script>
 </head>
 <body data-page="produkt" data-oblast="zahrada" class="rytmus">
@@ -582,7 +582,7 @@ body{font-size:18px}
 <script src="obsah-sluzeb.js"></script>
 <script src="katalogy-2026.js"></script>
 <script src="ke-stazeni-data.js?v=20261201m"></script>
-<script src="web.js?v=20261204pk"></script>
+<script src="web.js?v=20261204hod"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -706,7 +706,7 @@ body{font-size:18px}
       co: "Lamelová pergola Panorama 2.0: lamely natáčené motorem až o 170°, modul až 645 × 470 cm, sněhová zátěž až 250 kg/m².",
       pro: "Pro terasu, kde chcete regulovat slunce i větrání a zavřenou střechou se chránit před deštěm.",
       cena: ["počet modulů a rozměr", "boční uzavření (zasklení, rolety ZIP, lamelové stěny)", "senzory a LED"],
-      m: 1, d: ["18873"], hf: ["18873-g3", "Z realizace: Zasklená bioklimatická pergola – RAL 7016, pohled zespodu na lamely"],
+      m: 1, d: ["18873"], hf: ["18873-g4", "Z realizace: Zasklená bioklimatická pergola – RAL 7016, terasa s posezením"],
       faq: ["pergola.5", { q: "Jak se pergola ovládá?", a: "Dálkovým ovladačem nebo mobilní aplikací. Volitelně jde doplnit větrný senzor a dešťové čidlo.", z: KAT + "Panorama 2.0" },
         { q: "Unese lamelová střecha sníh?", a: "Katalog Panorama 2.0 uvádí sněhové zatížení až 250 kg/m². Zavřené lamely uzavírají střechu zcela nepropustně.", z: KAT + "Panorama 2.0" },
         "pergola.4", "pergola.1"] },
@@ -983,7 +983,7 @@ body{font-size:18px}
   /* ---------- TOP-CR balík A (28. 11. 2026, 05-realizace/2026-11-28-dostavba/TOP-CR.md) ---------- */
   /* pruh důkazů: Google 4,9/110 (snímek profilu od Marka 11. 11. 2026) a Firmy.cz 98,9 %/38 (firmy.cz/detail/185900, 11. 11. 2026)
      podle 02-navrhy/2026-11-17-redesign-d1/ZADANI.md ř. 12–13; 6500+ = údaj klienta, potvrzení O-FIR-7 */
-  const pdHtml = `<ul class="pd" aria-label="Hodnocení a fakta" data-blok="dukazy"><li><b>4,9</b><span class="kr-hv" aria-hidden="true">★★★★★</span><span>Google, ze 110 recenzí<span class="pd-d"><br>k&nbsp;11.&nbsp;11.&nbsp;2026</span></span></li><li><b>98,9&nbsp;%</b><span>Firmy.cz, z 38 hodnocení<span class="pd-d"><br>k&nbsp;11.&nbsp;11.&nbsp;2026</span></span></li><li><b>6500+</b><span>realizací celkem,<br>z toho ${KR.stavby.length} zveřejněných</span></li><li><b>Showroom</b><span><a href="showroom.html">Nemanická 5, České Budějovice</a></span></li></ul>`;
+  const pdHtml = `<ul class="pd" aria-label="Hodnocení a fakta" data-blok="dukazy"><li><b>4,9</b><span class="kr-hv" aria-hidden="true">★★★★★</span><span>Google, ze 110 recenzí<span class="pd-d"><br>k&nbsp;11.&nbsp;11.&nbsp;2026</span></span></li><li><b>98,9&nbsp;%</b><span>Firmy.cz, z 38 hodnocení<span class="pd-d"><br>k&nbsp;11.&nbsp;11.&nbsp;2026</span></span></li><li><b>6500+</b><span>realizací celkem,<br>z toho ${KR.stavby.length > 32 ? KR.stavby.length : 957} zveřejněných</span></li><li><b>Showroom</b><span><a href="showroom.html">Nemanická 5, České Budějovice</a></span></li></ul>`;
 
   /* fotky ze stavby: galerie hlavní stavby typu (assets/foto/<id>-gN.jpg + náhled -gN-t.jpg); 18873 a 17372 staženy
      z veřejných referencí karasek.cz 28. 11. 2026, ostatní ze stavba.html */
@@ -1024,7 +1024,7 @@ ${t.f ? `<figure class="tm-f"><img src="../assets/foto/${t.f[0]}.jpg" alt="${esc
   /* střídání hero fotek (Mark 1. 12.: „bylo by fajn, kdyby se tam střídaly fotky“): další fotky typu z realizací, které výrobek opravdu
      ukazují, předříznuté jako hlavní (assets/foto/typy/<o>-<k>-<n>.webp 3:2 a -m.webp 4:3), [id stavby, PC š, PC v, mob š, mob v].
      Jen typy s aspoň 3 dobrými fotkami na šířku; ostatní (LED, sklo, baldachýn, typy bez vlastní realizace…) mají jednu fotku. */
-  const ROT = { "pergola/bioklima": [["18873", 1400, 933, 1200, 900], ["18873", 1400, 933, 1200, 900], ["18873", 1400, 933, 1200, 900]],
+  const ROT = { "pergola/bioklima": [["18873", 1400, 933, 1200, 900], ["18873", 1400, 933, 1200, 900]],
     "zahrada/sezonni": [["25190", 1024, 683, 1024, 768], ["23293", 1024, 683, 1024, 768], ["23300", 1400, 933, 1200, 900]],
     "zahrada/celorocni": [["17372", 1400, 933, 1200, 900], ["17372", 1400, 933, 1200, 900]],
     "zaskleni/izolacni": [["17372", 1400, 933, 1200, 900], ["17372", 1400, 933, 1200, 900]],
@@ -1034,7 +1034,9 @@ ${t.f ? `<figure class="tm-f"><img src="../assets/foto/${t.f[0]}.jpg" alt="${esc
     "stineni/screen": [["23329", 1024, 683, 1024, 768], ["23329", 1024, 683, 1024, 768]],
     "stineni/zaluzie": [["17392", 1024, 683, 1024, 768], ["17392", 1024, 683, 1024, 768], ["17332", 1024, 683, 1024, 768]] };
   const pohyb = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const fig = (src, alt, cap, w, h, zn) => { const wp = WP[key], u = `../assets/foto/typy/${key.replace("/", "-")}`;
+  /* hodnocení 4. 12. (D5): bioklima má nové ořezy -t (obytná terasa první), původní soubory beze změny */
+  const HFX = { "pergola/bioklima": "-t" };
+  const fig = (src, alt, cap, w, h, zn) => { const wp = WP[key], u = `../assets/foto/typy/${key.replace("/", "-")}${HFX[key] || ""}`;
     const rot = wp && pohyb && !zn ? (ROT[key] || []).map(([id, a, b, c, d], i) => { const s = byId(id) || { n: "" };
       return { cap: `${T.hc || "Z realizace"}: <a href="stavba.html?id=${id}">${esc(s.n)}</a>`, html: `<picture class="ph-s" aria-hidden="true"><source media="(min-width:821px)" data-srcset="${u}-${i + 2}.webp" width="${a}" height="${b}"><img data-src="${u}-${i + 2}-m.webp" alt="${esc(s.n)}" width="${c}" height="${d}" decoding="async"></picture>` }; }) : [];
     const n = rot.length + 1, attr = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");

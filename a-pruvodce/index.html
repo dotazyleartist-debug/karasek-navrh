@@ -526,7 +526,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 .pc .body h3::after{content:"";display:block;width:36px;height:3px;border-radius:2px;background:var(--kc,var(--modra));margin-top:12px}
 .pc .go a.lnk{text-decoration-color:var(--kc,var(--modra));text-decoration-thickness:1.5px;text-underline-offset:5px}
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261201mob">
+<link rel="stylesheet" href="vzhled.css?v=20261204hod">
 </head>
 <body data-page="uvod">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -586,12 +586,11 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   <ul class="proof" aria-label="Hodnocení a fakta">
     <li><svg class="pi" aria-hidden="true"><use href="#p-recenze"/></svg><span><b><span>4,9</span></b><span>Google, ze 110 recenzí<br>k&nbsp;11.&nbsp;11.&nbsp;2026</span></span></li>
     <li><svg class="pi" aria-hidden="true"><use href="#p-hodnoceni"/></svg><span><b><span>98,9 %</span></b><span>Firmy.cz, z 38 hodnocení<br>k&nbsp;11.&nbsp;11.&nbsp;2026</span></span></li>
-    <li><svg class="pi" aria-hidden="true"><use href="#p-realizace"/></svg><span><b><span>6500+</span></b><span>realizací celkem</span><span class="pr-sub">957 zveřejněných realizací</span></span></li>
+    <li><svg class="pi" aria-hidden="true"><use href="#p-realizace"/></svg><span><b><span>6500+</span></b><span>realizací celkem</span><span class="pr-sub">z toho 957 zveřejněných</span></span></li>
   </ul>
 </div>
 
-<!-- bod 4 (Mark 1. 12.): pruh jednoho slibu pod úvodem, plní web.js -->
-<div data-slib></div>
+<!-- bod 4 (Mark 1. 12.): pruh slibu; hodnocení 4. 12., bod 6: na úvodu jen 1×, zůstává v patičce (web.js) -->
 
 <!-- 2 Realizace -->
 <section id="realizace">
@@ -610,71 +609,12 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
     <div class="grid" id="grid" aria-live="polite"></div>
     <div class="more">
       <a class="btn btn-line" id="moreLink" href="realizace.html">Další stavby s filtrem</a>
-      <a class="all" href="https://karasek.cz/reference/">Všech 957 zveřejněných realizací na karasek.cz</a>
+      <a class="all" href="https://karasek.cz/reference/">Všechny zveřejněné realizace na karasek.cz</a>
     </div>
   </div>
 </section>
 
-<!-- 3 Produkty -->
-<section id="produkty" class="soft">
-  <div class="wrap">
-    <div class="head">
-      <h2>Co pro vás postavíme</h2>
-      <p>Čtyři oblasti, které se dají spojit v jednu stavbu: zasklená pergola se stíněním, zimní zahrada s posuvnými stěnami.</p>
-    </div>
-    <!-- slop-ok: 4 produktové karty nesou skutečné fotky a videa klienta (Pustit video = přehrávač, ne ikona); oblasti jsou 4 podle loga -->
-    <div class="prod">
-      <article class="pc" style="--c:var(--zahrada)">
-        <div class="media" data-yt="CDzwiIPHD5s">
-          <img loading="lazy" width="1280" height="460" decoding="async" src="../assets/video/video-therm-zimni-zahrada.jpg" alt="Rostislav Karásek v temperované zimní zahradě">
-          <button type="button" class="play"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>Pustit video</button>
-        </div>
-        <div class="body">
-          <h3>Zimní zahrady</h3>
-          <p>Sezonní i celoroční temperované zimní zahrady s hliníkovou konstrukcí a skrytým žlabem.</p>
-          <ul class="sys"><li>Patio Living Therm</li><li>izolační dvojsklo</li><li>Connex</li><li>polykarbonát</li></ul>
-          <div class="go"><button type="button" class="btn btn-red" data-ask="zahrada">Poptat zimní zahradu</button><a class="lnk" href="kategorie.html?oblast=zahrada">Varianty a realizace</a></div>
-        </div>
-      </article>
-      <article class="pc" style="--c:var(--zaskleni)">
-        <div class="media" data-yt="wmvKgEBCEmQ">
-          <img loading="lazy" width="1400" height="1050" decoding="async" src="../assets/foto/29532.jpg" srcset="../assets/foto/29532-t.jpg 480w, ../assets/foto/29532-m.jpg 720w, ../assets/foto/29532.jpg 1400w" sizes="(max-width: 820px) calc(100vw - 32px), 330px" alt="Bezrámové zasklení Patio Living Move v dřevěné pergole">
-          <button type="button" class="play"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>Pustit video</button>
-        </div>
-        <div class="body">
-          <h3>Zasklení teras a pergol</h3>
-          <p>Posuvné zasklení do pergol, teras i zahradních domků, bezrámové nebo rámové.</p>
-          <ul class="sys"><li>Patio Living Move</li><li>Combi</li><li>ESG kalené sklo</li></ul>
-          <div class="go"><button type="button" class="btn btn-red" data-ask="zaskleni">Poptat zasklení</button><a class="lnk" href="kategorie.html?oblast=zaskleni">Varianty a realizace</a></div>
-        </div>
-      </article>
-      <article class="pc" style="--c:var(--pergola)">
-        <div class="media" data-yt="xfAfjtb2okg">
-          <img loading="lazy" width="1400" height="1050" decoding="async" src="../assets/foto/23329.jpg" srcset="../assets/foto/23329-t.jpg 480w, ../assets/foto/23329-m.jpg 720w, ../assets/foto/23329.jpg 1400w" sizes="(max-width: 820px) calc(100vw - 32px), 330px" alt="Hliníková pergola se skrytým žlabem a screen roletami">
-          <button type="button" class="play"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>Pustit video</button>
-        </div>
-        <div class="body">
-          <h3>Pergoly</h3>
-          <p>Hliníkové pergoly se skrytým žlabem, se skleněnou nebo polykarbonátovou střechou i bioklimatické s lamelami.</p>
-          <ul class="sys"><li>Somfy motory</li><li>Connex</li><li>polykarbonát</li></ul>
-          <div class="go"><button type="button" class="btn btn-red" data-ask="pergola">Poptat pergolu</button><a class="lnk" href="kategorie.html?oblast=pergola">Varianty a realizace</a></div>
-        </div>
-      </article>
-      <article class="pc" style="--c:var(--stineni)">
-        <div class="media" data-yt="R574CH3Njp0">
-          <img width="1400" height="1050" decoding="async" src="../assets/foto/21454.jpg" srcset="../assets/foto/21454-t.jpg 480w, ../assets/foto/21454-m.jpg 720w, ../assets/foto/21454.jpg 1400w" sizes="(max-width: 820px) calc(100vw - 32px), 330px" alt="Baldachýn ve střeše zimní zahrady">
-          <button type="button" class="play"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>Pustit video</button>
-        </div>
-        <div class="body">
-          <h3>Stínění</h3>
-          <p>Baldachýny do zimních zahrad, markýzy, screen a vnitřní rolety proti přehřívání.</p>
-          <ul class="sys"><li>markýza ARESBOX</li><li>Somfy motory</li></ul>
-          <div class="go"><button type="button" class="btn btn-red" data-ask="stineni">Poptat stínění</button><a class="lnk" href="kategorie.html?oblast=stineni">Varianty a realizace</a></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+<!-- 3 Produkty: sekce „Co pro vás postavíme“ vyřazena (hodnocení 4. 12., bod 6: duplikát rozcestníku „Co chcete u domu?“ a mega menu Služby) -->
 
 <!-- 4 Jak to probíhá -->
 <section id="postup">
@@ -791,7 +731,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 <div class="lbbg" id="lbbg" hidden></div>
 
 <footer id="kontakt"></footer>
-<script src="web.js?v=20261204pk"></script>
+<script src="web.js?v=20261204hod"></script>
 
 <div class="mbar">
   <a class="call" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
@@ -867,7 +807,9 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   });
 
   // --- data realizací: sdílená se stránkou výsledků (realizace-data.js) ---
-  const R = KR.stavby.map(s => [s.id, s.n, s.d, s.typ]);
+  /* hodnocení 4. 12. (bod 5): 12 ručně vybraných staveb s nejlepšími fotkami první, ostatní v původním pořadí */
+  const VYBER = ["25483", "17372", "18873", "24158", "17845", "24141", "23236", "17747", "29532", "24199", "24151", "23293"], rank = id => { const i = VYBER.indexOf(id); return i < 0 ? 99 : i; };
+  const R = KR.stavby.map(s => [s.id, s.n, s.d, s.typ]).sort((a, b) => rank(a[0]) - rank(b[0]));
   const NAME = KR.label.typ;
   const STEP = mobile ? 3 : 4;
   let area = "vse", shown = STEP;
