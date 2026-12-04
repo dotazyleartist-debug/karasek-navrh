@@ -193,6 +193,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
     <a href="realizace.html"${ca(realiz)}>Realizace</a>
     <a href="${P.postup}"${ca(page === "postup")}>Jak to probíhá</a>
     <a href="${P.showroom}"${ca(page === "showroom")}>Showroom</a>
+    <a href="${P.onas}"${ca(page === "onas")}>O nás</a>
     <a href="${P.kontakt}"${ca(page === "kontakt")}>Kontakt</a>
   </nav>
   <a class="hd-tel" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328">${TEL}<span>+420&nbsp;777&nbsp;727&nbsp;328</span></a>
