@@ -567,6 +567,7 @@ body{font-size:18px}
 @media (min-width:700px){
   .sk-c .sk-w2{grid-column:span 2}
 }
+[id^="r-"]{scroll-margin-top:100px}
 </style>
 <link rel="stylesheet" href="vzhled.css?v=20261201mob">
 <script src="seo.js?v=20261201h1" defer></script>
@@ -577,11 +578,11 @@ body{font-size:18px}
 <main id="obsah"></main>
 <footer id="kontakt"></footer>
 <script src="realizace-data.js?v=20261201lok"></script>
-<script src="katalog.js"></script>
+<script src="katalog.js?v=20261204pk"></script>
 <script src="obsah-sluzeb.js"></script>
 <script src="katalogy-2026.js"></script>
 <script src="ke-stazeni-data.js?v=20261201m"></script>
-<script src="web.js?v=20261202foto"></script>
+<script src="web.js?v=20261204pk"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -898,7 +899,7 @@ body{font-size:18px}
     if (r.length <= N + 1) return `<dl>${radky(r)}</dl>${vyh(s.vyhody)}`;
     return `<dl>${radky(r.slice(0, N))}</dl><details class="par-vic"><summary>Všechny parametry (${r.length})</summary><dl>${radky(r.slice(N))}</dl>${vyh(s.vyhody)}</details>`; };
   const gridPar = g => `<div class="par">${g.map(s => { const n = s.h || s.n, f = PI[n];
-    return `<section${f ? ' class="s-f"' : ""}>${f ? `<img class="par-f" src="../assets/foto/katalog/${f[0]}.jpg" alt="${esc(f[1])}" width="800" height="500" loading="lazy" decoding="async">` : ""}<h3>${esc(nh(n))}</h3>${tab(s)}</section>`; }).join("")}</div>`;
+    return `<section id="r-${rSlug(nh(n))}"${f ? ' class="s-f"' : ""}>${f ? `<img class="par-f" src="../assets/foto/katalog/${f[0]}.jpg" alt="${esc(f[1])}" width="800" height="500" loading="lazy" decoding="async">` : ""}<h3>${esc(nh(n))}</h3>${tab(s)}</section>`; }).join("")}</div>`;
   /* bloky systémů (Mark 1. 12.: „ať se to hezky vizuálně čte jednoduše“, „prostor musí být vyvážený“):
      název + jedna věta pro koho, 2–4 hlavní čísla, nejvýš 4 výhody s ✓, ostatní pod „Všechny parametry“.
      Věty i čísla jen z dat (KAT26.uvod / par / vyhody, T.dop); c = [štítek řádku v par, hodnota k zobrazení, popisek]. Čísla bez řádku v datech se nevykreslí. */
@@ -934,11 +935,12 @@ body{font-size:18px}
     "PATIO LIVING TILT": { t: "Patio Living Tilt", v: "Boční posuvné lamelové panely k pergole Panorama 2.0 nebo ke carportu.", c: [["Otvor k vyplnění", "1 000–7 000 mm", "šířka otvoru"], ["Otvor k vyplnění", "550–2 700 mm", "výška otvoru"], ["Jednotlivý panel", "500–1 250 mm", "šířka panelu"]] },
     "BALDACHÝN S MARKÝZOVOU LÁTKOU": { t: "Baldachýn s markýzovou látkou", v: "Zastíní pergolu nebo zimní zahradu zespodu, ovládá se šňůrou a kladkami.", c: [["Maximální šířka modulu", "6 000 mm", "max. šířka modulu"], ["Maximální vyložení", "6 000 mm", "max. vyložení"], ["Výška nábalu vč. kolejnice", "40 cm", "výška nábalu"], ["Rozteč vodicích kolejnic", "4 000 mm", "max. rozteč kolejnic"]] } };
   const X = '<div class="sk-x"></div>', fajf = v => v.length ? `<ul class="sk-v">${v.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  const rSlug = window.KRradaSlug || (t => t); /* kotva řady pro odkazy z panelu služby (katalog.js KRrady) */
   const karta = s => { const n = s.h || s.n, y = SY[n] || {}, r = s.d || s.par || [], f = PI[n], t = y.t || nh(n);
     const c = (y.c || []).filter(k => r.some(x => x[0] === k[0])), vy = (y.vy || (s.vyhody || []).slice(y.od || 0)).filter(x => x !== y.v);
     const kon = y.ask ? `<p class="sk-a"><button type="button" class="btn btn-line" data-ask="${esc(t)}">${esc(y.ask)}</button></p>`
       : `<details class="sk-d"><summary>Všechny parametry (${r.length})</summary><dl>${radky(r)}</dl>${fajf(vy.slice(4))}</details>`;
-    return `<section class="sk">${f ? `<img class="sk-f" src="../assets/foto/katalog/${f[0]}.jpg" alt="${esc(f[1])}" width="800" height="500" loading="lazy" decoding="async">` : X}`
+    return `<section class="sk" id="r-${rSlug(t)}">${f ? `<img class="sk-f" src="../assets/foto/katalog/${f[0]}.jpg" alt="${esc(f[1])}" width="800" height="500" loading="lazy" decoding="async">` : X}`
       + `<div class="sk-l"><h3>${esc(t)}</h3>${y.v ? `<p class="sk-p">${esc(y.v)}</p>` : X}${c.length ? `<ul class="sk-c">${c.map(k => `<li${k[1].length > 11 ? ` class="sk-w${k[1].length > 13 ? " sk-w2" : ""}"` : ""}><b>${esc(k[1]).replace(/ (mm|cm|kg|let|km\/h)$/, "&nbsp;$1")}</b><span>${esc(k[2])}</span></li>`).join("")}</ul>` : '<div class="sk-x sk-xc"></div>'}</div>`
       + `<div class="sk-r">${fajf(vy.slice(0, 4)) || X}${kon}</div></section>`; };
   /* „Společné parametry“ (dělící stěny) jako široký blok pod kartami; skupiny s výhodami nebo záznamem v SY = karty, jinak dosavadní tabulka */
@@ -1105,10 +1107,10 @@ ${fkHtml}
 ${heroHtml}</div></div></section>
 <div class="wrap pd-w">${pdHtml}</div>
 <section class="sec ko ko2 soft" data-blok="kratka-odpoved" data-vy-auto aria-labelledby="hKo"><div class="wrap"><h2 id="hKo">Co potřebujete vědět</h2><dl>${ko.map(([a, b]) => `<div><dt>${ik(KI[a] || "info")}${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></section>
-${galHtml}
 ${parHtml ? `<section class="sec" aria-labelledby="hPar" data-blok="parametry" data-vy-auto><div class="wrap"><h2 id="hPar">Parametry</h2>${parHtml}</div></section>` : ""}
 ${temHtml}
 ${cmpHtml}
+${galHtml}
 ${V ? `<section class="sec" aria-labelledby="hVid" data-blok="video"><div class="wrap"><h2 id="hVid">Video</h2><div class="vwrap"><div class="vid" id="vid" data-yt="${V[0]}"><img src="${vPoster}" alt="${esc(V[3])}" loading="lazy" width="944" height="531"><button type="button" class="btn play"><svg aria-hidden="true" viewBox="0 0 12 12"><path fill="currentColor" d="M2 1l9 5-9 5z"/></svg>Pustit video</button></div><div><h3>${esc(V[1])}</h3><p>${esc(V[3])} Video se načte z YouTube až po kliknutí.</p></div></div></div></section>` : ""}
 <section class="sec" aria-labelledby="hSt" data-blok="vypis-realizaci"><div class="wrap"><h2 id="hSt">${pod ? "Podobné stavby" : dal.length ? `Hotové stavby tohoto typu a další ${NAZ[o].toLowerCase()}` : "Hotové stavby tohoto typu"}</h2>
 ${pod ? `<p class="sub">${esc(T.pod)} Fotky přímo tohoto typu doplňujeme.</p>` : ""}
@@ -1218,6 +1220,17 @@ ${FQ.length ? `<section class="sec faq" aria-labelledby="hFaq" data-blok="otazky
     fr.allow = "autoplay; encrypted-media; picture-in-picture"; fr.allowFullscreen = true;
     vid.innerHTML = ""; vid.appendChild(fr); fr.focus();
   });
+  /* odkaz na řadu z panelu služby (#r-<slug>): blok řady, jinak sekce Parametry; sbalené „Další provedení“ otevřít */
+  const naRadu = () => {
+    const h = decodeURIComponent(location.hash || ""); if (!/^#r-/.test(h)) return;
+    const id = h.slice(1), sl = id.slice(2);
+    const el = document.getElementById(id) || [...document.querySelectorAll('[id^="r-"]')].find(x => x.id.endsWith("-" + sl)) || document.getElementById("hPar");
+    if (!el) return;
+    const dd = el.closest("details"); if (dd) dd.open = true;
+    const go = () => el.scrollIntoView({ block: "start", behavior: "auto" });
+    go(); addEventListener("load", () => { go(); setTimeout(go, 350); }, { once: true });
+  };
+  addEventListener("hashchange", naRadu); naRadu();
 })();
 </script>
 <script src="pripominky.js?v=20261201h" defer></script>

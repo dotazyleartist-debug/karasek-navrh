@@ -25,6 +25,8 @@
     pergola: ["Se skleněnou střechou", "S polykarbonátem", "Lamelové (bioklimatické)", "Carporty", "S vytahovací střechou", "S látkovou střechou"],
     stineni: ["Markýzy", "Markýzy k zimní zahradě a pergole", "Doplňky Velux", "Sítě proti hmyzu", "Screenové rolety ZIP", "Venkovní žaluzie a rolety", "Vnitřní stínění", "Baldachýny"]
   };
+  /* jeden zdroj podkategorií: mega menu i panel na stránce služby (kategorie.html; klient 4. 12. 2026: „vzor z rozkliku služeb“) */
+  window.KRsluzby = { SL, SUB, SUBM };
   const cur0 = c => c ? ' aria-current="page"' : "";
   const subL = (k, kratce) => SUB[k].map(([s, n], i) => `<li><a href="produkt.html?o=${k}&amp;p=${s}"${cur0(page === "produkt" && obl() === k && new URLSearchParams(location.search).get("p") === s)}>${kratce ? SUBM[k][i] : n}</a></li>`).join("");
   const home = page === "uvod" ? "" : "index.html";

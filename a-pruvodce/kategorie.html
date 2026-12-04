@@ -216,13 +216,35 @@ section{padding:112px 0}
 
 /* karty typů (sluzby-doplnky.js): zákaznický název nahoře, název systému menším písmem pod ním (doplňuje skript níže z katalog.js, pole s) */
 .kd-c .kd-s{display:block;margin-top:-4px;font-size:14px;line-height:1.35;font-weight:600;color:var(--muted)}
+/* podkategorie v panelu (klient 4. 12. 2026): stejné jako mega menu Služby, vedle názvu produktové řady.
+   Mark 4. 12.: bez karet s barevným pruhem (AI vzhled) → jeden sloupec jako rejstřík výrobce: název vlevo, řady vpravo, tenké linky;
+   design-eye 4. 12.: panel bez barevné linky nahoře (vzhled.css „k odsouhlasení“), stejná výška řádků, řady 16 px tmavší */
+body[data-page="kategorie"] .choose .panel.panel{border-top:0}
+.picks{display:block}
+.pk{list-style:none;margin:0;padding:0}
+.pk-c{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr) 24px;align-items:center;gap:6px 32px;padding:17px 4px;border-top:1px solid var(--line);scroll-margin-top:110px;transition:background-color .15s}
+.pk-c:hover{background:#f6f7f9}
+.pk-a{grid-column:1;color:var(--ink);text-decoration:none;font-size:21px;line-height:1.25}
+.pk-a b{font-weight:700;letter-spacing:-.01em;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-color .15s}
+.pk-a::after{content:"";position:absolute;inset:0}
+.pk-a svg{position:absolute;right:4px;top:50%;width:22px;height:22px;margin-top:-11px;color:var(--ink);transition:transform .15s}
+.pk-c:hover .pk-a b{text-decoration-color:var(--modra)}
+.pk-c:hover .pk-a svg{transform:translateX(4px)}
+.pk-a:focus-visible{outline:none}.pk-c:has(.pk-a:focus-visible){outline:3px solid var(--modra);outline-offset:-3px;border-radius:6px}
+.pk-r{grid-column:2;position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:2px 22px;font-size:16px;line-height:1.45;color:#3f4950}
+.pk-r a{color:inherit;text-decoration:none}
+.pk-r a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--modra);text-decoration-thickness:2px;text-underline-offset:4px}
+.pk-c.hl{background:#f6f7f9}.pk-c.hl .pk-a b{text-decoration-color:var(--modra)}
+@media (max-width:820px){.pk-c{grid-template-columns:minmax(0,1fr) 22px;gap:0;padding:13px 0 14px}.pk-c:active{background:#f6f7f9}
+  .pk-a{font-size:18px;min-height:30px;display:flex;align-items:center;padding-right:30px}.pk-a svg{right:0;top:24px;margin-top:-11px;width:20px;height:20px}
+  .pk-r{grid-column:1;gap:0 18px;font-size:16px}.pk-r a{padding:8px 0 6px}}
+@media (prefers-reduced-motion:reduce){.pk-c,.pk-a b,.pk-a svg{transition:none}}
 /* Zasklení: věta o stávající pergole pod hero a porovnání systémů hned pod ní */
 .stav-w{margin-top:40px}
 .stav{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;padding:24px 32px;border-radius:var(--r-card);background:var(--soft);border-left:8px solid var(--c)}
 .stav p{font-size:21px;line-height:1.35;font-weight:600;max-width:760px}
 .stav b{font-weight:700}
 #srovnani.nahore{padding:0}
-#srovnani.nahore+#nabidka{padding-top:0}
 .card a.ph{display:block}
 .card h3 a{text-decoration:none}
 .card h3 a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -539,24 +561,6 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 <!-- Zasklení: věta o stávající pergole (plní skript z OBL[*].stavajici; u ostatních oblastí zůstane skrytá) -->
 <div class="wrap stav-w" id="stavajici" hidden></div>
 
-<!-- Co pro vás postavíme: varianty ze skutečných staveb -->
-<section id="nabidka">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="nH"></h2>
-      <p>Každá varianta je ze skutečné stavby. Podívejte se na hotové realizace, nebo rovnou pošlete poptávku na tu svou.</p>
-    </div>
-    <div class="vars" id="vars"></div>
-  </div>
-</section>
-
-<!-- katalog všech typů (katalog.js + sluzby-doplnky.js; bez nich sekce zůstane skrytá) -->
-<section id="vse" class="soft" hidden>
-  <div class="wrap">
-    <div id="katalog"></div>
-  </div>
-</section>
-
 <!-- srovnání variant (sluzby-doplnky.js) -->
 <section id="srovnani" hidden>
   <div class="wrap" id="srovnaniObsah"></div>
@@ -684,7 +688,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 </main>
 
 <footer id="kontakt"></footer>
-<script src="web.js?v=20261202foto"></script>
+<script src="web.js?v=20261204pk"></script>
 
 <div class="mbar">
   <a class="call" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
@@ -692,7 +696,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 </div>
 
 <script src="realizace-data.js?v=20261201lok"></script>
-<script src="obsah-sluzeb.js"></script><script src="katalog.js"></script><script src="sluzby-doplnky.js?v=20261202foto"></script>
+<script src="obsah-sluzeb.js"></script><script src="katalog.js?v=20261204pk"></script><script src="sluzby-doplnky.js?v=20261202foto"></script>
 <script>
 /* Obsah 4 oblastí. Jen fakta z BRIEF.md a z textů staveb (realizace-data.js / prehled-realizaci.json); popisy variant
    jsou zkrácené věty z textů konkrétních staveb, na které varianta odkazuje. Recenze nejsou přiřazené ke stavbám. */
@@ -702,12 +706,6 @@ const OBL = {
     h1: "Zimní zahrady sezonní i celoroční",
     lead: "Hliníková konstrukce se skrytým žlabem, střecha ze skla nebo polykarbonátu a posuvné stěny, které otevřete do zahrady.",
     otazka: "Jakou zimní zahradu chcete?", nabidka: "Zimní zahrady, které stavíme",
-    var: [
-      { k: "therm", n: "Celoroční zimní zahrada", f: "17372", t: "Posuvné izolační zasklení s přerušeným tepelným mostem. Zimní zahradu pak používáte po celý rok.", s: ["Patio Living Therm", "izolační dvojsklo"], q: { system: "therm" } },
-      { k: "sezonni", n: "Sezonní se skrytým žlabem", f: "25190", t: "Konstrukce se skrytým žlabem a šikmou střechou. Krytina z čirého bezpečnostního skla Connex nebo z polykarbonátu.", s: ["sklo Connex", "polykarbonát", "Combi"], q: { system: "connex" } },
-      { k: "bezramova", n: "U domu s bezrámovými stěnami", f: "23300", t: "Napojením na rodinný dům vzniklo víc obytné plochy a útulné zázemí pro každý den.", s: ["Patio Living Move", "sklo Connex"], q: { system: "move" } },
-      { k: "baldachyn", n: "Se stíněním baldachýnem", f: "23293", t: "Antracitová konstrukce se skrytým žlabem. Baldachýnové zastínění chrání proti přehřívání.", s: ["baldachýn", "RAL 7016"], q: { system: "baldachyn" } }
-    ],
     video: { yt: "CDzwiIPHD5s", poster: "../assets/video/video-therm-zimni-zahrada.jpg", alt: "Rostislav Karásek v temperované zimní zahradě",
       h: "Celoroční zimní zahrada naživo", p: "Patio Living Therm ukazuje Rostislav Karásek, jednatel a majitel firmy.",
       body: ["posuvné izolační zasklení", "přerušený tepelný most", "izolační dvojsklo"] },
@@ -721,12 +719,6 @@ const OBL = {
     /* doloženo: realizace Combi „do stávající dřevěné pergoly“ (realizace-data.js), FAQ „zasklení stávající pergoly“ (obsah-sluzeb.js);
        hliníková stávající pergola v datech doložená není, proto se nepíše */
     stavajici: "Zasklíme i vaši stávající dřevěnou pergolu. Stačí poslat fotku.",
-    var: [
-      { k: "move", n: "Bezrámové zasklení", f: "29532", t: "Výhled bez rušivých profilů. Generace 3.0 má podvozky s dvojitými kolečky a umožní širší a těžší panely.", s: ["Patio Living Move", "kalené sklo 8 mm", "alinox"], q: { system: "move" } },
-      { k: "combi", n: "Rámové zasklení Combi", f: "24151", t: "Promění dřevěnou pergolu v obytný prostor po celý rok, chráněný před deštěm, větrem i chladem.", s: ["Combi", "Combi IZO s dvojsklem", "antracit"], q: { system: "combi" } },
-      { k: "plus", n: "Rámové zasklení Plus", f: "23236", t: "Sezonní posuvné zasklení s rámečkem pouze 30 mm. Lakujeme i do barvy RAL, třeba RAL 8003.", s: ["Plus", "kalené sklo"], q: { system: "plus" } },
-      { k: "kombinace", n: "Fixní zasklení a kombinace", f: "17435", t: "Bezrámové zasklení na průchozích stěnách, rámové a fixní tam, kde se neotevírá. Fixní díly umí i prosklený štít.", s: ["Patio Living Move", "Plus", "fixní zasklení"], q: {} }
-    ],
     video: { yt: "wmvKgEBCEmQ", poster: "../assets/video/video-move-showroom.jpg", alt: "Posuvné bezrámové zasklení v showroomu",
       h: "Patio Living Move 3.0 naživo", p: "Bezrámové posuvné zasklení nové generace.",
       body: ["podvozky s dvojitými kolečky", "širší a těžší panely", "skla otevřete z obou stran"],
@@ -738,11 +730,6 @@ const OBL = {
     h1: "Hliníkové pergoly",
     lead: "Se skleněnou nebo polykarbonátovou střechou i bioklimatické s ovládanou střechou. Doplníte je zasklením a stíněním.",
     otazka: "Jakou pergolu chcete?", nabidka: "Pergoly, které stavíme",
-    var: [
-      { k: "bioklima", n: "Bioklimatická se zasklením", f: "18873", t: "Inteligentně ovládaná střecha a rámové zasklení Combi. Maximální ochrana a variabilní využití prostoru.", s: ["Combi", "Somfy", "RAL 7016"], q: { system: "combi" } },
-      { k: "screen", n: "Se skrytým žlabem a screenovými roletami", f: "23329", t: "Moderní design s vysokou odolností. Ovládání Somfy IO s možností plného propojení do mobilní aplikace.", s: ["Somfy IO", "screen rolety", "polykarbonát"], q: { system: "rolety" } },
-      { k: "sklo", n: "Se skleněnou střechou", f: "17692", t: "Antracitová konstrukce se skrytým žlabem a jednou zasklenou stěnou. Střechu zevnitř stíní baldachýn.", s: ["sklo Connex", "Plus", "baldachýn"], q: { system: "connex" } }
-    ],
     video: { yt: "xfAfjtb2okg", poster: "../assets/foto/23329.jpg", alt: "Hliníková pergola se skrytým žlabem u bazénu",
       h: "Pergola se skrytým žlabem naživo", p: "Video o hliníkové pergole se skrytým žlabem.",
       body: ["skrytý žlab v konstrukci", "ovládání Somfy IO", "propojení do mobilní aplikace"] },
@@ -753,13 +740,6 @@ const OBL = {
     h1: "Stínění pergol, teras a zimních zahrad",
     lead: "Baldachýny do zimních zahrad, markýzy, screen rolety a žaluzie proti přehřívání, i s motory Somfy.",
     otazka: "Jaké stínění chcete?", nabidka: "Stínění, které montujeme",
-    var: [
-      /* pořadí podle testu zákazníků 1. 12.: markýza a screenová roleta první (slova, která zákazník hledá) */
-      { k: "markyzy", n: "Markýzy", f: "markyza-aresbox", t: "Klasické, kazetové a výklopné markýzy vyráběné na zakázku, na kliku nebo s motorem. Realizace pouze v Jižních Čechách.", s: ["markýza ARESBOX", "motory Somfy"], q: {} },
-      { k: "screen", n: "Screenová roleta (ZIP)", f: "23329", t: "Ovládání Somfy IO s možností plného propojení do mobilní aplikace.", s: ["screenové rolety", "Somfy IO"], q: { system: "somfy" } },
-      { k: "baldachyn", n: "Baldachýn pod střechu pergoly", f: "23293", t: "Pojezd na ložiskových kolečkách v hliníkové kolejnici. Chrání proti přehřívání pod skleněnou střechou.", s: ["baldachýn", "béžový dekor"], q: { system: "baldachyn" } },
-      { k: "zaluzie", n: "Hliníkové žaluzie", f: "21506", t: "Vnitřní stínění zasklené terasy, hliníkové žaluzie s lamelou do tvaru písmena L.", s: ["žaluzie", "Combi"], q: { system: "rolety" } }
-    ],
     video: { yt: "R574CH3Njp0", poster: "https://i.ytimg.com/vi/R574CH3Njp0/hqdefault.jpg", alt: "Markýza ARESBOX, náhled videa",
       h: "Markýza ARESBOX naživo", p: "Venkovní stínění terasy markýzou ARESBOX.",
       body: ["markýza ARESBOX", "motory Somfy", "baldachýny do zimních zahrad"] },
@@ -797,7 +777,15 @@ const CITACE = {
   $("#kH1").textContent = O.h1;
   $("#kLead").textContent = O.lead;
   $("#q").textContent = O.otazka;
-  $("#picks").innerHTML = O.var.map(v => `<a class="pick" data-a="${o}" href="#v-${v.k}"><img decoding="async" src="../assets/foto/${v.f}.jpg" srcset="${KR.srcset(v.f)}" sizes="(max-width: 820px) 46vw, 410px" alt=""><span class="pt"><b>${v.n}${sip}</b><span class="ps">${v.s.join(" · ")}</span></span></a>`).join("");
+  /* podkategorie přesně jako mega menu Služby (web.js KRsluzby: stejné názvy, pořadí, odkazy) + produktové řady (katalog.js KRrady);
+     klient 4. 12. 2026: „po kliknutí na jedno ze čtyř se mají objevit hlavní podkategorie (jako ve službách)“ */
+  const SV = window.KRsluzby || { SUB: {}, SUBM: {} }, RADY = window.KRrady || {}, slug = window.KRradaSlug || (t => t);
+  const podk = (SV.SUB[o] || []).map(([k, n], i) => ({ k, n: (SV.SUBM[o] || [])[i] || n, plny: n, r: RADY[o + "/" + k] || [] }));
+  $("#picks").innerHTML = `<ul class="pk n${podk.length}" aria-label="${O.nazev}: typy">${podk.map(p => {
+    const u = `produkt.html?o=${o}&amp;p=${p.k}`;
+    return `<li class="pk-c" id="k-${p.k}"><a class="pk-a" href="${u}"${p.plny !== p.n ? ` aria-label="${p.plny}"` : ""}><b>${p.n}</b>${sip}</a>` +
+      (p.r.length ? `<span class="pk-r" aria-label="Řady: ${p.n}">${p.r.map(r => `<a href="${u}#r-${slug(r)}">${r}</a>`).join("")}</span>` : "") + `</li>`;
+  }).join("")}</ul>`;
 
   // krátká odpověď (bod 3): jen fakta, která web už uvádí (obsah-sluzeb.js FAQ, faq-data.js „1-3 dny“, KRkde z web.js)
   const KO = {
@@ -819,27 +807,6 @@ const CITACE = {
     ["Co ovlivní cenu", `Nejvíc ${KO[2]}. <b>Cenu spočítáme po zaměření zdarma.</b>`],
     ["Jak dlouho", "Montáž obvykle 1–3 dny, termín domluvíme po zaměření."],
     ["Kde", "Po celé České republice. Showroom máme v Českých Budějovicích."]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
-
-  // varianty
-  $("#nH").textContent = O.nabidka;
-  $("#vars").classList.toggle("tri", O.var.length === 3);
-  const rq = v => "realizace.html" + KR.toQuery({ typ: o, ...v.q });
-  /* detail varianty: nejbližší typ z katalog.js (oblast/typ); přibližné: bezramova, combi, plus, kombinace, screen (pergola), zaluzie, rolety */
-  const DET = {
-    zahrada: { therm: "zahrada/celorocni", sezonni: "zahrada/sezonni", bezramova: "zaskleni/bezramove", baldachyn: "stineni/baldachyn" },
-    zaskleni: { move: "zaskleni/bezramove", combi: "zaskleni/ramove", plus: "zaskleni/ramove", kombinace: "zaskleni/ramove" },
-    pergola: { bioklima: "pergola/bioklima", screen: "stineni/screen", sklo: "pergola/sklo" },
-    stineni: { markyzy: "stineni/markyzy", screen: "stineni/screen", baldachyn: "stineni/baldachyn", zaluzie: "stineni/vnitrni" }
-  };
-  const det = v => { const [oo, pp] = DET[o][v.k].split("/"); return `produkt.html?o=${oo}&p=${pp}`; };
-  $("#vars").innerHTML = O.var.map(v => `<article class="var" id="v-${v.k}">
-      <div class="media"><img decoding="async" src="../assets/foto/${v.f}.jpg" srcset="${KR.srcset(v.f)}" sizes="(max-width: 820px) calc(100vw - 32px), 430px" alt="${O.nazev}: ${v.n}" loading="lazy"></div>
-      <div class="body">
-        <h3>${v.n}</h3>
-        <p>${v.t}</p>
-        <ul class="sys">${v.s.map(x => `<li>${x}</li>`).join("")}</ul>
-        <div class="go"><a class="btn btn-dark" href="${det(v)}">Detail varianty</a><span class="go-l"><a class="lnk" href="${rq(v)}">Hotové stavby</a><button type="button" class="lnk" data-ask="${o}" data-var="${v.k}" aria-label="Poptat: ${v.n}">Poptat</button></span></div>
-      </div></article>`).join("");
 
   // video oblasti
   const V = O.video;
@@ -901,7 +868,7 @@ const CITACE = {
   // jeden formulář na celém webu: sdílený z web.js (pole, příloha, demo hláška)
   window.KRpoptat.vlozit($("#form"), { oblast: o });
   $("#pLead").textContent = `Napište, jakou ${O.jedn} chcete. Ozveme se a domluvíme zaměření.`;
-  const varN = (a, vk) => { const v = (OBL[a] ? OBL[a].var : []).find(x => x.k === vk); return v ? v.n : ""; };
+  const varN = (a, vk) => { const v = ((OBL[a] || {}).var || []).find(x => x.k === vk); return v ? v.n : ""; };
   function ask(a, vk, msg) {
     const f = $("#form form");
     if (f) {
@@ -937,22 +904,11 @@ const CITACE = {
 
   // --- katalog, srovnání a časté dotazy (katalog.js / sluzby-doplnky.js; když ještě nejsou, sekce zůstanou skryté) ---
   const zkus = (fn, el) => { try { fn(el, o); return el.children.length > 0; } catch (err) { console.warn(err); return false; } };
-  if (window.KRkatalog && typeof KRkatalog.vykresli === "function" && zkus(KRkatalog.vykresli, $("#katalog"))) {
-    $("#vse").hidden = false;
-    /* název systému menším písmem pod zákaznickým názvem karty (katalog.js, pole s) */
-    ((window.KRkatalog || {})[o] || []).forEach(p => {
-      const h = p.s && $(`#k-${p.k} h3`); if (h) h.insertAdjacentHTML("afterend", `<span class="kd-s">${p.s}</span>`);
-    });
-    const n = $$('#katalog [id^="k-"]').length;
-    if (n) $(".acts").insertAdjacentHTML("beforeend", `<a href="#vse" class="all">Všechny typy <b>(${n})</b></a>`);
-    $(".acts .all") && $(".acts .all").addEventListener("click", () => { const d = $("#vse details"); if (d) d.open = true; });
-  }
   if (typeof window.KRsrovnani === "function" && zkus(window.KRsrovnani, $("#srovnaniObsah"))) $("#srovnani").hidden = false;
   /* Zasklení (test zákazníků 1. 12.): věta o stávající pergole a porovnání systémů hned pod hero, ne až na konci stránky */
   if (O.stavajici) {
     const sv = $("#stavajici");
     sv.innerHTML = `<div class="stav"><p>${O.stavajici}</p><a class="btn btn-line" href="#poptavka" data-krp>Poslat fotku</a></div>`; sv.hidden = false;
-    if (!$("#srovnani").hidden) { $("#nabidka").before($("#srovnani")); $("#srovnani").classList.add("nahore"); }
   }
   if (typeof window.KRfaq === "function" && zkus(window.KRfaq, $("#faqObsah"))) $("#faq").hidden = false;
   // TOP-CR S1: video u otázky (obsah-sluzeb.js f.video) – náhled, iframe až na klik; bez <p>, ať se text tlačítka nedostane do odpovědi FAQPage

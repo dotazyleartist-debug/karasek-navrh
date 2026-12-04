@@ -44,3 +44,25 @@ window.KRkatalog = (() => {
 
 /* Karta typu pro rychlý výběr (kategorie.html): „Pro koho“ a hlavní fotka z produkt.html (T.pro; fotka = T.hf, jinak první doložená stavba typu; null = fotka služby). */
 window.KRkatalogKarta = {"zahrada/sezonni": {"pro": "Pro terasu, kterou chcete využívat od jara do podzimu, bez vytápění. K moderním stavbám i klasickým rodinným domům.", "foto": "29570" }, "zahrada/celorocni": {"pro": "Pro ty, kdo chtějí plnohodnotnou místnost, která slouží po celý rok.", "foto": "17372" }, "zahrada/led": {"pro": "Jako doplněk k zimní zahradě nebo pergole pro světlo nad stolem či posezením.", "foto": "29555" }, "zaskleni/ramove": {"pro": "Pro pergolu nebo terasu, kterou chcete uzavřít před deštěm, větrem a chladem. Rámový systém je těsnější a levnější než bezrámový.", "foto": "24199" }, "zaskleni/bezramove": {"pro": "Pro ty, kdo chtějí nerušený výhled do zahrady. Hodí se na všechny typy pergol a teras.", "foto": "29532" }, "zaskleni/izolacni": {"pro": "Pro temperované prostory, které mají sloužit i v zimě, například celoroční zimní zahradu.", "foto": "17372" }, "zaskleni/lamelove": {"pro": "K lamelové pergole Panorama 2.0 a ke carportu. Chrání před větrem a sluncem a přidají soukromí.", "foto": null }, "zaskleni/steny": {"pro": "K oddělení místností v bytech, domech i komerčních objektech bez stavebních úprav.", "foto": "steny-karasek-cz" }, "zaskleni/podlahy": {"pro": "K zasklené terase, pergole nebo zimní zahradě.", "foto": null }, "pergola/sklo": {"pro": "Pro terasu s čistým výhledem na oblohu. Skleněná střecha je těžší, statiku je potřeba připravit.", "foto": "17692" }, "pergola/polykarbonat": {"pro": "Pro lehčí zastřešení terasy. Jde i klasická pergola s přesahem střechy ke staršímu domu.", "foto": "23329" }, "pergola/bioklima": {"pro": "Pro terasu, kde chcete regulovat slunce i větrání a zavřenou střechou se chránit před deštěm.", "foto": "18873-g3" }, "pergola/carporty": {"pro": "Pro auto pod střechou u domu. Na střechu lze osadit fotovoltaické panely.", "foto": null }, "pergola/vytahovaci": {"pro": "Pro terasu, kde chcete střechu podle počasí částečně otevřít.", "foto": null }, "pergola/latkova": {"pro": "Pro terasy, kde nepotřebujete celoroční zastřešení.", "foto": null }, "stineni/markyzy": {"pro": "Pro zastínění velké plochy terasy. Realizace pouze v Jižních Čechách.", "foto": "markyza-aresbox" }, "stineni/markyzy-zz": {"pro": "Pro zimní zahrady a prosklené pergoly, které se v létě přehřívají.", "foto": null }, "stineni/velux": {"pro": "Pro podkrovní místnosti se střešními okny Velux.", "foto": null }, "stineni/site": {"pro": "Do oken a dveří. Plissé se hodí tam, kde je málo místa.", "foto": null }, "stineni/screen": {"pro": "Na fasádu, do ostění i na bok pergoly, včetně lamelové pergoly.", "foto": "23329" }, "stineni/zaluzie": {"pro": "Proti ostrému slunci i pro soukromí. Realizace pouze v Jižních Čechách.", "foto": null }, "stineni/vnitrni": {"pro": "Do domu, bytu, pergoly i zimní zahrady. Realizace pouze v Jižních Čechách.", "foto": null }, "stineni/baldachyn": {"pro": "Pro pergoly a zimní zahrady se skleněnou nebo polykarbonátovou střechou. Lze ho namontovat i na stávající dřevěnou pergolu.", "foto": "21454" } };
+
+/* 3. úroveň: produktové řady k typu (klient 4. 12. 2026: „podkategorie mají často další produktové podkategorie, některé už ne“).
+   Jen doložené: katalogy Karásek 2026 (katalogy-2026.js), starý karasek.cz (text stránky typu, ke stažení, nadpisy referencí) a texty realizací.
+   Typ bez záznamu = řady nemá nebo je nelze doložit. Odkaz vede na produkt.html#r-<slug> (blok řady v Parametrech, jinak Parametry).
+   Co doložit nejde nebo se liší od zadání klienta: 05-realizace/2026-12-04-podkategorie/DOTAZY-KLIENT.md */
+window.KRrady = {
+  "zahrada/celorocni": ["Patio Living Therm"],
+  "zaskleni/ramove": ["Plus", "Combi", "Combi IZO", "Patio Living Strong"],
+  "zaskleni/bezramove": ["Patio Living Move 3.0", "Patio Living Move", "Patio Living Pure", "Patio Living Deluxe „Harmonika“"],
+  "zaskleni/izolacni": ["Patio Living Therm"],
+  "zaskleni/lamelove": ["Patio Living Tilt"],
+  "zaskleni/steny": ["Plus", "Combi", "Fix"],
+  "zaskleni/podlahy": ["ThermoWood", "WPC"],
+  "pergola/bioklima": ["Panorama 2.0", "Patio Living Pillar"],
+  "pergola/latkova": ["Pergola ZEN", "Veranda Box"],
+  "stineni/markyzy": ["Aresbox", "Arkobox", "Rimini Plus", "Sirius", "Stobag"],
+  "stineni/markyzy-zz": ["Ancona", "Capri", "Portofino", "Stobag Arnex"],
+  "stineni/screen": ["Screen ZIP", "Screen ZIP Lamelovka"],
+  "stineni/zaluzie": ["City Screen"]
+};
+/* kotva řady: „Patio Living Move 3.0“ → „patio-living-move-3-0“ (stejně ji tvoří produkt.html pro blok systému) */
+window.KRradaSlug = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
