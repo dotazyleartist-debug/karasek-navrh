@@ -144,7 +144,7 @@ window.KR = (() => {
   const gal = {
     "29570": { n: 3, yt: "wfieppXm8BI", ytPoster: "29570-video" },
     "17845": { n: 5, yt: "3vzDU7zWoSI", ytPoster: "17845-video" },
-    "29555": { n: 5 }, "18873": { n: 5 }, "17372": { n: 3 }
+    "29555": { n: 5 }, "18873": { n: 5 }, "17372": { n: 3, prvni: 3 } /* prvni = ručně vybraná první fotka (-gN): světlá venkovní místo tmavého interiéru (4. 12.) */
   };
   /* krátké vysvětlení systému do filtru a parametrů (zdroj: slovníček MAPA/spec 1.8, katalogy; znění potvrdí klient, O-UX-11) */
   const systemPopis = {

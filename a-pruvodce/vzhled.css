@@ -513,3 +513,9 @@ h2,.head h2,.sek>.wrap>h2,.sek-h h2,body.rytmus .sek-h h2,.dalsi h2,.panel h2,.v
 @media (min-width:1024px){ .phd-g{grid-template-columns:minmax(0,6fr) minmax(0,6fr)} }
 @media (min-width:1024px) and (max-width:1365px){ .phd h1{font-size:44px} }
 @media (min-width:700px) and (max-width:1023px){ .phd-g{grid-template-columns:minmax(0,7fr) minmax(0,5fr)} .phd h1{font-size:34px} }
+/* 19b. Dodělávka 4. 12. 2026 po kontrole 202b790.
+   D3: mezera pod nadpisem sekce i na mobilu 40 px (bylo 24). */
+@media (max-width:820px){ :root{--sek-h2:40px} }
+/* Bod 7 / D10: H1 výpisu realizací max 3 řádky – na 1024–1365 px širší textový sloupec, na mobilu menší písmo */
+@media (min-width:1024px) and (max-width:1365px){ body[data-page="realizace"] .phd-g{grid-template-columns:minmax(0,7fr) minmax(0,5fr)} body[data-page="realizace"] .phd h1{font-size:42px} }
+@media (max-width:699px){ body[data-page="realizace"] .phd h1{font-size:28px} }
