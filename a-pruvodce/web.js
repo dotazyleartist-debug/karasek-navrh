@@ -13,17 +13,17 @@
   ];
   /* Podprodukty z původního webu (Mark 2026-11-20: „přišli jsme o hodně kategorií“); odkaz kategorie.html?oblast=<o>#k-<slug> */
   const SUB = {
-    zahrada: [["sezonni", "Sezonní zimní zahrady"], ["celorocni", "Celoroční zimní zahrady"], ["led", "LED osvětlení"]],
+    zahrada: [["sezonni", "Sezonní zimní zahrady"], ["temperovana", "Temperované zimní zahrady"], ["celorocni", "Celoroční zimní zahrady"], ["led", "LED osvětlení"]],
     zaskleni: [["ramove", "Rámové zasklení"], ["bezramove", "Bezrámové zasklení"], ["izolacni", "Izolační zasklení Patio Living Therm"], ["lamelove", "Posuvné lamelové stěny Patio Living Tilt"], ["steny", "Dělící stěny a příčky"], ["podlahy", "Podlahy Termowood a WPC"]],
     pergola: [["sklo", "Pergoly se skleněnou střechou"], ["polykarbonat", "Pergoly s polykarbonátem"], ["bioklima", "Lamelové bioklimatické pergoly"], ["carporty", "Carporty"], ["vytahovaci", "Pergoly s vytahovací střechou"], ["latkova", "Pergoly s látkovou střechou"]],
-    stineni: [["markyzy", "Markýzy"], ["markyzy-zz", "Markýzy pro zimní zahrady a pergoly"], ["velux", "Doplňky Velux"], ["site", "Sítě proti hmyzu"], ["screen", "Screen rolety ZIP"], ["zaluzie", "Venkovní žaluzie a rolety"], ["vnitrni", "Vnitřní zastínění"], ["baldachyn", "Baldachýnové zastínění"]]
+    stineni: [["markyzy", "Markýzy"], ["markyzy-zz", "Markýzy pro zimní zahrady a pergoly"], ["velux", "Doplňky Velux"], ["site", "Sítě proti hmyzu"], ["screen", "Screen rolety ZIP"], ["latkove", "Látkové rolety"], ["zaluzie", "Venkovní žaluzie a rolety"], ["vnitrni", "Vnitřní zastínění"], ["baldachyn", "Baldachýnové zastínění"]]
   };
   /* zkrácené názvy typů do mega-menu (stránka typu má plný název), spec 2.1 */
   const SUBM = {
-    zahrada: ["Sezonní zimní zahrady", "Celoroční zimní zahrady", "LED osvětlení"],
+    zahrada: ["Sezonní zimní zahrady", "Temperované zimní zahrady", "Celoroční zimní zahrady", "LED osvětlení"],
     zaskleni: ["Rámové zasklení", "Bezrámové zasklení", "Izolační zasklení Therm", "Lamelové stěny Tilt", "Dělící stěny a příčky", "Podlahy ThermoWood a WPC"],
     pergola: ["Se skleněnou střechou", "S polykarbonátem", "Lamelové (bioklimatické)", "Carporty", "S vytahovací střechou", "S látkovou střechou"],
-    stineni: ["Markýzy", "Markýzy k zimní zahradě a pergole", "Doplňky Velux", "Sítě proti hmyzu", "Screenové rolety ZIP", "Venkovní žaluzie a rolety", "Vnitřní stínění", "Baldachýny"]
+    stineni: ["Markýzy", "Markýzy k zimní zahradě a pergole", "Doplňky Velux", "Sítě proti hmyzu", "Screenové rolety ZIP", "Látkové rolety", "Venkovní žaluzie a rolety", "Vnitřní stínění", "Baldachýny"]
   };
   /* jeden zdroj podkategorií: mega menu i panel na stránce služby (kategorie.html; klient 4. 12. 2026: „vzor z rozkliku služeb“) */
   window.KRsluzby = { SL, SUB, SUBM };
@@ -622,7 +622,8 @@ a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{
     if (page === "kategorie" || page === "produkt") {
       const o = page === "produkt" ? q.get("o") || "" : obl();
       T.push(["sluzby.html", "Služby"]);
-      if (page === "kategorie") T.push(["", NAZ[o] || "Služba"]);
+      /* skupina čtverečků (kategorie.html?sk=…, klient 7. 12.): název dá stránka do window.KRskupina */
+      if (page === "kategorie") { if (window.KRskupina) T.push([`kategorie.html?oblast=${o}`, NAZ[o]], ["", window.KRskupina]); else T.push(["", NAZ[o] || "Služba"]); }
       else {
         const p = (SUB[o] || []).find(x => x[0] === q.get("p"));
         if (p) T.push([`kategorie.html?oblast=${o}`, NAZ[o]], ["", p[1]]); else T.push(["", "Typ nenalezen"]);
