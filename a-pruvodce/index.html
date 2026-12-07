@@ -778,10 +778,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
     };
     requestAnimationFrame(tick);
   }
-  // klient 7. 12. 2026: bez tlačítka Pozastavit, video běží dál; při najetí myší na úvodní pás se samo zastaví
-  const heroBox = $(".hero");
-  heroBox.addEventListener("mouseenter", () => { if (vidOn && !v.paused) v.pause(); });
-  heroBox.addEventListener("mouseleave", () => { if (vidOn && v.paused) v.play().catch(() => {}); });
+  // klient 7. 12. 2026: bez tlačítka Pozastavit, video běží pořád (Mark: ani hover ho nezastavuje)
 
   // --- data realizací: sdílená se stránkou výsledků (realizace-data.js) ---
   /* hodnocení 4. 12. (bod 5): 12 ručně vybraných staveb s nejlepšími fotkami první, ostatní v původním pořadí */
