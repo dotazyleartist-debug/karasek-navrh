@@ -30,7 +30,7 @@ window.KRobsah = (() => {
     zahrada: {
       faq: [
         { q: "Kolik stojí zimní zahrada a na čem cena závisí?",
-          a: "Pevný ceník za metr čtvereční nemáme: každý dům má jinou dispozici, sněhovou oblast a požadavky na kotvení. Cenu nejvíc ovlivňuje statika konstrukce (krokve 105, 130 nebo 150 mm podle zatížení), střecha (bezpečnostní sklo Connex 3.3.2, nebo úspornější dutinkový polykarbonát 16 mm) a boční zasklení (rámové Plus a Combi, nebo bezrámové Patio Living Move). Cenu spočítáme po zaměření zdarma.",
+          a: "Pevný ceník za metr čtvereční nemáme: každý dům má jinou dispozici, sněhovou oblast a požadavky na kotvení. Cenu nejvíc ovlivňuje statika konstrukce (krokve 105, 130 nebo 150 mm podle zatížení), střecha (bezpečnostní sklo Connex 3.3.2, nebo úspornější dutinkový polykarbonát 16 mm) a boční zasklení (rámové Plus a Combi, nebo bezrámové Patio Living Move). Cenu spočítáme na základě hrubých rozměrů a podkladů zdarma.",
           zdroj: B.cenaZZ },
         { q: "Potřebuji na zimní zahradu stavební povolení?",
           a: "U rodinného domu bývá zimní zahrada součástí změny stavby. Hlídá se plocha do 40 m², výška do 5 m, odstup alespoň 2 m od hranice pozemku a to, aby na pozemku zůstala alespoň polovina vsakovací plochy. Řešit je potřeba i napojení na dům, požární pásy a odvodnění. Když nám pošlete popis, rozměry a 2–3 fotky, posoudíme, jestli záměr spadá do režimu bez povolení.",
@@ -63,7 +63,7 @@ window.KRobsah = (() => {
     zaskleni: {
       faq: [
         { q: "Kolik stojí zasklení pergoly nebo terasy?",
-          a: "Jednou částkou to říct nejde. Cenu tvoří typ systému (rámový, nebo bezrámový), typ bezpečnostního skla, rozměry, sklon střechy a atypické tvary, případné pomocné profily a náročnost montáže. Rámový systém je ekonomicky výhodnější, bezrámový má vyšší pořizovací náklady. Cenu spočítáme po zaměření zdarma.",
+          a: "Jednou částkou to říct nejde. Cenu tvoří typ systému (rámový, nebo bezrámový), typ bezpečnostního skla, rozměry, sklon střechy a atypické tvary, případné pomocné profily a náročnost montáže. Rámový systém je ekonomicky výhodnější, bezrámový má vyšší pořizovací náklady. Cenu spočítáme na základě hrubých rozměrů a podkladů zdarma.",
           zdroj: B.cenaZas },
         { q: "Rámové, nebo bezrámové zasklení?",
           a: "Obecně nelze říct, který je lepší. Rámový systém je těsnější pro zimní období a levnější, bezrámový je tu pro nerušený výhled. Všechny naše systémy jsou atestované a velmi odolné větru. Konkrétní typ doporučíme podle vaší poptávky.",
@@ -98,7 +98,7 @@ window.KRobsah = (() => {
     pergola: {
       faq: [
         { q: "Kolik stojí hliníková pergola?",
-          a: "Ceník ke stažení neposíláme, protože každá pergola je jiná. Cenou nejvíc hýbe rozměr a statika, typ střechy (textilie, sklo, polykarbonát, lamely), barva, příprava podloží a montáž, elektro a řízení (Somfy, LED, senzory) a boční prvky jako screeny nebo posuvné zasklení. Pošlete rozměry a fotky místa a připravíme kalkulaci na míru. Cenu spočítáme po zaměření zdarma.",
+          a: "Ceník ke stažení neposíláme, protože každá pergola je jiná. Cenou nejvíc hýbe rozměr a statika, typ střechy (textilie, sklo, polykarbonát, lamely), barva, příprava podloží a montáž, elektro a řízení (Somfy, LED, senzory) a boční prvky jako screeny nebo posuvné zasklení. Pošlete rozměry a fotky místa a připravíme kalkulaci na míru. Cenu spočítáme na základě hrubých rozměrů a podkladů zdarma.",
           zdroj: B.cenaPer },
         { q: "Potřebuji na pergolu stavební povolení?",
           a: "Ve většině případů ne, pokud dodržíte plochu do 40 m², výšku do 5 m, odstup alespoň 2 m od hranice a alespoň polovinu pozemku necháte vsakovat. Pozor na rozdíl: pergola je lehké zastínění, přístřešek je stavba, a stejná konstrukce může spadat do obou kategorií podle záměru a provedení.",

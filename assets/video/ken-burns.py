@@ -8,9 +8,8 @@ import sys, subprocess, numpy as np, cv2, os
 here = os.path.dirname(os.path.abspath(__file__))
 # 26. 11. 2026 (klient, video s nápady): jen 4 produkty v pořadí zimní zahrada, zasklená terasa, pergola, stínění
 FOTO = ["17372", "24199", "18873", "23329"]
-# (zoom od, zoom do, střed x od→do, střed y od→do) – jemný nájezd, směr se střídá
-POHYB = [(1.00, 1.07, .50, .52, .50, .48), (1.07, 1.00, .52, .48, .50, .50), (1.00, 1.07, .48, .52, .50, .50),
-         (1.07, 1.00, .47, .52, .48, .50)]
+# (zoom od, zoom do, střed x od→do, střed y od→do) – jemný nájezd, u všech záběrů STEJNÝM směrem (klient 7. 12. 2026: bez odrazu)
+POHYB = [(1.00, 1.07, .48, .52, .52, .48)] * 4
 # mobil: vodorovný střed výřezu na výšku (podle hlavního objektu fotky)
 MOB_X = [.40, .45, .50, .40]
 mode = sys.argv[1] if len(sys.argv) > 1 else "pc"

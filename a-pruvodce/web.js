@@ -15,14 +15,14 @@
   const SUB = {
     zahrada: [["sezonni", "Sezonní zimní zahrady"], ["temperovana", "Temperované zimní zahrady"], ["celorocni", "Celoroční zimní zahrady"], ["led", "LED osvětlení"]],
     zaskleni: [["ramove", "Rámové zasklení"], ["bezramove", "Bezrámové zasklení"], ["izolacni", "Izolační zasklení Patio Living Therm"], ["lamelove", "Posuvné lamelové stěny Patio Living Tilt"], ["steny", "Dělící stěny a příčky"], ["podlahy", "Podlahy Termowood a WPC"]],
-    pergola: [["sklo", "Pergoly se skleněnou střechou"], ["polykarbonat", "Pergoly s polykarbonátem"], ["bioklima", "Lamelové bioklimatické pergoly"], ["carporty", "Carporty"], ["vytahovaci", "Pergoly s vytahovací střechou"], ["latkova", "Pergoly s látkovou střechou"]],
+    pergola: [["sklo", "Pergoly se skleněnou střechou"], ["polykarbonat", "Pergoly s polykarbonátem"], ["bioklima", "Lamelové bioklimatické pergoly"], ["carporty", "Carporty"], ["latkova", "Pergoly s látkovou střechou"]],
     stineni: [["markyzy", "Markýzy"], ["markyzy-zz", "Markýzy pro zimní zahrady a pergoly"], ["velux", "Doplňky Velux"], ["site", "Sítě proti hmyzu"], ["screen", "Screen rolety ZIP"], ["latkove", "Látkové rolety"], ["zaluzie", "Venkovní žaluzie a rolety"], ["vnitrni", "Vnitřní zastínění"], ["baldachyn", "Baldachýnové zastínění"]]
   };
   /* zkrácené názvy typů do mega-menu (stránka typu má plný název), spec 2.1 */
   const SUBM = {
     zahrada: ["Sezonní zimní zahrady", "Temperované zimní zahrady", "Celoroční zimní zahrady", "LED osvětlení"],
     zaskleni: ["Rámové zasklení", "Bezrámové zasklení", "Izolační zasklení Therm", "Lamelové stěny Tilt", "Dělící stěny a příčky", "Podlahy ThermoWood a WPC"],
-    pergola: ["Se skleněnou střechou", "S polykarbonátem", "Lamelové (bioklimatické)", "Carporty", "S vytahovací střechou", "S látkovou střechou"],
+    pergola: ["Se skleněnou střechou", "S polykarbonátem", "Lamelové (bioklimatické)", "Carporty", "S látkovou střechou"],
     stineni: ["Markýzy", "Markýzy k zimní zahradě a pergole", "Doplňky Velux", "Sítě proti hmyzu", "Screenové rolety ZIP", "Látkové rolety", "Venkovní žaluzie a rolety", "Vnitřní stínění", "Baldachýny"]
   };
   /* jeden zdroj podkategorií: mega menu i panel na stránce služby (kategorie.html; klient 4. 12. 2026: „vzor z rozkliku služeb“) */
@@ -37,7 +37,7 @@
     zaskleni: [["bezramove", "Bezrámové zasklení"], ["ramove", "Rámové zasklení"], ["izolacni", "Izolační zasklení"],
       ["ostatni", "Ostatní", [["steny", "Dělící stěny a příčky"], ["lamelove", "Lamelové stěny Tilt"], ["podlahy", "Podlahy Thermowood"]]]],
     pergola: [["hlinikove", "Hliníkové pergoly", [["sklo", "Se skleněnou střechou"], ["polykarbonat", "S polykarbonátem"]]], ["bioklima", "Lamelové (bioklimatické)"], ["carporty", "Carporty"],
-      ["ostatni", "Ostatní", [["vytahovaci", "S vytahovací střechou"], ["latkova", "S látkovou střechou"]]]],
+      ["latkova", "S látkovou střechou"]],
     stineni: [["markyzy-sk", "Markýzy a baldachýny", [["markyzy-zz", "Markýzy na zimní zahrady"], ["markyzy", "Markýzy na fasádu"], ["baldachyn", "Baldachýny"]]],
       ["screen", "Screenové rolety"], ["latkove", "Látkové rolety"],
       ["ostatni", "Ostatní", [["site", "Sítě proti hmyzu"], ["velux", "Doplňky Velux"], ["zaluzie", "Venkovní žaluzie a rolety"], ["vnitrni", "Vnitřní stínění"]]]]
@@ -481,8 +481,9 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
     const zamer = s ? `<fieldset><legend>Co si přejete?</legend><div class="kf-ch kf-ch1">${radio("zamer", "podobna", "Chci podobnou stavbu", o.zamer !== "info")}${radio("zamer", "info", "Chci víc informací o této stavbě", o.zamer === "info")}</div></fieldset>` : "";
     /* bod 5 (Mark 1. 12.): nejrychlejší cesta „Pošlete fotku terasy“ (fotka + telefon) jako první volba nahoře; ne u formuláře ke konkrétní stavbě */
     /* Mark 2. 12.: na mobilu předvybraná fotka; plná poptávka, když formulář nese téma (zpráva je předvyplněná) nebo o.cesta = "form" */
-    const cDef = o.cesta || (!o.tema && matchMedia("(max-width:820px)").matches ? "foto" : "form");
-    const cesta = s ? "" : `<fieldset class="kf-cs"><legend>Jak nám chcete napsat?</legend><div class="kf-ch kf-ch1">${radio("cesta", "foto", `<span class="kf-ct"><b>Pošlete fotku terasy</b><small><b>Nejrychlejší:</b> stačí fotka a telefon</small></span>`, cDef === "foto")}${radio("cesta", "form", `<span class="kf-ct"><b>Vyplnit poptávku</b><small>Co plánujete, rozměry, zpráva</small></span>`, cDef !== "foto")}</div></fieldset>`;
+    /* klient 7. 12. 2026: „v žádném případě, jen pořádná poptávka“ → rychlá cesta jen s fotkou a telefonem zrušena, vždy plná poptávka */
+    const cDef = "form";
+    const cesta = "";
     el.innerHTML = `<form class="kf" novalidate data-cesta="${cDef === "foto" && !s ? "foto" : "form"}">
   ${cesta}
   ${s ? zamer : `<fieldset class="kf-pl"><legend>O co máte zájem?</legend><div class="kf-ch">${OBL.map(([k, n]) => radio("oblast", k, n, k === ob)).join("")}</div></fieldset>`}
@@ -627,10 +628,16 @@ a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{
 <div class="go"><button type="button" class="lnk" data-poptat="${s.id}" aria-label="Chci podobnou stavbu: ${esc(nm)}">Chci podobnou${SIP}</button></div></article>`;
   };
   /* Kde montujeme (spec 1.9): jeden řádek se špendlíkem; typy jen pro Jižní Čechy podle spec, ostatní celá ČR */
-  const JEN_JC = ["markyzy", "zaluzie", "vnitrni"];
+  const JEN_JC = ["markyzy", "zaluzie", "vnitrni", "screen", "latkove", "site", "velux"]; // samostatné stínění jen Jižní Čechy (klient 7. 12. 2026)
   const PIN = `<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="flex:none;vertical-align:-4px;margin-right:6px"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>`;
-  window.KRkde = (oblast, typ) => `<span class="kde">${PIN}${JEN_JC.includes(typ) ? "Tento typ montujeme jen v Jižních Čechách." : "Montujeme po celé České republice, máme zkušenosti i s realizacemi na Slovensku a v Rakousku. Showroom máme v Českých Budějovicích."}</span>`;
+  /* klient 7. 12. 2026: celá ČR, doprava se počítá z Českých Budějovic (4 cesty) → vzdálenější realizace se vyplatí spíše u větších projektů; samostatné stínění jen Jižní Čechy */
+  const CELA = "Montujeme po celé České republice. Doprava se počítá z Českých Budějovic, proto se vzdálenější realizace vyplatí spíše u větších projektů. Showroom máme v Českých Budějovicích.", JC = "Samostatné stínění montujeme jen v Jižních Čechách.";
+  window.KRkde = (oblast, typ) => `<span class="kde">${PIN}${JEN_JC.includes(typ) ? JC : CELA + (typ === "" ? " " + JC : "")}</span>`;
   window.KRkdy = kdy;
+  /* klient 7. 12. 2026 (č. 17): místo cen „schody“ – sezonní < temperovaná < celoroční, symbol penízků (1–3 ze 3) */
+  const MINCE = { sezonni: [1, "nejnižší z našich zimních zahrad"], temperovana: [2, "střední"], celorocni: [3, "nejvyšší z našich zimních zahrad"] };
+  const coin = on => `<svg class="mc-c${on ? " on" : ""}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.2" class="in"/></svg>`;
+  window.KRmince = (oblast, typ) => { const m = oblast === "zahrada" && MINCE[typ]; return m ? { n: m[0], t: m[1], html: `<span class="mc" role="img" aria-label="Cenová úroveň: ${m[0]} ze 3, ${m[1]}">${[1, 2, 3].map(i => coin(i <= m[0])).join("")}</span>` } : null; };
 
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-poptat]"); if (!b) return;
