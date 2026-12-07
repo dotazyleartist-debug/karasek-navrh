@@ -10,6 +10,8 @@ window.KRkatalog = (() => {
   return {
     zahrada: [
       k("sezonni", "Sezonní zimní zahrady", "Hliníkové zimní zahrady se skrytým žlabem, designové k moderním stavbám i ke klasickým rodinným domům. Nosnost počítáme pro každou konstrukci podle sněhové oblasti.", P("zimni-zahrady"), { typ: "zahrada" }, "Hliníková konstrukce se skrytým žlabem"),
+      /* klient 7. 12. 2026: nová podkategorie mezi sezonní a celoroční. Vlastní text zatím nemáme – věta jen z faktů webu (Patio Living Therm pro temperované prostory); doplní klient. */
+      k("temperovana", "Temperované zimní zahrady", "Zimní zahrada, kterou můžete v chladných měsících vytápět. Pro temperované prostory používáme izolační posuvné zasklení Patio Living Therm s dvojsklem a přerušeným tepelným mostem. Podrobnosti doplníme.", P("zimni-zahrady"), { typ: "zahrada" }, "Pro temperované prostory"),
       k("celorocni", "Celoroční zimní zahrady", "Konstrukce z lepeného dřeva BSH s izolačním dvojsklem s argonem (U 1,1: čím nižší číslo, tím méně tepla uniká) a systémem Patio Living Therm. Prostor, který slouží jako plnohodnotná místnost po celý rok.", P("celorocni-zimni-zahrady"), { typ: "zahrada", system: "therm" }, "Lepené dřevo BSH, systém Patio Living Therm"),
       k("led", "LED osvětlení", "LED pásky v integrované liště v krokvích osvětlí místo nad stolem či posezením, novinkou je osvětlení předního žlabu. Kabely jsou vždy skryté v konstrukci, světlo lze stmívat.", P("zimni-zahrady"))
     ],
