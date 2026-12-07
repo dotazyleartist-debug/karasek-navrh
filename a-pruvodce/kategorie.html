@@ -689,7 +689,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 </main>
 
 <footer id="kontakt"></footer>
-<script src="web.js?v=20261207dl2"></script>
+<script src="web.js?v=20261207menu"></script>
 
 <div class="mbar">
   <a class="call" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
@@ -812,7 +812,7 @@ const CITACE = {
   $("#picks").innerHTML = (sk ? `<a class="dl-zpet" href="kategorie.html?oblast=${o}"><svg aria-hidden="true"><use href="#i-sip"/></svg>Zpět na všechny: ${O.nazev.toLowerCase()}</a>` : "") +
     `<ul class="dl" aria-label="${sk ? sk.n : O.nazev}: typy">${dl.map(d =>
       `<li id="k-${d.id}"><a class="pick" data-a="${o}" href="${d.u}">${img(d.f)}<span class="pt"><b>${d.n}${sip}</b></span></a>` +
-      (d.r.length ? `<ul class="dl-r" aria-label="${d.n}">${d.r.map(([t, h]) => `<li><a href="${h}">${t}${sip}</a></li>`).join("")}</ul>` : "") + `</li>`).join("")}</ul>`;
+      `</li>`).join("")}</ul>`; /* klient 7. 12. odpoledne: pod čtverečky žádné řádky (řady, položky skupin) – rozdělení až na stránce typu nebo skupiny */
 
   // krátká odpověď (bod 3): jen fakta, která web už uvádí (obsah-sluzeb.js FAQ, faq-data.js „1-3 dny“, KRkde z web.js)
   const KO = {

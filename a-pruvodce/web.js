@@ -28,7 +28,33 @@
   /* jeden zdroj podkategorií: mega menu i panel na stránce služby (kategorie.html; klient 4. 12. 2026: „vzor z rozkliku služeb“) */
   window.KRsluzby = { SL, SUB, SUBM };
   const cur0 = c => c ? ' aria-current="page"' : "";
-  const subL = (k, kratce) => SUB[k].map(([s, n], i) => `<li><a href="produkt.html?o=${k}&amp;p=${s}"${cur0(page === "produkt" && obl() === k && new URLSearchParams(location.search).get("p") === s)}>${kratce ? SUBM[k][i] : n}</a></li>`).join("");
+  /* menu Služby po 4 skupinách (klient 7. 12. 2026, stejné jako čtverečky na kategorie.html → DLAZ):
+     [klíč, název, děti?]; klíč „typ“ = produkt.html této služby, „oblast/typ“ = typ jiné služby, „@oblast“ = stránka služby;
+     položka s dětmi = skupina → kategorie.html?oblast=<o>&sk=<klíč> */
+  const MENU = {
+    zahrada: [["sezonni", "Sezónní zimní zahrada"], ["temperovana", "Temperovaná zimní zahrada"], ["celorocni", "Celoroční zimní zahrada"],
+      ["doplnky", "Doplňky", [["led", "LED osvětlení"], ["zaskleni/podlahy", "Thermowood podlahy"], ["@stineni", "Stínění"]]]],
+    zaskleni: [["bezramove", "Bezrámové zasklení"], ["ramove", "Rámové zasklení"], ["izolacni", "Izolační zasklení"],
+      ["ostatni", "Ostatní", [["steny", "Dělící stěny a příčky"], ["lamelove", "Lamelové stěny Tilt"], ["podlahy", "Podlahy Thermowood"]]]],
+    pergola: [["hlinikove", "Hliníkové pergoly", [["sklo", "Se skleněnou střechou"], ["polykarbonat", "S polykarbonátem"]]], ["bioklima", "Lamelové (bioklimatické)"], ["carporty", "Carporty"],
+      ["ostatni", "Ostatní", [["vytahovaci", "S vytahovací střechou"], ["latkova", "S látkovou střechou"]]]],
+    stineni: [["markyzy-sk", "Markýzy a baldachýny", [["markyzy-zz", "Markýzy na zimní zahrady"], ["markyzy", "Markýzy na fasádu"], ["baldachyn", "Baldachýny"]]],
+      ["screen", "Screenové rolety"], ["latkove", "Látkové rolety"],
+      ["ostatni", "Ostatní", [["site", "Sítě proti hmyzu"], ["velux", "Doplňky Velux"], ["zaluzie", "Venkovní žaluzie a rolety"], ["vnitrni", "Vnitřní stínění"]]]]
+  };
+  window.KRsluzby.MENU = MENU;
+  const subL = k => {
+    const q = new URLSearchParams(location.search);
+    const li = ([key, n, g]) => {
+      let u, cur;
+      if (g) { const sk = key.replace(/-sk$/, ""); u = `kategorie.html?oblast=${k}&amp;sk=${sk}`; cur = page === "kategorie" && obl() === k && q.get("sk") === sk; }
+      else if (key[0] === "@") { u = `kategorie.html?oblast=${key.slice(1)}`; cur = false; }
+      else { const [o, t] = key.includes("/") ? key.split("/") : [k, key]; u = `produkt.html?o=${o}&amp;p=${t}`; cur = page === "produkt" && q.get("o") === o && q.get("p") === t; }
+      /* jen 4 položky na službu, děti skupin až na stránce skupiny (klient 7. 12.: „zbytečně moc informací“) */
+      return `<li><a href="${u}"${cur0(cur || (g && page === "produkt" && q.get("o") === k && g.some(([x]) => x === q.get("p"))))}>${n}</a></li>`;
+    };
+    return MENU[k].map(li).join("");
+  };
   const home = page === "uvod" ? "" : "index.html";
   const ask = page === "uvod" || page === "kategorie" ? "#poptavka" : "poptavka.html";
   /* stránky s vlastním obsahem (Mark 2026-11-23: „klikací prototyp, každá page vlastní obsah“) */
@@ -78,6 +104,8 @@
 .ms{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:0}
 .ms a{display:flex;align-items:center;min-height:33px;padding:0 4px;font-size:16px;font-weight:600;line-height:1.25;white-space:nowrap;color:var(--ink);text-decoration:none;border-radius:6px;border-bottom:3px solid transparent;box-sizing:border-box}
 .ms a:hover{text-decoration:underline;text-underline-offset:4px}
+.ms2{list-style:none;margin:0 0 4px;padding:0 0 0 14px;border-left:2px solid var(--line);margin-left:4px}
+.ms .ms2 a{min-height:28px;font-size:15px;font-weight:500;color:#3f4950}
 .ms a[aria-current]{text-decoration:underline;text-decoration-color:var(--kc,var(--modra));text-decoration-thickness:3px;text-underline-offset:5px}
 .ms a:focus-visible,.mt:focus-visible{outline:3px solid var(--modra);outline-offset:2px}
 .hd-mega .low{display:flex;gap:28px;align-items:center;height:60px;margin-top:6px;padding:0;border-top:1px solid var(--line);font-size:16px;font-weight:600}
@@ -147,7 +175,10 @@ body:has(.hd-menu.open) .bn{display:none!important}
   .hm-ab[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
   .hm-sub{list-style:none;margin:0;padding:6px 14px 10px;border-top:1px solid var(--line);background:#fff}
   .hm-sub a{display:flex;align-items:center;min-height:48px;padding:6px 4px;font-size:17px;font-weight:600;line-height:1.3;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-  .hm-sub li:last-child a{border-bottom:0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .hm-sub .ms2{list-style:none;margin:0;padding:0 0 0 16px;border-bottom:1px solid var(--line)}
+  .hm-sub .ms2 a{font-size:16px;font-weight:500;min-height:44px;color:#3f4950}
+  .hm-sub .ms2 li:last-child a{border-bottom:0}
+  .hm-sub>li:last-child>a{border-bottom:0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
   .hm-l{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid var(--line)}
   .hm-l a{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:20px;font-weight:700;text-decoration:none;color:var(--ink)}
   .hm-l a[aria-current]{text-decoration:underline;text-underline-offset:5px}
@@ -204,7 +235,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
   </div>
 </div>
 <div class="hd-mega" id="hdMega"><div class="wrap">
-  <div class="g">${SL.map(s => `<div class="col" style="--kc:var(--kat-${s[0]})">${tile(s, "mt")}<ul class="ms" aria-label="${s[1]}: typy">${subL(s[0], true)}</ul></div>`).join("")}</div>
+  <div class="g">${SL.map(s => `<div class="col" style="--kc:var(--kat-${s[0]})">${tile(s, "mt")}<ul class="ms" aria-label="${s[1]}: typy">${subL(s[0])}</ul></div>`).join("")}</div>
   <div class="low"><span class="lw-q">Nevíte, co vybrat?</span><a class="lnk" href="radce.html">Jak vybrat${SIP}</a><a class="lnk" href="sluzby.html">Všechny služby${SIP}</a><a class="lnk" href="realizace.html">Realizace${SIP}</a><span class="lw-r">Showroom Po–Pá 8–16</span><a class="btn btn-red" href="${ask}" data-hd-ask>Nezávazná poptávka</a></div>
 </div></div>
 <div class="hd-menu" id="hdMenu" role="dialog" aria-modal="true" aria-label="Menu">
