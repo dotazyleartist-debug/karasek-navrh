@@ -10,7 +10,7 @@
   var CFG = {
     api: "https://script.google.com/macros/s/AKfycbw3NcRRKRpVHUs3v_VdGVikEipfzWhBU98VKBqE0mPO9jiULmBUIemxmjDMvOuNzoe48Q/exec", // URL webové aplikace Apps Script (…/exec); prázdné = ukázkový režim
     snimekLib: "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
-    verze: "20261208b"
+    verze: "20261208d"
   };
   /* jen pro místní test: napodobený Apps Script na 127.0.0.1 (na Pages se nikdy nepoužije) */
   try { var apiTest = localStorage.getItem("kr-pripominky-api"); if (apiTest && /^http:\/\/127\.0\.0\.1:\d+\//.test(apiTest) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) CFG.api = apiTest; } catch (e) {}
@@ -278,11 +278,12 @@
     ".krp-dok .krp-fab:hover{background:var(--krp-red-h)}",
     ".krp-dok .krp-fab svg{width:22px;height:22px}",
     ".krp-fab2{display:inline-flex;align-items:center;gap:8px;height:58px;padding:0 20px 0 16px;border:0;border-radius:999px;background:#fff;color:#0f1418;font:700 17px/1 \"Plus Jakarta Sans\",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 28px rgba(15,20,24,.22),inset 0 0 0 2px #c3cad0}",
+    ".krp-skryt{position:fixed;right:20px;bottom:20px;z-index:96;height:48px;box-shadow:0 8px 24px rgba(15,20,24,.28),inset 0 0 0 2px #0f1418}@media (max-width:820px){.krp-skryt{bottom:84px;right:12px}}",
     ".krp-fab2:hover{box-shadow:0 10px 28px rgba(15,20,24,.22),inset 0 0 0 2px #0f1418}",
     ".krp-fab2 svg{width:22px;height:22px;flex:none}",
     ".krp-fab2.krp-ma-otazky{background:#1d4ed8;color:#fff;box-shadow:0 10px 28px rgba(29,78,216,.35)}",
     ".krp-fab2 .krp-pocet{min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:#fff;color:#1d4ed8;font-size:15px;display:inline-grid;place-items:center}",
-    ".krp-fab2 .krp-pocet[hidden],.krp-kr{display:none}",
+    ".krp-fab2 .krp-pocet[hidden],.krp-kr,.krp-fab2[hidden]{display:none}",
     ".krp-dok :focus-visible{outline:3px solid #0f1418;outline-offset:3px}",
     "@media (max-width:820px){.krp-dok{left:12px;bottom:calc(14px + env(safe-area-inset-bottom));gap:8px}body.s-bn .krp-dok,body:has(.mbar) .krp-dok{bottom:calc(84px + env(safe-area-inset-bottom))}",
     " .krp-dok .krp-fab,.krp-fab2{height:52px;font-size:16px}.krp-dok .krp-fab{padding:0 18px 0 14px}.krp-fab2{padding:0 14px 0 12px}.krp-dl{display:none}.krp-kr{display:inline}}",
@@ -543,13 +544,14 @@
   function skryti(on, uloz) {
     document.documentElement.classList.toggle("krp-skryto", on);
     fab3.setAttribute("aria-pressed", on ? "true" : "false");
-    fab3.innerHTML = '<span class="krp-dl">' + (on ? "Ukázat značky" : "Skrýt značky") + '</span><span class="krp-kr">' + (on ? "Ukázat" : "Skrýt") + "</span>";
+    fab3.innerHTML = '<span class="krp-dl">' + (on ? "Ukázat komentáře" : "Skrýt komentáře") + '</span><span class="krp-kr">' + (on ? "Ukázat" : "Skrýt") + "</span>";
     if (uloz) { try { localStorage.setItem("kr-pripominky-skryto", on ? "1" : "0"); } catch (e) {} }
   }
   fab3.addEventListener("click", function () { skryti(!document.documentElement.classList.contains("krp-skryto"), true); });
   var skrytoUlozeno = false; try { skrytoUlozeno = localStorage.getItem("kr-pripominky-skryto") === "1"; } catch (e) {}
   skryti(skrytoUlozeno, false);
-  dok.appendChild(fab); dok.appendChild(fab2); dok.appendChild(fab3);
+  var fab4 = el("button", { type: "button", class: "krp-fab2 krp-ma-otazky", "data-pripom": "", hidden: "" });
+  dok.appendChild(fab); dok.appendChild(fab2); dok.appendChild(fab4);
   var vrstva = el("div", { class: "krp-vrstva", "data-pripom": "", hidden: "" });
   var panel = el("aside", { class: "krp-panel", "data-pripom": "", role: "dialog", "aria-modal": "false", "aria-labelledby": "krp-titulek", hidden: "" });
   panel.innerHTML =
@@ -568,6 +570,7 @@
   function pripojit() {
     document.body.appendChild(vrstva);
     document.body.appendChild(dok);
+    document.body.appendChild(fab3);
     document.body.appendChild(panel);
   }
   /* spodní tlačítka jen když nic jiného není otevřené (na mobilu by zakrývala okénko) */
@@ -577,10 +580,11 @@
   function mojePolozky() { return polozky.filter(function (i) { return i.stranka === STRANKA; }); }
   function vykreslitTlacitko() {
     var n = otevreneOtazky().length;
-    fab2.classList.toggle("krp-ma-otazky", n > 0);
-    fab2.innerHTML = n ? '<span class="krp-dl">Otázky na vás</span><span class="krp-kr">Otázky</span><span class="krp-pocet">' + n + "</span>"
-      : IK.seznam + '<span class="krp-dl">Moje připomínky</span><span class="krp-kr">Seznam</span>';
-    fab2.setAttribute("aria-label", n ? "Máme na vás " + otazekText(n) + ". Otevřít seznam připomínek" : "Moje připomínky");
+    fab2.innerHTML = IK.seznam + '<span class="krp-dl">Moje připomínky</span><span class="krp-kr">Seznam</span>';
+    fab2.setAttribute("aria-label", "Moje připomínky");
+    fab4.hidden = !(n > 0);
+    fab4.innerHTML = '<span class="krp-dl">Otázky na vás</span><span class="krp-kr">Otázky</span><span class="krp-pocet">' + n + "</span>";
+    fab4.setAttribute("aria-label", "Máme na vás " + otazekText(n) + ". Otevřít otázky");
   }
   var filtrTab = "vse";
   document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest(".krp-tab"); if (t && panel.contains(t)) { filtrTab = t.getAttribute("data-tab"); vykreslitSeznam(); } });
@@ -735,6 +739,7 @@
   });
   fab.addEventListener("click", zacit);
   fab2.addEventListener("click", function () { otevritPanel(); });
+  fab4.addEventListener("click", function () { otevritPanel(); });
 
   /* ---------- první otevření: krátká nápověda ---------- */
   var napoveda = null;
