@@ -597,3 +597,58 @@ h2,.head h2,.sek>.wrap>h2,.sek-h h2,body.rytmus .sek-h h2,.dalsi h2,.panel h2,.v
   .rvs .rv-cta b{font-size:18px}
 }
 .rvs .rv-cta a:not(.btn){font-weight:700;color:var(--ink);text-underline-offset:4px}
+
+/* 19. Responzivita (Mark 8. 12. 2026: „důsledná responzivita a mobilní UX“). Spec: Zakazky/karasek/05-realizace/2026-12-08-responzivita/spec.md
+   Breakpointy: ≤480 telefon · ≤820 mobil/menu · ≤1100 tablet/úzké okno · ≥1440 široký. Dotykový cíl ≥44 px, text ≥16 px, nic nepřetéká. */
+html body .chip{min-height:44px}
+html body .proof .lnk,html body .people-more a,html body .contact a,html body .sum-a,html body .rvs .sum-a{display:inline-flex;align-items:center;min-height:44px}
+html body .nv{min-height:44px}
+html body .ft .low a.kr-trasa{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:1100px){
+  html body .ft li a,html body .ft .low nav a{display:inline-flex;align-items:center;min-height:44px;padding:0;margin:0}
+  html body .ft ul,html body .ft .grp ul{gap:0}
+  html body .ft .low nav{gap:0 20px}
+}
+@media (max-width:820px){
+  html body .ft li a,html body .ft .low a.kr-trasa{padding:0;margin:0}
+}
+@media (max-width:480px){
+  html body .refine{grid-template-columns:minmax(0,1fr)}
+  html body .refine .fld:last-child:nth-child(even){grid-column:auto}
+  html body .proof{grid-template-columns:minmax(0,1fr);gap:0;padding:8px 0 0}
+  html body .proof li,html body .proof li:nth-child(odd){grid-column:auto;align-items:center;padding:14px 4px;border-left:0;gap:14px}
+  html body .proof li+li{border-top:1px solid var(--line)}
+  html body .proof .pi{width:40px;height:40px;margin-top:0}
+  html body .proof b{font-size:28px}
+}
+html body .ask,html body button.lnk{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:1100px){
+  html body .ft .fl a,html body .ft .grp h4 a{display:inline-flex;align-items:center;min-height:44px}
+  html body .crumbs a{display:inline-flex;align-items:center;min-height:44px}
+}
+/* čitelnost: patička a filtr ≥16 px, užší slova s dotykovou šířkou */
+@media (max-width:1100px){
+  html body .ft .grp li a,html body .ft .fl a,html body .ft .low nav a,html body .ft .low,html body .ft .os p{font-size:16px}
+  html body .ft .fl a{min-width:44px;justify-content:center}
+  html body .fld .fl{font-size:15px}
+  html body .fld .fv,html body .fld select{font-size:16px}
+}
+@media (min-width:640px) and (max-width:820px){ html body .refine{grid-template-columns:repeat(3,minmax(0,1fr))} html body .refine .fld:last-child:nth-child(even){grid-column:auto} }
+@media (max-width:639px){ html body .refine{grid-template-columns:minmax(0,1fr)} html body .refine .fld:last-child:nth-child(even){grid-column:auto} }
+html body main .crumbs a{display:inline-flex;align-items:center;min-height:44px}
+@media (min-width:640px) and (max-width:820px){
+  html body .proof{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+  html body .proof li,html body .proof li:nth-child(3),html body .proof li:nth-child(odd){grid-column:auto;align-items:center;padding:2px 14px;border-left:1px solid var(--line)}
+  html body .proof li:first-child{border-left:0;padding-left:4px}
+}
+@media (min-width:481px) and (max-width:639px){
+  html body .proof{grid-template-columns:minmax(0,1fr);gap:0;padding:8px 0 0}
+  html body .proof li,html body .proof li:nth-child(odd){grid-column:auto;align-items:center;padding:14px 4px;border-left:0}
+  html body .proof li+li{border-top:1px solid var(--line)}
+}
+/* patička: karty hodnocení na úzkém telefonu pod sebou, nic nepřetéká (recenze.html 360/390) */
+@media (max-width:560px){
+  html body .ft .rt{grid-template-columns:minmax(0,1fr)}
+  html body .ft .rc .rv{white-space:normal}
+  html body .ft .rc .rs{font-size:14px;min-width:0;overflow-wrap:anywhere}
+}
