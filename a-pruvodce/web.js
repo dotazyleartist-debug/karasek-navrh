@@ -303,7 +303,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
   }
 
   /* bod 4: pruh slibu – úvod (prvek [data-slib]) a patička */
-  const SLIB = ["Zaměření a nabídka zdarma", "Pevná cena ve smlouvě", "Montáž obvykle 1–3 dny", "Showroom v Českých Budějovicích"];
+  const SLIB = ["Cenová nabídka zdarma", "Pevná cena ve smlouvě", "Montáž obvykle 1–3 dny", "Showroom v Českých Budějovicích"];
   const slibHtml = () => `<ul class="slib" aria-label="Co vám slibujeme">${SLIB.map(t => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".14"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}</li>`).join("")}</ul>`;
   document.querySelectorAll("[data-slib]").forEach(el => { el.classList.add("slib-pas"); el.innerHTML = `<div class="wrap">${slibHtml()}</div>`; });
 
@@ -332,7 +332,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
           KRkarta(stavba, {f}) vrátí HTML karty realizace (.card.rk). Tlačítka s [data-poptat="id"] otevřou panel.
      Formulář je demo: nic se neodesílá, po odeslání jen poděkování. Fakta jen z BRIEF.md (telefon, showroom). */
   const MES = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"];
-  const OBL = [["zahrada", "Zimní zahrada"], ["zaskleni", "Zasklení pergol a terasy"], ["pergola", "Pergola"], ["stineni", "Stínění"]];
+  const OBL = [["zahrada", "Zimní zahrada"], ["zaskleni", "Zasklení terasy a pergoly"], ["pergola", "Pergola"], ["stineni", "Stínění"]];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const najdi = id => id && window.KR ? KR.stavby.find(s => s.id === String(id)) || null : null;
   const kdy = d => { if (!d) return ""; const [y, m] = d.split("-"); return `${MES[+m - 1]} ${y}`; };
@@ -388,7 +388,7 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
 .kf-f{display:grid;gap:6px;min-width:0;align-content:start}
 .kf-f label{font-size:15px;font-weight:600}
 .kf-f label i{font-style:normal;font-weight:500;color:var(--muted)}
-.kf input[type=text],.kf input[type=tel],.kf input[type=email],.kf textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid #6b757c;border-radius:10px;background:#fff;font:500 17px/1.4 var(--f);color:var(--ink)}
+.kf input[type=text],.kf input[type=tel],.kf input[type=email],.kf select,.kf textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid #6b757c;border-radius:10px;background:#fff;font:500 17px/1.4 var(--f);color:var(--ink)}
 .kf textarea{min-height:100px;resize:vertical}
 /* mobil 1. 12.: předvyplněná zpráva (stavba) musí být vidět celá, volby záměru pod sebou, popisky 16 px */
 @media (max-width:820px){ .kf textarea{min-height:150px;field-sizing:content;max-height:340px} .kf-ch label{font-size:16px} .kf-ch.kf-ch1{grid-template-columns:1fr} .kf-ch.kf-ch1 label{min-height:52px} }
@@ -495,14 +495,14 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
     const cesta = "";
     el.innerHTML = `<form class="kf" novalidate data-cesta="${cDef === "foto" && !s ? "foto" : "form"}">
   ${cesta}
-  ${s ? zamer : `<fieldset class="kf-pl"><legend>O co máte zájem?</legend><div class="kf-ch">${OBL.map(([k, n]) => radio("oblast", k, n, k === ob)).join("")}</div></fieldset>`}
-  <div class="kf-2">${fld("jmeno", "Jméno a příjmení", "text", "name", true).replace('class="kf-f"', 'class="kf-f kf-pl"')}${fld("telefon", "Telefon", "tel", "tel", true)}${fld("email", 'E-mail <i>(nepovinný)</i>', "email", "email", false).replace('class="kf-f"', 'class="kf-f kf-pl"')}${fld("obec", "Obec", "text", "address-level2", false).replace('class="kf-f"', 'class="kf-f kf-pl"')}</div>
-  <div class="kf-f kf-pl"><label for="${p}z">Zpráva</label><textarea id="${p}z" name="zprava" rows="3" placeholder="Co plánujete, přibližné rozměry, co se vám líbí…">${esc(keep.zprava || zprava(s, o.zamer === "info" ? "info" : "podobna", o.tema))}</textarea></div>
+  ${s ? zamer : `<fieldset class="kf-pl"><legend>O co máte zájem?</legend><div class="kf-ch">${OBL.concat([["jine", "Jiné"]]).map(([k, n]) => radio("oblast", k, n, k === ob)).join("")}</div></fieldset>`}
+  <div class="kf-2">${fld("jmeno", "Jméno a příjmení", "text", "name", true).replace('class="kf-f"', 'class="kf-f kf-pl"')}${fld("telefon", "Telefon", "tel", "tel", true)}${fld("email", "E-mail", "email", "email", true).replace('class="kf-f"', 'class="kf-f kf-pl"')}${fld("obec", "Obec", "text", "address-level2", false).replace('class="kf-f"', 'class="kf-f kf-pl"')}</div>
+  <div class="kf-f kf-pl"><label for="${p}z">Popište vaši poptávku</label><textarea id="${p}z" name="zprava" rows="3" placeholder="Co plánujete, přibližné rozměry, co se vám líbí…">${esc(keep.zprava || zprava(s, o.zamer === "info" ? "info" : "podobna", o.tema))}</textarea></div>
+  <div class="kf-f kf-pl"><label for="${p}od">Odkud jste se o nás dozvěděli? <i>(nepovinné)</i></label><select id="${p}od" name="odkud"><option value="">Vyberte</option><option>Google nebo Seznam</option><option>Doporučení</option><option>Facebook nebo Instagram</option><option>Firmy.cz</option><option>Viděl(a) jsem naši stavbu</option><option>Jinde</option></select></div>
   <div class="kf-up"><div data-kup></div><p class="kf-err" id="${p}fE"></p></div>
   ${s ? `<input type="hidden" name="stavba" value="${s.id}">` : ""}
   <p class="kf-gd">Odesláním souhlasíte se zpracováním údajů pro vyřízení poptávky. <a href="ochrana-osobnich-udaju.html">Jak s údaji nakládáme</a></p>
   <button type="submit" class="btn btn-red">Odeslat poptávku</button>
-  <p class="kf-tel">nebo zavolejte <a href="tel:+420777727328">777&nbsp;727&nbsp;328</a></p>
 </form>`;
     const f = el.querySelector("form"), ta = f.zprava;
     const kup = window.KRpriloha(f.querySelector("[data-kup]"));
@@ -533,7 +533,8 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
       const chyby = [
         foto && [fin, fin.files.length ? "" : "Přidejte, prosím, fotku terasy.", fE],
         !foto && [f.jmeno, f.jmeno.value.trim().length < 2 ? "Napište, prosím, své jméno." : ""],
-        [f.telefon, tel ? "" : "Napište telefon, ať se vám můžeme ozvat."]
+        [f.telefon, tel ? "" : "Napište telefon, ať se vám můžeme ozvat."],
+        [f.email, /^[^@\s]+@[^@\s]+[.][^@\s]+$/.test(f.email.value.trim()) ? "" : "Napište, prosím, e-mail ve tvaru jmeno@domena.cz."]
       ].filter(Boolean);
       chyby.forEach(([i, t, e]) => { i.setAttribute("aria-invalid", String(!!t)); (e || document.getElementById(i.getAttribute("aria-describedby"))).textContent = t; });
       if (foto) f.jmeno.setAttribute("aria-invalid", "false");

@@ -43,7 +43,7 @@ window.KRvidea = [["bezramovy-system-patio-living-move-3-0-s-moznosti-motoru","B
 ["karasek-hlinikova-pergola-na-miru","Karásek – hliníková pergola na míru","9EtMwXeQjXI","Hliníkové pergoly a zimní zahrady","2022-11-15",""],
 ["karasek-cz-terasova-markyza-veranda-box","Karásek.cz – Terasová markýza Veranda Box","XaM3rLFqkro","Markýzy a stínící technika","2022-11-15",""],
 ["vyklopne-bezramove-zaskleni-pergoly-patio-living-pure","Výklopné bezrámové zasklení pergoly PATIO LIVING PURE","b5yBCPDqZbg","Bezrámové zasklení teras a pergol","2022-11-15",""],
-["karasek-zaskleni-terasy-ci-pergoly-ramovy-system","Karásek – Zasklení pergol a terasy či pergoly rámový systém","NOMK9jr344Y","Zasklívání pergol a teras","2022-11-15",""],
+["karasek-zaskleni-terasy-ci-pergoly-ramovy-system","Karásek – Zasklení terasy a pergoly či pergoly rámový systém","NOMK9jr344Y","Zasklívání pergol a teras","2022-11-15",""],
 ["hlinikovy-altan-s-markyzou-karasek","Hliníkový altán s markýzou – Karásek","BhHRDxtwu3o","Hliníkové pergoly a zimní zahrady","2022-11-15",""],
 ["karasek-zaskleni-drevene-pergoly-combi-a-kourove-sklo","Karásek – Zasklení dřevěné pergoly Combi a kouřové sklo","SS1FMg3OsbE","Zasklívání pergol a teras","2022-11-15",""],
 ["firma-karasek-v-poradu-zlate-ceske-rucicky-na-regionalni-tv","Firma Karásek v pořadu Zlaté české ručičky na Regionální TV","4oPqaO8w7_U","Bezrámové zasklení teras a pergol","2022-11-15",""],

@@ -537,6 +537,11 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   .picks.is-ill .pick{height:124px}
 }
 @media (prefers-reduced-motion:reduce){.vw button{transition:none}}
+.hist{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:24px 40px;align-items:start;margin-top:36px;padding:32px 36px;border-radius:var(--r-card);background:var(--soft)}
+.hist b{display:block;font-size:22px;letter-spacing:-.01em;margin-bottom:6px}
+.hist p{margin:0;color:var(--muted);font-size:17px}
+.hist .btn{align-self:center}
+@media (max-width:820px){.hist{grid-template-columns:1fr;padding:22px 20px;gap:18px}.hist .btn{justify-self:start}}
 </style>
 <link rel="stylesheet" href="vzhled.css?v=20261207pr3">
 </head>
@@ -589,7 +594,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
       <div class="fld" data-k="system"><button type="button" class="fb" id="fSys" aria-haspopup="listbox" aria-expanded="false"><span class="fl">Systém nebo materiál</span><span class="fv">Jakýkoli</span></button><ul class="lb" role="listbox" aria-labelledby="fSys" tabindex="-1" hidden></ul></div>
       <div class="fld" data-k="barva"><button type="button" class="fb" id="fBarva" aria-haspopup="listbox" aria-expanded="false"><span class="fl">Barva konstrukce</span><span class="fv">Jakákoli</span></button><ul class="lb" role="listbox" aria-labelledby="fBarva" tabindex="-1" hidden></ul></div>
     </div>
-    <a class="btn show" id="showSimilar" href="realizace.html">Ukázat stavby</a>
+    <a class="btn show" id="showSimilar" href="realizace.html">Ukázat realizace</a>
   </div>
   <ul class="proof" aria-label="Hodnocení a fakta">
     <li><svg class="pi" aria-hidden="true"><use href="#p-recenze"/></svg><span><b><span>4,9</span></b><span>Google, ze 110 recenzí</span></span></li>
@@ -632,8 +637,8 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
     </div>
     <ol class="tl">
       <li><span class="n" aria-hidden="true">1</span><h3>Poptávka</h3><p>Vyplňte poptávkový formulář nebo zavolejte. Stačí fotka a přibližné rozměry a připravíme vám nezávaznou cenovou nabídku.</p></li>
-      <li><span class="n" aria-hidden="true">2</span><h3>Zaměření</h3><p>Přijedeme, zaměříme a navrhneme řešení přesně pro váš dům.</p></li>
-      <li><span class="n" aria-hidden="true">3</span><h3>Montáž</h3><p>Stavbu vyrobíme a namontujeme. Montujeme po celé České republice, nejvíc v Jižních Čechách, na Plzeňsku a Vysočině.</p></li>
+      <li><span class="n" aria-hidden="true">2</span><h3>Zaměření</h3><p>Po odsouhlasení přijedeme, zaměříme a domluvíme detaily.</p></li>
+      <li><span class="n" aria-hidden="true">3</span><h3>Montáž</h3><p>Zakázku vyrobíme a namontujeme. Montujeme po celé České republice vlastními montážními týmy.</p></li>
     </ol>
     <div class="tl-cta">
       <a class="btn btn-red" href="#poptavka" data-krp>Nezávazná poptávka</a>
@@ -647,7 +652,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   <div class="wrap">
     <div class="head">
       <h2>Co říkají zákazníci</h2>
-      <p>Citace jsou doslova z recenzí.</p>
+      <p>Citace jsou doslova z recenzí. <a class="lnk" href="recenze.html">Všechny recenze</a></p>
     </div>
     <div class="sum">
       <div class="sum-i"><b>4,9</b><span><span class="stars" role="img" aria-label="Hodnocení 4,9 z 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span>Google, ze 110 recenzí</span></div>
@@ -674,8 +679,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
     <div class="rv-cta">
       <b>Chcete být další spokojený zákazník?</b>
       <a class="btn btn-red" href="#poptavka" data-krp>Nezávazná poptávka</a>
-      <a class="lnk" href="recenze.html">Všechny recenze a video</a>
-    </div>
+          </div>
   </div>
 </section>
 
@@ -686,25 +690,24 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
       <figure class="ph"><img width="1100" height="450" decoding="async" src="../assets/video/video-move-showroom.jpg" alt="Showroom Karásek s.r.o.: posuvné zasklení naživo" loading="lazy"></figure>
       <div class="tx">
         <h2>Přijďte si to osahat do showroomu</h2>
-        <p>Posuvné systémy si prohlédnete naživo a probereme vaši terasu nad fotkami a rozměry.</p>
+        <p>Zimní zahrady, zasklení a stínící techniku si prohlédnete naživo a probereme vaši zakázku nad fotkami a rozměry.</p>
         <dl>
           <dt>Adresa</dt><dd><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a></dd>
           <dt>Otevřeno</dt><dd>Po–Pá 8–16</dd>
           <dt>Telefon</dt><dd><a href="tel:+420777727328">+420 777 727 328</a></dd>
         </dl>
         <div class="btns">
-          <a class="btn btn-dark" href="https://mapy.cz/?q=Nemanick%C3%A1%205%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener">Naplánovat trasu</a>
-          <a class="btn btn-line" href="#poptavka" data-krp-dotaz="Showroom">Domluvit návštěvu</a>
-          <a class="lnk" href="showroom.html">Vše o showroomu</a>
+          <a class="btn btn-dark" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener">Kudy k nám</a>
+          <a class="btn btn-line" href="tel:+420777727328">Domluvit termín</a>
+          <a class="btn btn-line" href="showroom.html">Jak to u nás vypadá</a>
         </div>
       </div>
     </div>
-    <div class="people">
-      <figure class="person"><img loading="lazy" width="675" height="900" decoding="async" src="../assets/lide/rkarasek.jpg" alt="Rostislav Karásek"><figcaption><b>Rostislav Karásek</b><span>jednatel a majitel</span></figcaption></figure>
-      <figure class="person"><img loading="lazy" width="900" height="900" decoding="async" src="../assets/lide/vkarasek.jpg" alt="Viktor Karásek"><figcaption><b>Viktor Karásek</b><span>jednatel, obchodně-technický specialista</span></figcaption></figure>
-      <figure class="person"><img loading="lazy" width="675" height="900" decoding="async" src="../assets/lide/sauer.jpg" alt="Ing. Nick Sauer"><figcaption><b>Ing. Nick Sauer</b><span>obchodně-technický specialista</span></figcaption></figure>
-      <figure class="person"><img loading="lazy" width="710" height="900" decoding="async" src="../assets/lide/sperl.jpg" alt="Bc. Vojtěch Šperl"><figcaption><b>Bc. Vojtěch Šperl</b><span>obchodně-technický specialista</span></figcaption></figure>
-      <figure class="person"><img loading="lazy" width="900" height="900" decoding="async" src="../assets/lide/pohanova.jpg" alt="Jana Pohanová"><figcaption><b>Jana Pohanová</b><span>sekretariát</span></figcaption></figure>
+    <div class="hist">
+      <div><b>Od roku 1995</b><p>Zimní zahrady, zasklení, pergoly a stínění stavíme už přes 30 let.</p></div>
+      <div><b>Rodinná firma</b><p>Firmu založil Rostislav Karásek a předal ji další generaci.</p></div>
+      <div><b>Zkušený tým</b><p>Specialisté, kteří vám poradí, a montážní týmy, které stavbu dokončí.</p></div>
+      <a class="btn btn-line" href="o-nas.html">Poznejte náš tým</a>
     </div>
     <p class="people-more"><a class="lnk" href="o-nas.html">Kdo jsme a jak firma vznikla</a><a class="lnk" href="kontakt.html">Kontakty na celý tým</a></p>
   </div>
@@ -726,7 +729,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
     <picture><source srcset="../assets/mapa-showroom.webp" type="image/webp"><img src="../assets/mapa-showroom.jpg" alt="" width="1600" height="1000" decoding="async" loading="lazy"></picture>
     <span class="kmap-l" aria-hidden="true">Karásek · showroom<small>Nemanická 5, Areál Řempa</small></span>
     <svg class="kmap-pin" aria-hidden="true" viewBox="0 0 40 52" width="40" height="52"><path d="M20 1C9.5 1 1 9.3 1 19.6 1 33.5 20 51 20 51s19-17.5 19-31.4C39 9.3 30.5 1 20 1z" fill="currentColor" stroke="#fff" stroke-width="2"/><circle cx="20" cy="19.5" r="7" fill="#fff"/></svg>
-    <span class="kmap-go" aria-hidden="true">Naplánovat trasu<svg class="arr" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="kmap-go" aria-hidden="true">Kudy k nám<svg class="arr" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </a>
   <small class="kmap-c">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">přispěvatelé OpenStreetMap</a></small>
 </figure>
@@ -738,7 +741,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 <div class="lbbg" id="lbbg" hidden></div>
 
 <footer id="kontakt"></footer>
-<script src="web.js?v=20261208b"></script>
+<script src="web.js?v=20261208c"></script>
 
 <div class="mbar">
   <a class="call" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
@@ -890,7 +893,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   function syncPanel() {
     flds.forEach(fl => { const k = fl.dataset.k; fl.classList.toggle("on", !!F[k]); $(".fv", fl).textContent = nameOf(k, F[k]); });
     const n = KR.filter(F).length;
-    showBtn.textContent = n ? `Ukázat ${n} ${KR.stavbyLabel(n)}` : "Žádná taková stavba";
+    showBtn.textContent = n ? `Ukázat ${n} ${n === 1 ? "realizaci" : n < 5 ? "realizace" : "realizací"}` : "Žádná taková realizace";
     showBtn.href = "realizace.html" + KR.toQuery(F);
     showBtn.classList.toggle("off", !n);
   }

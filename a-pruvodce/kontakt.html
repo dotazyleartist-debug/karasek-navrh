@@ -152,6 +152,7 @@ section.sec{padding:96px 0}
   .team li:last-child{grid-column:1/-1;max-width:calc(50% - 7px)}
   .firm{grid-template-columns:minmax(0,1fr);gap:32px}
 }
+.docs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 </style>
 <link rel="stylesheet" href="vzhled.css?v=20261207pr3">
 <style>
@@ -426,7 +427,11 @@ main>section.oc+section:not(.soft):not(.dark){padding-top:0!important}
     </div>
     <div>
       <h2>Dokumenty</h2>
-      <a class="lnk" href="https://karasek.cz/kontakty/" target="_blank" rel="noopener">Obchodní podmínky a reklamační formulář na karasek.cz</a>
+      <ul class="docs">
+        <li><a class="lnk" href="https://karasek.cz/ke-stazeni/vseobecne-obchodni-podminky-od-1-2-2026/" target="_blank" rel="noopener">Všeobecné obchodní podmínky (od 1. 2. 2026)</a></li>
+        <li><a class="lnk" href="https://karasek.cz/ke-stazeni/reklamacni-formular/" target="_blank" rel="noopener">Reklamační formulář</a></li>
+        <li><a class="lnk" href="https://karasek.cz/ke-stazeni/platny-cenik-sluzeb/" target="_blank" rel="noopener">Platný ceník služeb</a></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -435,7 +440,7 @@ main>section.oc+section:not(.soft):not(.dark){padding-top:0!important}
 <footer id="kontakt"></footer>
 
 <script src="realizace-data.js?v=20261204hod2"></script>
-<script src="web.js?v=20261208b"></script>
+<script src="web.js?v=20261208c"></script>
 <script>
 (() => {
   const h = document.getElementById("fH"), l = document.getElementById("fL"), el = document.getElementById("fForm");

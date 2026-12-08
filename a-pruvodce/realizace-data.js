@@ -4,7 +4,7 @@
 window.KR = (() => {
   const typy = [
     ["zahrada", "Zimní zahrada", "Zimní zahrady"],
-    ["zaskleni", "Zasklení pergol a terasy", "Zasklení pergol a teras"],
+    ["zaskleni", "Zasklení terasy a pergoly", "Zasklení pergol a teras"],
     ["pergola", "Pergola", "Pergoly"],
     ["stineni", "Stínění", "Stínění"]
   ];
@@ -80,13 +80,13 @@ window.KR = (() => {
     ["23300","Sezonní zimní zahrada úzká, bezrámové zasklení","2025-09",["zahrada"],["move","connex"],"antracit","sever",
      "Napojením na rodinný dům došlo k výraznému zvětšení obytné plochy a vytvoření útulného zázemí pro každodenní využití. … Realizace se uskutečnila na severu Čech.",
      "https://karasek.cz/reference/sezonni-zimni-zahrada-uzka-bezramove-zaskleni/"],
-    ["22218","Zasklení pergol a terasy rodinného domu, RAL 7016 antracit","2025-07",["zaskleni"],[],"antracit","",
+    ["22218","Zasklení terasy a pergoly rodinného domu, RAL 7016 antracit","2025-07",["zaskleni"],[],"antracit","",
      "Další z klasických realizací, kdy vznikne chráněný prostor před deštěm, větrem i sněhem. Konečně mají zákazníci použitelný venkovní prostor po celý rok.",
      "https://karasek.cz/reference/zaskleni-terasy-rodinneho-domu-ral-7016-antracit/"],
     ["22207","Posuvné zasklení antracit, kalené sklo","2025-07",["zaskleni"],["combi","esg"],"antracit","",
      "Instalace přímo mezi sloupky dřevěné pergoly, ideálně připravené. … Instalace rámového posuvného zasklení typu COMBI v oblíbeném antracitu. Samozřejmostí kalené bezpečnostní sklo ESG.",
      "https://karasek.cz/reference/posuvne-zaskleni-antracit-kalene-sklo/"],
-    ["21506","Zasklení pergol a terasy Combi + hliníkové žaluzie","2025-06",["zaskleni","stineni"],["combi","esg","rolety"],"antracit","",
+    ["21506","Zasklení terasy a pergoly Combi + hliníkové žaluzie","2025-06",["zaskleni","stineni"],["combi","esg","rolety"],"antracit","",
      "Na zasklení terasy u rodinného domu si zákazník vybral náš hliníkový rámový systém Combi. … Jako vnitřní stínění jsme instalovali hliníkové žaluzie s lamelou do tvaru písmena L.",
      "https://karasek.cz/reference/zaskleni-terasy-combi-hlinikove-zaluzie/"],
     ["21454","Baldachýn do zimní zahrady – béžový dekor a antracitové kolejnice","2025-06",["stineni"],["baldachyn"],"","",
@@ -116,7 +116,7 @@ window.KR = (() => {
     ["17454","Rámové zasklení Combi a PCD střecha – uzavření terasy u rodinného domu","2024-12",["zaskleni","pergola"],["combi","pcd","esg"],"antracit","",
      "V první fázi jsme realizovali střechu z mléčného 16 mm polykarbonátu (PCD). Vše sedlo přesně podle výkresu a my se mohli přesunout k instalaci zasklení.",
      "https://karasek.cz/reference/ram-combi-zaskleni-terasa-rd/"],
-    ["17448","Zasklení pergol a terasy u RD rámovým systémem Plus a fixní zasklení šikminy","2024-12",["zaskleni"],["plus"],"","",
+    ["17448","Zasklení terasy a pergoly u RD rámovým systémem Plus a fixní zasklení šikminy","2024-12",["zaskleni"],["plus"],"","",
      "Mezi vaznicí, kleštinou a krokvemi je soustava fixních dílů, které na sebe navazují a tvoří prosklený štít. Vše působí jako celek fantasticky a na první pohled taková zasklená terasa zaujme.",
      "https://karasek.cz/reference/zaskleni-terasy-u-rd-ram-sys-plus/"],
     ["17435","Zasklení pergoly bezrámovým, rámovým a fixním zasklením","2024-12",["zaskleni"],["move","plus"],"","",
