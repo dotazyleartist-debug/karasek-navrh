@@ -459,7 +459,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 #poptavka .form-wrap>div:first-child{display:flex;flex-direction:column}
 .ix-map{flex:1 1 auto;min-height:300px;margin-top:32px}
 .btn .arr{width:20px;height:20px}
-@media (max-width:820px){ .ix-map{flex:none;min-height:0;aspect-ratio:4/3;margin-top:24px} }
+@media (max-width:820px){ .ix-map{flex:none;min-height:0;aspect-ratio:auto;margin-top:24px} }
 @media (max-width:820px){ .kmap-go{left:auto;right:12px;bottom:26px;min-height:44px;font-size:15px} .kmap-c{right:auto;left:0;border-top-left-radius:0;border-top-right-radius:8px} }
 /* karty služeb: jedna krátká linka 36 px pod nadpisem jako blok (i u zalomeného nadpisu), decentní „Varianty a realizace“ (1. 12. 2026) */
 .pc .body h3{text-decoration:none}
@@ -492,8 +492,8 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 .hist p{margin:0;color:var(--muted);font-size:17px}
 .hist .btn{align-self:center}
 @media (max-width:820px){.hist{grid-template-columns:1fr;padding:22px 20px;gap:18px}.hist .btn{justify-self:start}}
-.ix-map{display:flex;flex-direction:column;height:100%}
-.ix-map .kmap-f{display:block;width:100%;flex:1 1 auto;min-height:340px;aspect-ratio:auto;border:0;border-radius:var(--r-card);background:var(--soft)}
+.ix-map{display:block;flex:none;height:auto;min-height:0;background:none;box-shadow:none;overflow:visible}
+.ix-map .kmap-f{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:460px;border:0;border-radius:var(--r-card);background:var(--soft)}
 .ix-map .kmap-b{margin-top:20px;align-self:flex-start}
 .form-wrap>*{min-width:0}
 @media (max-width:820px){.form-wrap{grid-template-columns:minmax(0,1fr)}}
