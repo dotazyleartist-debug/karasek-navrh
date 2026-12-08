@@ -7,7 +7,7 @@
   const obl = () => document.body.dataset.oblast || "";
   const SL = [
     ["zahrada", "Zimní zahrady", "25190", "Sezonní i celoroční"],
-    ["zaskleni", "Zasklení teras", "29532", "Posuvné sklo na terasu i do pergoly"],
+    ["zaskleni", "Zasklení pergol a teras", "29532", "Posuvné sklo na terasu i do pergoly"],
     ["pergola", "Pergoly", "18873", "Střecha nad terasou, i lamelová"],
     ["stineni", "Stínění", "21454", "Markýzy, rolety, žaluzie, baldachýny"]
   ];
@@ -69,7 +69,7 @@
   const css = `
 .hd{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line)}
 .hd .wrap{display:flex;align-items:center;height:80px;gap:22px}
-.hd-logo img{height:52px;width:auto;display:block}
+.hd-logo img{height:62px;width:auto;display:block}
 .hd-nav{display:flex;align-items:center;gap:22px;margin-left:auto;height:100%}
 .hd-nav>a,.hd-sl{display:flex;align-items:center;gap:8px;height:100%;font:600 17px/1 var(--f);color:var(--ink);text-decoration:none;background:none;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;padding:0;cursor:pointer}
 .hd-nav>a:hover,.hd-sl:hover,.hd-nav>a[aria-current],.hd-sl.cur{border-bottom-color:var(--modra)}
@@ -120,7 +120,7 @@
 body:has(.hd-menu.open) .bn{display:none!important}
 .ft{background:var(--ink);color:#d3d9dd;padding:64px 0 36px;font-size:16px}
 .ft .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:36px}
-.ft img{height:56px;width:auto;margin-bottom:18px}
+.ft .cols>div:first-child>img{height:72px;width:auto;margin-bottom:18px}
 .ft p{margin:0;line-height:1.6}
 .ft h3{color:#fff;font-size:17px;font-weight:700;margin:0 0 14px;letter-spacing:0}
 .ft ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
@@ -132,6 +132,14 @@ body:has(.hd-menu.open) .bn{display:none!important}
 .ft .all{font-weight:700;text-decoration:underline!important}
 .ft .strip{display:flex;height:6px;border-radius:3px;overflow:hidden;width:180px;margin-top:22px}
 .ft .strip i{flex:1}
+.ft .os{display:flex;gap:12px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid #2c353c}
+.ft .os img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 18%;margin:0;flex:none}
+.ft .os p{font-size:15px;line-height:1.45}
+.ft .os b{color:#fff;display:block}
+.ft .soc{display:flex;gap:10px;margin-top:18px}
+.ft .soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #4a545c;transition:background .15s}
+.ft .soc a:hover{background:#2c353c}
+.ft .soc svg{width:20px;height:20px}
 .ft .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:#b7c0c6}
 .ft .low nav{display:flex;gap:24px;flex-wrap:wrap}
 .ft .low a{color:#fff}
@@ -202,7 +210,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
 }
 @media (max-width:820px){
   .hd .wrap{height:64px}
-  .hd-logo img{height:44px}
+  .hd-logo img{height:50px}
   .ft{padding:44px 0 28px}
   .ft .cols{grid-template-columns:1fr 1fr;gap:28px 20px}
   .ft .cols>.fs{grid-column:1/-1}
@@ -304,14 +312,15 @@ body:has(.hd-menu.open) .bn{display:none!important}
     ft.className = "ft";
     const li = (h, n, ex = "") => `<li><a href="${h}"${ex}>${n}</a></li>`;
     ft.innerHTML = `<div class="wrap">${slibHtml()}<nav class="cols" aria-label="Mapa webu">
-  <div><img src="../assets/logo-bila.svg?v=20261126" alt="Karásek" width="112" height="56" loading="lazy" decoding="async"><p>Karásek s.r.o.<br><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a><br>Showroom Po–Pá 8–16<br><a href="tel:+420777727328">+420&nbsp;777&nbsp;727&nbsp;328</a><br>IČO 25164589</p></div>
-  <div class="fs"><h3>Služby</h3><ul>${SL.map(([k, n]) => li(`kategorie.html?oblast=${k}`, n)).join("")}${li("sluzby.html", "Všechny služby", ' class="all"')}</ul>
-    <h3>Regiony</h3><ul>${REG.map(([k, n]) => li(`region.html?r=${k}`, n)).join("")}</ul></div>
-  <div><h3>Realizace</h3><ul>${li("realizace.html", "Hotové stavby")}${li(P.recenze, "Recenze")}${li(P.videa, "Videa")}${li("ke-stazeni.html", "Ke stažení")}</ul>
+  <div><img src="../assets/logo-bila.svg?v=20261126" alt="Karásek" width="144" height="72" loading="lazy" decoding="async"><p>Karásek s.r.o.<br><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a><br>Showroom Po–Pá 8–16<br><a href="tel:+420777727328">+420&nbsp;777&nbsp;727&nbsp;328</a><br>IČO 25164589</p>
+  <div class="os"><img src="../assets/lide/sauer.jpg" alt="" width="52" height="52" loading="lazy" decoding="async"><p><b>Ing. Nick Sauer</b>obchodně-technický specialista<br><a href="tel:+420777141490">+420&nbsp;777&nbsp;141&nbsp;490</a><br><a href="mailto:sauer@karasek.cz">sauer@karasek.cz</a></p></div>
+  <div class="soc" aria-label="Karásek na sítích"><a href="https://www.facebook.com/karaseksro" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.5L17 11h-3V9a.5.5 0 0 1 .5-.5z"/></svg></a><a href="https://www.instagram.com/karasekcz" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6" fill="#fff"/></svg></a><a href="https://www.youtube.com/user/Karaseksro" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.2 9.6v4.8l4-2.4z" fill="#fff"/></svg></a></div></div>
+  <div class="fs"><h3>Co u domu postavíme</h3><div class="grp">${SL.map(([k, n]) => `<div><h4><a href="kategorie.html?oblast=${k}">${n}</a></h4><ul>${subL(k)}</ul></div>`).join("")}</div></div>
+  <div><h3>Realizace</h3><ul>${li("realizace.html", "Hotové stavby")}${li(P.recenze, "Recenze")}${li(P.videa, "Videa")}${li("https://karasek.cz/blog/", "Blog", ' target="_blank" rel="noopener"')}${li("ke-stazeni.html", "Ke stažení")}</ul>
     <h3>Jak vybrat</h3><ul>${li("radce.html", "Jak vybrat a na co myslet")}</ul></div>
   <div><h3>O firmě</h3><ul>${li(P.onas, "O nás")}${li(P.postup, "Jak to probíhá")}${li(P.showroom, "Showroom")}${li(P.kontakt, "Kontakt")}${li("poptavka.html", "Nezávazná poptávka")}</ul></div>
   <div><h3>Právní informace</h3><ul>${li("ochrana-osobnich-udaju.html", "Ochrana osobních údajů")}${li("cookies.html", "Cookies")}</ul></div>
-</nav><div class="low"><span>© Karásek s.r.o. · <a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a> · IČO 25164589</span><span>Zimní zahrady · Zasklení teras · Pergoly · Stínění</span></div></div>`;
+</nav><div class="low"><span>© Karásek s.r.o. · <a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a> · IČO 25164589</span><span>Zimní zahrady · Zasklení pergol a teras · Pergoly · Stínění</span></div></div>`;
   }
 
   /* ---------- Poptávkový panel + karta realizace (Mark 2026-11-20: „hned form modul“, „prodávat, co jsme dělali“) ----------
@@ -323,7 +332,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
           KRkarta(stavba, {f}) vrátí HTML karty realizace (.card.rk). Tlačítka s [data-poptat="id"] otevřou panel.
      Formulář je demo: nic se neodesílá, po odeslání jen poděkování. Fakta jen z BRIEF.md (telefon, showroom). */
   const MES = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"];
-  const OBL = [["zahrada", "Zimní zahrada"], ["zaskleni", "Zasklení terasy"], ["pergola", "Pergola"], ["stineni", "Stínění"]];
+  const OBL = [["zahrada", "Zimní zahrada"], ["zaskleni", "Zasklení pergol a terasy"], ["pergola", "Pergola"], ["stineni", "Stínění"]];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const najdi = id => id && window.KR ? KR.stavby.find(s => s.id === String(id)) || null : null;
   const kdy = d => { if (!d) return ""; const [y, m] = d.split("-"); return `${MES[+m - 1]} ${y}`; };

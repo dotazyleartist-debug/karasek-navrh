@@ -274,7 +274,7 @@ section.sec{padding:72px 0}
 </dialog>
 <main id="obsah">
 <section class="stv" aria-label="Detail stavby"><div class="wrap">
-  <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><a href="realizace.html">Realizace</a><span aria-hidden="true">/</span><a id="cObl" href="realizace.html?typ=zaskleni">Zasklení teras</a><span aria-hidden="true">/</span><span aria-current="page" id="cName"></span></nav>
+  <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><a href="realizace.html">Realizace</a><span aria-hidden="true">/</span><a id="cObl" href="realizace.html?typ=zaskleni">Zasklení pergol a teras</a><span aria-hidden="true">/</span><span aria-current="page" id="cName"></span></nav>
   <p class="note" id="note" role="status" hidden></p>
 
   <article class="det" id="top2" aria-labelledby="h1">
@@ -347,7 +347,7 @@ const STAV = (() => {
 document.body.dataset.oblast = STAV.s ? STAV.s.typ[0] : "zaskleni";
 document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
 </script>
-<script src="web.js?v=20261207pr"></script>
+<script src="web.js?v=20261208b"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];

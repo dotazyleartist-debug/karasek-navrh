@@ -152,7 +152,7 @@ body .rhero h1{font-size:54px;line-height:1.06;letter-spacing:-.03em}
 <footer id="kontakt"></footer>
 
 <script src="realizace-data.js?v=20261204hod2"></script>
-<script src="web.js?v=20261207pr"></script>
+<script src="web.js?v=20261208b"></script>
 <script>
 (() => {
   /* Region podle ?r=. Realizace jen ty, které mají v realizace-data.js doloženou lokalitu (pole lok). Nic nedomýšlet. */
@@ -161,7 +161,7 @@ body .rhero h1{font-size:54px;line-height:1.06;letter-spacing:-.03em}
     "plzensko": { n: "Plzeňsko", v: "na Plzeňsku", lok: "plzen", foto: "17448" },
     "vysocina": { n: "Vysočina", v: "na Vysočině", lok: "vysocina", foto: "24164" }
   };
-  const SL = [["zahrada", "Zimní zahrady", "25190"], ["zaskleni", "Zasklení teras", "29532"], ["pergola", "Pergoly", "18873"], ["stineni", "Stínění", "21454"]];
+  const SL = [["zahrada", "Zimní zahrady", "25190"], ["zaskleni", "Zasklení pergol a teras", "29532"], ["pergola", "Pergoly", "18873"], ["stineni", "Stínění", "21454"]];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const key = new URLSearchParams(location.search).get("r") || "", r = R[key], $ = s => document.querySelector(s);
   const regL = Object.entries(R).map(([k, x]) => `<li><a class="reg-a" href="region.html?r=${k}"${k === key ? ' aria-current="page"' : ""}>${x.n}</a></li>`).join("");
