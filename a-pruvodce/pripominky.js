@@ -10,7 +10,7 @@
   var CFG = {
     api: "https://script.google.com/macros/s/AKfycbw3NcRRKRpVHUs3v_VdGVikEipfzWhBU98VKBqE0mPO9jiULmBUIemxmjDMvOuNzoe48Q/exec", // URL webové aplikace Apps Script (…/exec); prázdné = ukázkový režim
     snimekLib: "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
-    verze: "20261208a"
+    verze: "20261208b"
   };
   /* jen pro místní test: napodobený Apps Script na 127.0.0.1 (na Pages se nikdy nepoužije) */
   try { var apiTest = localStorage.getItem("kr-pripominky-api"); if (apiTest && /^http:\/\/127\.0\.0\.1:\d+\//.test(apiTest) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) CFG.api = apiTest; } catch (e) {}
@@ -554,6 +554,7 @@
   var panel = el("aside", { class: "krp-panel", "data-pripom": "", role: "dialog", "aria-modal": "false", "aria-labelledby": "krp-titulek", hidden: "" });
   panel.innerHTML =
     '<div class="krp-hlava"><h2 id="krp-titulek" tabindex="-1">Vaše připomínky</h2><button type="button" class="krp-x" data-a="zavrit" aria-label="Zavřít">' + IK.x + "</button></div>" +
+    '<div class="krp-taby" role="tablist" aria-label="Filtr připomínek"></div>' +
     '<div class="krp-telo">' +
     '<div class="krp-otazky-misto" aria-live="polite"></div>' +
     '<button type="button" class="krp-hlavni" data-a="misto">' + IK.pero + "<span><b>Napsat připomínku</b><small>" + KLEPNETE + " na místo na stránce a napište, co chcete jinak</small></span></button>" +
@@ -581,14 +582,22 @@
       : IK.seznam + '<span class="krp-dl">Moje připomínky</span><span class="krp-kr">Seznam</span>';
     fab2.setAttribute("aria-label", n ? "Máme na vás " + otazekText(n) + ". Otevřít seznam připomínek" : "Moje připomínky");
   }
+  var filtrTab = "vse";
+  document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest(".krp-tab"); if (t && panel.contains(t)) { filtrTab = t.getAttribute("data-tab"); vykreslitSeznam(); } });
   function vykreslitSeznam(zvyraznit) {
-    var list = mojePolozky().filter(function (i) { return !jeOtazka(i); });
+    var vse = mojePolozky().filter(function (i) { return !jeOtazka(i); });
+    var nHotovo = vse.filter(function (i) { return stavKlic(i.stav) === "hotovo"; }).length;
+    var tabyDef = [["vse", "Všechny", vse.length], ["ceka", "Čeká", vse.length - nHotovo], ["hotovo", "Hotovo", nHotovo]];
+    panel.querySelector(".krp-taby").innerHTML = tabyDef.map(function (t) {
+      return '<button type="button" role="tab" class="krp-tab" data-tab="' + t[0] + '" aria-selected="' + (filtrTab === t[0]) + '">' + t[1] + ' <b>' + t[2] + "</b></button>";
+    }).join("");
+    var list = vse.filter(function (i) { var h = stavKlic(i.stav) === "hotovo"; return filtrTab === "vse" || (filtrTab === "hotovo" ? h : !h); });
     list.sort(function (a, b) { return (+b.c || 0) - (+a.c || 0); });
-    panel.querySelector(".krp-h3").textContent = "Na této stránce (" + list.length + ")";
+    panel.querySelector(".krp-h3").textContent = "Na této stránce (" + vse.length + ")";
     var html = "";
     if (chybaNacteni) html += '<li class="krp-prazdne">' + esc(chybaNacteni) + "</li>";
     else if (!nacteno) html += '<li class="krp-prazdne">Načítám…</li>';
-    else if (!list.length) html += '<li class="krp-prazdne">K této stránce jste zatím nic nenapsali.</li>';
+    else if (!list.length) html += '<li class="krp-prazdne">' + (vse.length ? "V této záložce nic není." : "K této stránce jste zatím nic nenapsali.") + "</li>";
     list.forEach(function (i) {
       var k = stavKlic(i.stav), s = STAVY[k];
       html += '<li class="krp-polozka" data-c="' + esc(i.c) + '" tabindex="0" aria-label="Připomínka ' + esc(i.c) + ", " + esc(stavText(i)) + '">' +

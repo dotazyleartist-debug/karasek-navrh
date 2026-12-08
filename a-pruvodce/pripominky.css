@@ -183,3 +183,9 @@ body:has(.krp-panel:not([hidden])) .krp-fab,body:has(.krp-dlg:not([hidden])) .kr
 @media print{.krp-fab,.krp-panel,.krp-dlg,.krp-lista,.krp-vrstva,.krp-chytac,.krp-toast{display:none!important}}
 
 html.krp-skryto .krp-vrstva{display:none!important}
+
+.krp-taby{display:flex;gap:6px;padding:10px 16px 0;border-bottom:1px solid #dde2e5}
+.krp-tab{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px 10px 0 0;font:700 15px/1 "Plus Jakarta Sans",system-ui,sans-serif;color:#4a545c;cursor:pointer;border-bottom:3px solid transparent}
+.krp-tab b{display:inline-block;min-width:22px;padding:2px 6px;border-radius:99px;background:#eef1f3;font-size:13px;text-align:center;color:#0f1418}
+.krp-tab[aria-selected=true]{color:#0f1418;border-bottom-color:#D22630}
+.krp-tab:focus-visible{outline:3px solid #0f1418;outline-offset:-3px}
