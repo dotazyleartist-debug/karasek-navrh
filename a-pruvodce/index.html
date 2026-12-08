@@ -542,6 +542,8 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 .hist p{margin:0;color:var(--muted);font-size:17px}
 .hist .btn{align-self:center}
 @media (max-width:820px){.hist{grid-template-columns:1fr;padding:22px 20px;gap:18px}.hist .btn{justify-self:start}}
+.ix-map .kmap-f{display:block;width:100%;aspect-ratio:16/10;border:0;border-radius:var(--r-card);background:var(--soft)}
+.ix-map .kmap-b{margin-top:12px}
 </style>
 <link rel="stylesheet" href="vzhled.css?v=20261207pr3">
 </head>
@@ -725,13 +727,8 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
         <span>Otevřeno Po–Pá 8–16</span>
       </div>
       <figure class="kmap ix-map">
-  <a class="kmap-a" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Mapa: showroom Karásek, Nemanická 5, České Budějovice. Otevřít trasu v Mapách Google">
-    <picture><source srcset="../assets/mapa-showroom.webp" type="image/webp"><img src="../assets/mapa-showroom.jpg" alt="" width="1600" height="1000" decoding="async" loading="lazy"></picture>
-    <span class="kmap-l" aria-hidden="true">Karásek · showroom<small>Nemanická 5, Areál Řempa</small></span>
-    <svg class="kmap-pin" aria-hidden="true" viewBox="0 0 40 52" width="40" height="52"><path d="M20 1C9.5 1 1 9.3 1 19.6 1 33.5 20 51 20 51s19-17.5 19-31.4C39 9.3 30.5 1 20 1z" fill="currentColor" stroke="#fff" stroke-width="2"/><circle cx="20" cy="19.5" r="7" fill="#fff"/></svg>
-    <span class="kmap-go" aria-hidden="true">Kudy k nám<svg class="arr" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a>
-  <small class="kmap-c">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">přispěvatelé OpenStreetMap</a></small>
+  <iframe class="kmap-f" title="Mapa: showroom Karásek, Nemanická 5, České Budějovice" src="https://maps.google.com/maps?q=Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice&amp;hl=cs&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <a class="btn btn-line kmap-b" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener">Kudy k nám</a>
 </figure>
     </div>
     <div class="kfw" id="form"></div>
@@ -741,7 +738,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 <div class="lbbg" id="lbbg" hidden></div>
 
 <footer id="kontakt"></footer>
-<script src="web.js?v=20261208c"></script>
+<script src="web.js?v=20261208d"></script>
 
 <div class="mbar">
   <a class="call" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
@@ -756,6 +753,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   const mobile = matchMedia("(max-width: 820px)").matches;
 
   // --- hero video ---
+  let hoverAt = 0, hoverOff = 0;
   const v = $("#hv"), poster = $("#poster"), prog = $("#prog");
   const pst = mobile ? "../assets/video/hero-mobil-poster.jpg?v=20261207a" : "../assets/video/hero-pc-poster.jpg?v=20261207a";
   poster.src = pst; v.poster = pst;
@@ -767,7 +765,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
     const T0 = performance.now(), LOOP = 16; // 4 slova × 4 s = délka smyčky videa
     // video „žije“, jen když má délku a snímky; jinak (mobil před „Přehrát“, video se nenačetlo) běží slova podle hodin nad fotkami
     const live = () => vidOn && v.duration > 0 && v.readyState >= 2 && !v.error;
-    const now = () => live() ? v.currentTime : ((performance.now() - T0) / 1000) % LOOP;
+    const now = () => live() ? v.currentTime : (((hoverAt || performance.now()) - T0 - hoverOff) / 1000) % LOOP;
     // 26. 11. 2026 (klient): v hero jen 4 produkty, slovo v barvě kategorie; druhý řádek u stínění je návrh k odsouhlasení
     // [stavba, slovo, barva, 2. řádek, střed výřezu na mobilu (jako ken-burns.py MOB_X)]; stejné stavby a pořadí jako ve smyčce videa
     const ROT = [["17372", "Zimní zahrada,", "zahrada", "kterou využijete celý rok.", 40], ["24199", "Zasklená terasa,", "zaskleni", "kterou využijete celý rok.", 45], ["18873", "Pergola,", "pergola-txt", "kterou využijete celý rok.", 50], ["23329", "Stínění,", "stineni", "které využijete celé léto.", 40]];
@@ -804,7 +802,14 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
     };
     requestAnimationFrame(tick);
   }
-  // klient 7. 12. 2026: bez tlačítka Pozastavit, video běží pořád (Mark: ani hover ho nezastavuje)
+  // klient 8. 12. 2026 (Viktor, č. 73): při najetí myší na úvod se video i střídání slov zastaví, po odjetí pokračuje (jen s myší, ne na dotykovém)
+  if (window.matchMedia && matchMedia("(hover: hover)").matches) {
+    const hero = document.querySelector(".hero");
+    if (hero) {
+      hero.addEventListener("mouseenter", () => { if (!hoverAt) { hoverAt = performance.now(); try { v.pause(); } catch (e) {} } });
+      hero.addEventListener("mouseleave", () => { if (hoverAt) { hoverOff += performance.now() - hoverAt; hoverAt = 0; try { v.play().catch(function () {}); } catch (e) {} } });
+    }
+  }
 
   // --- data realizací: sdílená se stránkou výsledků (realizace-data.js) ---
   /* hodnocení 4. 12. (bod 5): 12 ručně vybraných staveb s nejlepšími fotkami první, ostatní v původním pořadí */
