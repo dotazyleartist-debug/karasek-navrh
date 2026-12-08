@@ -9,7 +9,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 # 26. 11. 2026 (klient, video s nápady): jen 4 produkty v pořadí zimní zahrada, zasklená terasa, pergola, stínění
 FOTO = ["17372", "24199", "18873", "23329"]
 # (zoom od, zoom do, střed x od→do, střed y od→do) – jemný nájezd, u všech záběrů STEJNÝM směrem (klient 7. 12. 2026: bez odrazu)
-POHYB = [(1.00, 1.07, .48, .52, .52, .48)] * 4
+POHYB = [(1.05, 1.13, .494, .506, .515, .485)] * 4  # 8. 12. 2026: start už přiblížený (výřez nenarazí na okraj fotky = žádný zpětný posun), vše jedním směrem
 # mobil: vodorovný střed výřezu na výšku (podle hlavního objektu fotky)
 MOB_X = [.40, .45, .50, .40]
 mode = sys.argv[1] if len(sys.argv) > 1 else "pc"
@@ -32,6 +32,7 @@ def frame_of(i, tau):
     img = imgs[i]; ih, iw = img.shape[:2]
     z0, z1, x0, x1, y0, y1 = POHYB[i]
     p = tau / SEG
+    p = 0.5 - 0.5 * np.cos(np.pi * p)   # plynulý rozjezd a dojezd (ease in-out), prolnutí tak nemá skok rychlosti
     z = z0 + (z1 - z0) * p
     # základní výřez s poměrem stran výstupu
     if W / H > iw / ih: cw = iw; ch = iw * H / W

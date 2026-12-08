@@ -8,8 +8,8 @@
 <meta name="description" content="Rodinná firma z Českých Budějovic od roku 1995: zimní zahrady, zasklení teras, pergoly a stínění. 6500+ realizací. Cenu spočítáme na základě hrubých rozměrů a podkladů zdarma.">
 <meta name="kr:cilova-url" content="https://karasek.cz/">
 <script src="seo.js?v=20261207pr" defer></script>
-<link rel="preload" as="image" href="../assets/video/hero-pc-poster.jpg?v=20261207a" media="(min-width: 821px)" fetchpriority="high">
-<link rel="preload" as="image" href="../assets/video/hero-mobil-poster.jpg?v=20261207a" media="(max-width: 820px)" fetchpriority="high">
+<link rel="preload" as="image" href="../assets/video/hero-pc-poster.jpg?v=20261208a" media="(min-width: 821px)" fetchpriority="high">
+<link rel="preload" as="image" href="../assets/video/hero-mobil-poster.jpg?v=20261208a" media="(max-width: 820px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;subset=latin-ext&amp;display=swap" rel="stylesheet">
@@ -516,7 +516,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 
 <main id="obsah">
 <div class="hero">
-  <picture><source media="(max-width: 820px)" srcset="../assets/video/hero-mobil-poster.jpg?v=20261207a" width="720" height="1280"><img width="1920" height="1080" decoding="async" fetchpriority="high" class="poster" id="poster" src="../assets/video/hero-pc-poster.jpg?v=20261207a" alt=""></picture>
+  <picture><source media="(max-width: 820px)" srcset="../assets/video/hero-mobil-poster.jpg?v=20261208a" width="720" height="1280"><img width="1920" height="1080" decoding="async" fetchpriority="high" class="poster" id="poster" src="../assets/video/hero-pc-poster.jpg?v=20261208a" alt=""></picture>
   <video id="hv" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="pf" id="pf" aria-hidden="true"><img alt="" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img alt="" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
   <div class="shade"></div>
@@ -705,11 +705,11 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   // --- hero video ---
   let hoverAt = 0, hoverOff = 0;
   const v = $("#hv"), poster = $("#poster"), prog = $("#prog");
-  const pst = mobile ? "../assets/video/hero-mobil-poster.jpg?v=20261207a" : "../assets/video/hero-pc-poster.jpg?v=20261207a";
+  const pst = mobile ? "../assets/video/hero-mobil-poster.jpg?v=20261208a" : "../assets/video/hero-pc-poster.jpg?v=20261208a";
   poster.src = pst; v.poster = pst;
   // TOP-CR U2 (28. 11. 2026): mobil video nestahuje sám (2,3 MB) – plakát + „Přehrát video“; slova se točí podle hodin, po spuštění podle videa
   let vidOn = false;
-  const startVid = () => { if (!vidOn) { vidOn = true; v.preload = "auto"; v.src = mobile ? "../assets/video/hero-mobil.mp4?v=20261207a" : "../assets/video/hero-pc.mp4?v=20261207a"; } return v.play().catch(() => {}); };
+  const startVid = () => { if (!vidOn) { vidOn = true; v.preload = "auto"; v.src = mobile ? "../assets/video/hero-mobil.mp4?v=20261208a" : "../assets/video/hero-pc.mp4?v=20261208a"; } return v.play().catch(() => {}); };
   if (!reduce) {
     if (!mobile) startVid();
     const T0 = performance.now(), LOOP = 16; // 4 slova × 4 s = délka smyčky videa
