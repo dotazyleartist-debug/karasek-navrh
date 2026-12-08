@@ -280,25 +280,12 @@ section{padding:var(--sek-y,96px) 0} /* D3 4. 12.: 112 -> 96 px (mobil 64) */
 .sroom .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
 @media (prefers-reduced-motion:reduce){ .tl .n,.tl li::after,.sroom{transition:none!important} }
 
-/* recenze */
-.rv{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:start}
-.vid{position:relative;border-radius:var(--r-card);overflow:hidden;aspect-ratio:9/16;background:#222}
-.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.vid .play{left:50%;transform:translateX(-50%);bottom:22px;white-space:nowrap}
+/* recenze: sdílená sekce .rvs ve vzhled.css + web.js (KRrecenze) */
 .kf-v{margin:14px 0 12px;max-width:480px}
 .kf-v .vb{position:relative;aspect-ratio:16/9;border-radius:var(--r-card);overflow:hidden;background:#222}
 .kf-v img,.kf-v iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .kf-v figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
 .kf-v .play{top:14px;bottom:auto;left:14px} /* nahoře: dole má náhled YouTube vlastní titulek */
-.score{display:flex;gap:16px;margin-bottom:28px;flex-wrap:wrap}
-.score div{background:#fff;border-radius:var(--r-card);padding:20px 26px;box-shadow:0 0 0 1px var(--line);flex:1;min-width:220px}
-.score b{display:flex;align-items:center;gap:8px;font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1}
-.score b svg{width:30px;height:30px}
-.score span{display:block;margin-top:8px;color:var(--muted);font-size:16px}
-.quotes{display:grid;gap:16px}
-.q{background:#fff;border-radius:var(--r-card);padding:26px 30px;box-shadow:0 0 0 1px var(--line);margin:0;display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:end}
-.q p{font-size:19px;line-height:1.5;font-weight:500}
-.q cite{font-style:normal;color:var(--muted);font-size:15px;white-space:nowrap}
 
 /* další oblasti */
 .others{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
@@ -436,12 +423,6 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   .sroom .tx>p{font-size:16px}
   .sroom dl{font-size:16px;gap:6px 16px}
   .sroom .btns .btn{flex:1 1 100%;padding:14px 16px;font-size:16px}
-  .rv{grid-template-columns:1fr;gap:28px}
-  .vid{max-width:300px;width:100%;margin:0 auto}
-  .score div{min-width:0;padding:16px 18px}
-  .score b{font-size:34px}
-  .q{grid-template-columns:1fr;padding:22px 20px}
-  .q p{font-size:17px}
   .others{grid-template-columns:1fr;gap:16px}
   .oc{display:grid;grid-template-columns:120px 1fr}
   .oc img{height:100%;aspect-ratio:auto;min-height:112px}
@@ -500,7 +481,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   .var .go .btn{flex:1}
 }
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261207pr3">
+<link rel="stylesheet" href="vzhled.css?v=20261208rv">
 </head>
 <body data-page="kategorie" data-o="zahrada" data-oblast="zahrada">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -634,28 +615,8 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   </div>
 </section>
 
-<!-- recenze -->
-<section id="recenze">
-  <div class="wrap">
-    <div class="head">
-      <h2>Co říkají zákazníci</h2>
-      <p>Citace jsou doslova z recenzí.</p>
-    </div>
-    <div class="rv">
-      <div class="vid" data-yt="puPVwrDFp3w">
-        <img loading="lazy" width="404" height="720" decoding="async" src="../assets/video/video-recenze-zakaznice.jpg" alt="Zákaznice vypráví o své zimní zahradě">
-        <button type="button" class="play"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>Pustit video recenzi</button>
-      </div>
-      <div>
-        <div class="score">
-          <div><b>4,9 <svg aria-hidden="true"><use href="#i-star"/></svg></b><span>Google, ze 110 recenzí</span></div>
-          <div><b>98,9 %</b><span>Firmy.cz, z 38 hodnocení</span></div>
-        </div>
-        <div class="quotes" id="quotes"></div>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- recenze: sdílená sekce, vykreslí web.js (KRrecenze) -->
+<section id="recenze" class="soft rvs" data-rvs></section>
 
 <!-- další oblasti -->
 <section id="dalsi" class="soft">
@@ -691,7 +652,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 </main>
 
 <footer id="kontakt"></footer>
-<script src="web.js?v=20261208d"></script>
+<script src="web.js?v=20261208rv"></script>
 
 <div class="mbar">
   <a class="call" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
@@ -892,7 +853,7 @@ const CITACE = {
   render();
 
   // recenze
-  $("#quotes").innerHTML = O.recenze.map(j => `<blockquote class="q"><p>${CITACE[j]}</p><cite>${j}</cite></blockquote>`).join("");
+  window.KRrecenze($("#recenze"), O.recenze);
 
   // další oblasti
   $("#others").innerHTML = KEYS.filter(k => k !== o).map(k => `<a class="oc" href="kategorie.html?oblast=${k}" style="--k:var(--${k})"><img decoding="async" src="../assets/foto/${OBL[k].foto}.jpg" srcset="${KR.srcset(OBL[k].foto)}" sizes="(max-width: 820px) 31vw, 430px" alt="" loading="lazy"><div><h3>${OBL[k].nazev}${sip}</h3><p>${OBL[k].kratce}</p></div></a>`).join("");

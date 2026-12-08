@@ -795,3 +795,66 @@ a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{
   addEventListener("load", () => setTimeout(() => { if (!inter) vse(); }, 4000));
   addEventListener("beforeprint", vse);
 })();
+
+/* Sdílená sekce „Co říkají zákazníci“ (vzhled: .rvs ve vzhled.css). Úvod má markup ručně, kategorie a produkt ji dostanou z
+   window.KRrecenze(sekce, [jména, která mají být první]). Citace jsou doslova z recenzí, souhrn 4,9 / 98,9 % ze stejných zdrojů jako úvod. */
+(() => {
+  const CIT = {
+    "Jakub Vaníček": "Poptávka, zaměření, montáž… vše proběhlo bez problémů. … Firmu bych zvolil znovu.",
+    "Tetřevová": "Ve sjednaný den přijeli pánové na montáž a za jeden den byla zimní zahrada hotová.",
+    "Weidlichová": "Přestože jsme si vybrali výrobce, který sídlí 265 km od našeho domova, rozhodně toho nelitujeme.",
+    "Pajdla": "Ochotní řemeslníci, vše vysvětlili ukázali, na místě bez problémů sestavili. Zimní zahrada je moc pěkná.",
+    "Poláková": "Zasklívali nám pergolu a vše dopadlo skvěle.",
+    "Loška": "Vše dle dohody. Vysoká kvalita zasklení i práce."
+  };
+  const GM = "https://www.google.com/maps/search/?api=1&query=Kar%C3%A1sek+s.r.o.+Nemanick%C3%A1+5+%C4%8Cesk%C3%A9+Bud%C4%9Bjovice";
+  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff9a1f" d="M12 2l3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.6 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z"/></svg>';
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function tecky(sek) {
+    const qs = sek.querySelector(".quotes"), qn = sek.querySelector(".qnav");
+    if (!qs || !qn || qs.dataset.tecky) return;
+    qs.dataset.tecky = "1";
+    const items = [...qs.querySelectorAll(".q")], dots = qn.querySelector(".dots");
+    dots.innerHTML = items.map(() => "<i></i>").join("");
+    const upd = () => {
+      const max = qs.scrollWidth - qs.clientWidth, step = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 1;
+      const i = qs.scrollLeft >= max - 2 ? items.length - 1 : Math.min(items.length - 1, Math.round(qs.scrollLeft / step));
+      qn.querySelector(".cnt").textContent = `${i + 1} / ${items.length}`;
+      [...dots.children].forEach((d, j) => d.classList.toggle("on", j === i));
+    };
+    qs.addEventListener("scroll", upd, { passive: true }); upd();
+  }
+
+  window.KRrecenze = (sek, prvni = []) => {
+    if (!sek) return;
+    const jm = [...new Set([...prvni.filter(j => CIT[j]), ...Object.keys(CIT)])];
+    sek.classList.add("rvs"); sek.classList.add("soft");
+    sek.innerHTML = `<div class="wrap">
+    <div class="head"><h2>Co říkají zákazníci</h2><p>Citace jsou doslova z recenzí. <a class="lnk" href="recenze.html">Všechny recenze</a></p></div>
+    <div class="sum">
+      <div class="sum-i"><b>4,9</b><span><span class="stars" role="img" aria-label="Hodnocení 4,9 z 5">${STAR.repeat(5)}</span>Google, ze 110 recenzí</span></div>
+      <div class="sum-i"><b>98,9 %</b><span>Firmy.cz, z 38 hodnocení</span></div>
+      <a class="sum-a" href="${GM}" target="_blank" rel="noopener">Všechny recenze na Google</a>
+    </div>
+    <div class="rv">
+      <div class="vid" data-yt="puPVwrDFp3w">
+        <img loading="lazy" width="404" height="720" decoding="async" src="../assets/video/video-recenze-zakaznice.jpg" alt="Zákaznice vypráví o své zimní zahradě">
+        <button type="button" class="play"><i><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="#fff" d="M2 1l9 5-9 5z"/></svg></i>Pustit video recenzi</button>
+      </div>
+      <div>
+        <div class="quotes" role="region" aria-label="Citace z recenzí" tabindex="0">${jm.map(j => `<blockquote class="q"><p>„${esc(CIT[j])}“</p><div class="qa"><i aria-hidden="true">${esc(j[0])}</i><cite>${esc(j)}</cite></div></blockquote>`).join("")}</div>
+        <div class="qnav" aria-hidden="true"><span class="dots"></span><span class="cnt">1 / ${jm.length}</span></div>
+      </div>
+    </div></div>`;
+    sek.querySelector(".play").addEventListener("click", e => {
+      const box = e.currentTarget.closest(".vid"), f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
+      f.title = "Video recenze zákaznice"; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
+      box.innerHTML = ""; box.appendChild(f); f.focus();
+    });
+    tecky(sek);
+  };
+  const start = () => document.querySelectorAll(".rvs:not([data-rvs])").forEach(tecky);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
