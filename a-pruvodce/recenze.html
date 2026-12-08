@@ -217,6 +217,7 @@ section.sec{padding:96px 0}
 
 <script src="recenze-data.js?v=20261130u"></script>
 <script src="realizace-data.js?v=20261204hod2"></script>
+<script>window.KRrecenzeData=Array.isArray(window.KRrecenze)?window.KRrecenze:[]</script>
 <script src="web.js?v=20261208fw"></script>
 <script>
 (() => {
@@ -227,7 +228,7 @@ section.sec{padding:96px 0}
     window.KRkarta ? KRkarta(s) :
     `<article class="card rk"><a href="stavba.html?id=${s.id}"><img decoding="async" src="../assets/foto/${s.id}.jpg" alt="${esc(KR.nazev(s)[0])}" width="944" height="708"></a><h3><a href="stavba.html?id=${s.id}">${esc(KR.nazev(s)[0])}</a></h3></article>`).join("");
   /* Všechny recenze ze starého webu (recenze-data.js): 9 na začátek, dlouhé texty zkrácené s „Číst celou“ */
-  const R = (window.KRrecenze || []).map((r, i) => [...r, i]).filter((r, i, A) => A.findIndex(x => x[2].trim() === r[2].trim()) === i), G = document.getElementById("rvG"), V = document.getElementById("rvV"); let n = 0;
+  const R = (window.KRrecenzeData || []).map((r, i) => [...r, i]).filter((r, i, A) => A.findIndex(x => x[2].trim() === r[2].trim()) === i), G = document.getElementById("rvG"), V = document.getElementById("rvV"); let n = 0;
   const dalsi = () => {
     /* od indexu 69 je v 1. poli nadpis ze starého webu, ne jméno: titulek karty, bez podpisu (O-OBS-2 čeká na Marka) */
     R.slice(n, n + 9).sort((a, b) => Math.min(a[2].trim().length, 380) - Math.min(b[2].trim().length, 380)).forEach(([jm, , tx, zdroj, , i]) => { const nadpis = i >= 69;
