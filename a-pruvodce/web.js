@@ -143,7 +143,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
 .ft .soc a.s-yt{background:#f00;box-shadow:none}
 .ft .soc a:hover{filter:brightness(1.12);transform:translateY(-2px)}
 .ft .soc svg{width:20px;height:20px}
-.ft .low{margin-top:28px;padding-top:20px;border-top:1px solid #2c353c;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:#b7c0c6}
+.ft .low{margin-top:40px;padding-top:24px;border-top:1px solid #2c353c;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:#b7c0c6}
 .ft .low nav{display:flex;gap:24px;flex-wrap:wrap}
 .ft .grp{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 28px}
 .ft .grp h4{margin:0 0 16px;font-size:17px;font-weight:700;line-height:1.3;padding-bottom:12px;border-bottom:2px solid var(--kc,#4a545c)}
@@ -151,18 +151,18 @@ body:has(.hd-menu.open) .bn{display:none!important}
 .ft .grp h4 a:hover{text-decoration:underline}
 .ft .grp ul{gap:9px}
 .ft .grp li a{color:#d3d9dd;line-height:1.35}
-.ft .fb{display:grid;grid-template-columns:auto 1fr auto;gap:20px 40px;align-items:center;margin-top:36px;padding:20px 24px;border-radius:16px;background:rgba(255,255,255,.06)}
+.ft .fb{display:grid;grid-template-columns:1fr auto auto;gap:20px 32px;align-items:center;margin-top:40px;padding:20px 24px;border-radius:16px;background:rgba(255,255,255,.06)}
 .ft .fb .os{margin:0;padding:0;border:0}
 .ft .fb .soc{margin:0}
-.ft .rt{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.ft .rc{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:12px;background:#fff;color:#14202b}
+.ft .rt{display:flex;gap:14px;flex-wrap:wrap}
+.ft .rc{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:#fff}
 .ft .rc .rv{display:grid;line-height:1.1}
-.ft .rc b{font-size:22px;color:#14202b;letter-spacing:-.01em}
+.ft .rc b{font-size:22px;color:#fff;letter-spacing:-.01em}
 .ft .rc .st{color:#f5a300;font-size:13px;letter-spacing:1px}
-.ft .rc .rs{font-size:13px;line-height:1.3;color:#44505c}
+.ft .rc .rs{font-size:13px;line-height:1.3;color:#b7c0c6}
 .ft .rc .rs em{display:block;font-style:normal}
-.ft .rc .fz{font:800 19px/1 var(--f);color:#14202b;letter-spacing:-.02em}
-.ft .rc .fz i{font-style:normal;color:#d22630}
+.ft .rc .fz{font:800 19px/1 var(--f);color:#fff;letter-spacing:-.02em}
+.ft .rc .fz i{font-style:normal;color:#ff5a64}
 .ft .fl{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16)}
 .ft .fl a{font-weight:600;text-decoration:none}
 .ft .fl a:hover{text-decoration:underline}
@@ -172,7 +172,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
 .slib li{display:flex;align-items:center;gap:10px}
 .slib svg{flex:none;width:22px;height:22px;color:var(--modra,#1a6fe0)}
 .slib-pas{background:var(--modra-50,#eef7fc);padding:22px 0;margin-top:40px}
-.ft .slib{display:flex;gap:10px 36px;justify-content:flex-start;color:#fff;padding-bottom:32px;margin-bottom:40px;border-bottom:1px solid rgba(255,255,255,.16)}
+.ft .slib{display:flex;gap:10px 36px;justify-content:flex-start;color:#d3d9dd;font-weight:600;font-size:16px;padding-bottom:32px;margin-bottom:40px;border-bottom:1px solid rgba(255,255,255,.16)}
 .ft .slib svg{color:#8fc7ee}
 @media (max-width:820px){ .slib{display:grid;grid-template-columns:1fr;gap:10px;font-size:16px;justify-content:start} .slib svg{width:20px;height:20px} .slib-pas{padding:20px 0;margin-top:28px} .ft .slib{display:grid;padding-bottom:24px;margin-bottom:28px} }
 @media (max-width:1359px){ .hd-tel span{display:none} .hd-tel{padding-left:16px} }
@@ -240,7 +240,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
   .ft{padding:44px 0 28px}
   .ft .cols{grid-template-columns:1fr;gap:36px}
   .ft .grp{grid-template-columns:1fr 1fr;gap:26px 18px}
-  .ft .grp h4{font-size:16px;min-height:2.7em;display:flex;align-items:flex-end;margin-bottom:12px}
+  .ft .grp h4{font-size:16px;min-height:calc(2.6em + 12px);display:flex;align-items:flex-end;margin-bottom:12px}
   .ft .grp ul{gap:2px}
   .ft .grp li a{font-size:15px;display:block;padding:7px 0;margin:0}
   .ft .cols>div:first-child{display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:center}
@@ -248,7 +248,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
   .ft .cols>div:first-child>p{font-size:15px;line-height:1.5}
   .ft .fl{gap:2px 22px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16)}
   .ft .fl a{padding:8px 0;margin:0}
-  .ft .fb{padding:16px;gap:16px;margin-top:26px}
+  .ft .fb{padding:16px;gap:16px;margin-top:32px}
   .ft .rt{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .ft .rc{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 12px;min-width:0}
   .ft .rc .rv{white-space:nowrap}
@@ -257,7 +257,8 @@ body:has(.hd-menu.open) .bn{display:none!important}
   .ft .rc .fz{font-size:17px}
   .ft .rc b{font-size:17px}
   .ft .rc .rl svg{width:18px;height:18px}
-  .ft .slib{grid-template-columns:1fr 1fr;gap:10px 14px;font-size:15px;padding-bottom:18px;margin-bottom:24px}
+  .ft .slib{grid-template-columns:1fr;gap:8px;font-size:15px;padding-bottom:18px;margin-bottom:24px}
+  .ft .slib li{white-space:nowrap}
   .ft .low{margin-top:32px;font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){ .mt,.hd-sl::after,.hm-ab::after{transition:none} }`;
@@ -356,16 +357,16 @@ body:has(.hd-menu.open) .bn{display:none!important}
     const li = (h, n, ex = "") => `<li><a href="${h}"${ex}>${n}</a></li>`;
     const fa = (h, n, ex = "") => `<a href="${h}"${ex}>${n}</a>`;
     ft.innerHTML = `<div class="wrap">${slibHtml()}<nav class="cols" aria-label="Mapa webu">
-  <div><img src="../assets/logo-bila.svg?v=20261126" alt="Karásek" width="144" height="72" loading="lazy" decoding="async"><p>Karásek s.r.o.<br><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a><br>Showroom Po–Pá 8–16<br><a href="tel:+420777727328">+420&nbsp;777&nbsp;727&nbsp;328</a><br>IČO 25164589</p>
+  <div><img src="../assets/logo-bila.svg?v=20261126" alt="Karásek" width="144" height="72" loading="lazy" decoding="async"><p>Karásek s.r.o.<br><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a><br>Showroom Po–Pá 8–16<br>Infolinka a showroom: <a href="tel:+420777727328">+420&nbsp;777&nbsp;727&nbsp;328</a><br>IČO 25164589</p>
   </div>
   <div class="fs"><div class="grp">${SL.map(([k, n]) => `<div style="--kc:var(--kat-${k})"><h4><a href="kategorie.html?oblast=${k}">${n}</a></h4><ul>${subL(k)}</ul></div>`).join("")}</div>
     <div class="fl">${fa("realizace.html", "Hotové stavby")}${fa(P.recenze, "Recenze")}${fa(P.videa, "Videa")}${fa("radce.html", "Jak vybrat")}${fa(P.postup, "Jak to probíhá")}${fa(P.showroom, "Showroom")}${fa(P.onas, "O nás")}${fa("https://karasek.cz/blog/", "Blog", ' target="_blank" rel="noopener"')}${fa("ke-stazeni.html", "Ke stažení")}${fa(P.kontakt, "Kontakt")}</div></div>
 </nav>
   <div class="fb">  <div class="os"><img src="../assets/lide/sauer.jpg" alt="" width="52" height="52" loading="lazy" decoding="async"><p><b>Ing. Nick Sauer</b>obchodně-technický specialista<br><a href="tel:+420777141490">+420&nbsp;777&nbsp;141&nbsp;490</a><br><a href="mailto:sauer@karasek.cz">sauer@karasek.cz</a></p></div>
-  <div class="rt" aria-label="Hodnocení zákazníků"><div class="rc"><span class="rl"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="#4285F4" d="M23 12.27c0-.8-.07-1.56-.2-2.27H12v4.3h6.17a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.17-2 3.43-4.95 3.43-8.43z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1.03 7.57-2.8l-3.7-2.9c-1.03.7-2.35 1.1-3.87 1.1-2.97 0-5.5-2-6.4-4.7H1.77v2.97A11.4 11.4 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.6 14.7a6.9 6.9 0 0 1 0-4.4V7.33H1.77a11.4 11.4 0 0 0 0 10.34z"/><path fill="#EA4335" d="M12 4.75c1.68 0 3.18.58 4.37 1.7l3.28-3.28A11.4 11.4 0 0 0 1.77 7.33L5.6 10.3C6.5 7.6 9.03 4.75 12 4.75z"/></svg></span><span class="rv"><b>4,9</b><span class="st" aria-hidden="true">★★★★★</span></span><span class="rs">Google <em>110 recenzí</em></span></div><div class="rc"><span class="rl fz">Firmy<i>.cz</i></span><span class="rv"><b>98,9 %</b></span><span class="rs">spokojených <em>38 hodnocení</em></span></div></div>
+  <div class="rt" aria-label="Hodnocení zákazníků"><div class="rc"><span class="rl"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="#4285F4" d="M23 12.27c0-.8-.07-1.56-.2-2.27H12v4.3h6.17a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.17-2 3.43-4.95 3.43-8.43z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1.03 7.57-2.8l-3.7-2.9c-1.03.7-2.35 1.1-3.87 1.1-2.97 0-5.5-2-6.4-4.7H1.77v2.97A11.4 11.4 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.6 14.7a6.9 6.9 0 0 1 0-4.4V7.33H1.77a11.4 11.4 0 0 0 0 10.34z"/><path fill="#EA4335" d="M12 4.75c1.68 0 3.18.58 4.37 1.7l3.28-3.28A11.4 11.4 0 0 0 1.77 7.33L5.6 10.3C6.5 7.6 9.03 4.75 12 4.75z"/></svg></span><span class="rv"><b>4,9</b><span class="st" aria-hidden="true">★★★★★</span></span><span class="rs">Google <em>ze 110 recenzí</em></span></div><div class="rc"><span class="rl fz">Firmy<i>.cz</i></span><span class="rv"><b>98,9 %</b></span><span class="rs">pozitivních <em>z 38 hodnocení</em></span></div></div>
   <div class="soc" aria-label="Karásek na sítích"><a href="https://www.facebook.com/karaseksro" target="_blank" rel="noopener" class="s-fb" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.5L17 11h-3V9a.5.5 0 0 1 .5-.5z"/></svg></a><a href="https://www.instagram.com/karasekcz" target="_blank" rel="noopener" class="s-ig" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6" fill="#fff"/></svg></a><a href="https://www.youtube.com/user/Karaseksro" target="_blank" rel="noopener" class="s-yt" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.2 9.6v4.8l4-2.4z" fill="#fff"/></svg></a></div>
   </div>
-<div class="low"><span>© Karásek s.r.o. · <a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a> · IČO 25164589</span><nav aria-label="Právní informace">${fa("ochrana-osobnich-udaju.html", "Ochrana osobních údajů")}${fa("cookies.html", "Cookies")}</nav></div></div>`;
+<div class="low"><span>© 2026 Karásek s.r.o.</span><nav aria-label="Právní informace">${fa("ochrana-osobnich-udaju.html", "Ochrana osobních údajů")}${fa("cookies.html", "Cookies")}</nav></div></div>`;
   }
 
   /* ---------- Poptávkový panel + karta realizace (Mark 2026-11-20: „hned form modul“, „prodávat, co jsme dělali“) ----------

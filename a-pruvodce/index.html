@@ -689,7 +689,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 <div class="lbbg" id="lbbg" hidden></div>
 
 <footer id="kontakt"></footer>
-<script src="web.js?v=20261208fv"></script>
+<script src="web.js?v=20261208fw"></script>
 
 <div class="mbar">
   <a class="call" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
@@ -753,14 +753,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
     };
     requestAnimationFrame(tick);
   }
-  // klient 8. 12. 2026 (Viktor, č. 73): při najetí myší na úvod se video i střídání slov zastaví, po odjetí pokračuje (jen s myší, ne na dotykovém)
-  if (window.matchMedia && matchMedia("(hover: hover)").matches) {
-    const hero = document.querySelector(".hero");
-    if (hero) {
-      hero.addEventListener("mouseenter", () => { if (!hoverAt) { hoverAt = performance.now(); try { v.pause(); } catch (e) {} } });
-      hero.addEventListener("mouseleave", () => { if (hoverAt) { hoverOff += performance.now() - hoverAt; hoverAt = 0; try { v.play().catch(function () {}); } catch (e) {} } });
-    }
-  }
+  // 8. 12. 2026 (Mark): zastavení videa při najetí myší zrušeno (klient chtěl v č. 73, majitel to nechce)
 
   // --- data realizací: sdílená se stránkou výsledků (realizace-data.js) ---
   /* hodnocení 4. 12. (bod 5): 12 ručně vybraných staveb s nejlepšími fotkami první, ostatní v původním pořadí */
