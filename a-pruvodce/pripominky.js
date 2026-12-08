@@ -10,7 +10,7 @@
   var CFG = {
     api: "https://script.google.com/macros/s/AKfycbw3NcRRKRpVHUs3v_VdGVikEipfzWhBU98VKBqE0mPO9jiULmBUIemxmjDMvOuNzoe48Q/exec", // URL webové aplikace Apps Script (…/exec); prázdné = ukázkový režim
     snimekLib: "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
-    verze: "20261201h"
+    verze: "20261208a"
   };
   /* jen pro místní test: napodobený Apps Script na 127.0.0.1 (na Pages se nikdy nepoužije) */
   try { var apiTest = localStorage.getItem("kr-pripominky-api"); if (apiTest && /^http:\/\/127\.0\.0\.1:\d+\//.test(apiTest) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) CFG.api = apiTest; } catch (e) {}
@@ -539,7 +539,17 @@
   var dok = el("div", { class: "krp-dok", "data-pripom": "" });
   var fab = el("button", { type: "button", class: "krp-fab", "data-pripom": "" }, IK.pero + "<span>Napsat připomínku</span>");
   var fab2 = el("button", { type: "button", class: "krp-fab2", "data-pripom": "", "aria-haspopup": "dialog", "aria-expanded": "false" });
-  dok.appendChild(fab); dok.appendChild(fab2);
+  var fab3 = el("button", { type: "button", class: "krp-fab2 krp-skryt", "data-pripom": "", "aria-pressed": "false" });
+  function skryti(on, uloz) {
+    document.documentElement.classList.toggle("krp-skryto", on);
+    fab3.setAttribute("aria-pressed", on ? "true" : "false");
+    fab3.innerHTML = '<span class="krp-dl">' + (on ? "Ukázat značky" : "Skrýt značky") + '</span><span class="krp-kr">' + (on ? "Ukázat" : "Skrýt") + "</span>";
+    if (uloz) { try { localStorage.setItem("kr-pripominky-skryto", on ? "1" : "0"); } catch (e) {} }
+  }
+  fab3.addEventListener("click", function () { skryti(!document.documentElement.classList.contains("krp-skryto"), true); });
+  var skrytoUlozeno = false; try { skrytoUlozeno = localStorage.getItem("kr-pripominky-skryto") === "1"; } catch (e) {}
+  skryti(skrytoUlozeno, false);
+  dok.appendChild(fab); dok.appendChild(fab2); dok.appendChild(fab3);
   var vrstva = el("div", { class: "krp-vrstva", "data-pripom": "", hidden: "" });
   var panel = el("aside", { class: "krp-panel", "data-pripom": "", role: "dialog", "aria-modal": "false", "aria-labelledby": "krp-titulek", hidden: "" });
   panel.innerHTML =

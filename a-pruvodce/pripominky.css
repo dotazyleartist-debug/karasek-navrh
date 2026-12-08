@@ -181,3 +181,5 @@ body:has(.krp-panel:not([hidden])) .krp-fab,body:has(.krp-dlg:not([hidden])) .kr
 }
 
 @media print{.krp-fab,.krp-panel,.krp-dlg,.krp-lista,.krp-vrstva,.krp-chytac,.krp-toast{display:none!important}}
+
+html.krp-skryto .krp-vrstva{display:none!important}
