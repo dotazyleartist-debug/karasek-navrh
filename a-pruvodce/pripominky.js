@@ -10,7 +10,7 @@
   var CFG = {
     api: "https://script.google.com/macros/s/AKfycbw3NcRRKRpVHUs3v_VdGVikEipfzWhBU98VKBqE0mPO9jiULmBUIemxmjDMvOuNzoe48Q/exec", // URL webové aplikace Apps Script (…/exec); prázdné = ukázkový režim
     snimekLib: "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
-    verze: "20261208d"
+    verze: "20261208e"
   };
   /* jen pro místní test: napodobený Apps Script na 127.0.0.1 (na Pages se nikdy nepoužije) */
   try { var apiTest = localStorage.getItem("kr-pripominky-api"); if (apiTest && /^http:\/\/127\.0\.0\.1:\d+\//.test(apiTest) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) CFG.api = apiTest; } catch (e) {}
