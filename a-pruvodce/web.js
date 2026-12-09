@@ -264,21 +264,21 @@ body:has(.hd-menu.open) .bn{display:none!important}
 
 
 /* bod 6 (9. 12.): hlavička na dva řádky, jen PC (od 1101 px, níž je mobilní menu). Nahoře tenký řádek s kontakty a poptávkou,
-   pod ním logo a menu. Po scrollu > 80 px jeden kompaktní řádek (80 px, logo 62 px). Výšku drží .hd (136 px), .hd-in je fixed,
+   pod ním logo a menu. Při scrollu se hlavička NEMĚNÍ (Mark 9. 12.: jen se přilepí nahoru). Výšku drží .hd (144 px), .hd-in je fixed,
    takže obsah při změně nikdy neskáče. Pod 1101 px beze změny. */
 .hd-top{display:none}
 .hd-konf[hidden]{display:none!important}
 @media (min-width:1101px){
-  .hd{position:relative;height:136px;background:transparent;border-bottom:0}
+  .hd{position:relative;height:144px;background:transparent;border-bottom:0}
   .hd-in{position:fixed;top:0;left:0;right:0;z-index:60;background:#fff;border-bottom:1px solid var(--line)}
-  .hd-top{display:block;height:44px;overflow:hidden;background:var(--modra-50);border-bottom:1px solid var(--line);transition:height .25s ease,visibility 0s}
-  .hd .hd-tw{display:flex;align-items:center;justify-content:space-between;gap:24px;height:44px;font-size:16px}
+  .hd-top{display:block;height:52px;overflow:hidden;background:var(--modra-50);border-bottom:1px solid var(--line);transition:height .25s ease,visibility 0s}
+  .hd .hd-tw{display:flex;align-items:center;justify-content:space-between;gap:24px;height:52px;font-size:16px}
   .hd-tl{color:var(--muted);font-weight:600;white-space:nowrap}
   .hd-tr{display:flex;align-items:center;gap:28px}
   .hd-tr a:not(.btn){display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
   .hd-tr a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--modra);text-decoration-thickness:2px;text-underline-offset:5px}
   .hd-tr svg{width:18px;height:18px;flex:none}
-  .hd .hd-tr .btn{min-height:34px!important;height:34px;padding:0 16px!important;border-radius:var(--r-btn,8px)!important;font-size:16px!important;line-height:1!important;margin:0!important;display:inline-flex;align-items:center}
+  .hd .hd-tr .btn{min-height:42px!important;height:42px;padding:0 22px!important;font-weight:700;border-radius:var(--r-btn,8px)!important;font-size:16px!important;line-height:1!important;margin:0!important;display:inline-flex;align-items:center}
   .hd-in>.wrap{height:92px;transition:height .25s ease}
   .hd-logo img{height:72px;transition:height .25s ease}
   .hd:not(.hd-s) .hd-tel,.hd:not(.hd-s) .hd-in>.wrap>.btn-red{display:none}
@@ -367,8 +367,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
   <p class="hm-adr">Showroom: <a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a> · Po–Pá 8–16</p>
 </div></div>`;
     /* kompaktní stav po scrollu (hystereze 40/80 px, aby hlavička neblikala) */
-    const hdS = () => { const y = scrollY, on = hd.classList.contains("hd-s"); if (!on && y > 80) hd.classList.add("hd-s"); else if (on && y < 40) hd.classList.remove("hd-s"); };
-    addEventListener("scroll", hdS, { passive: true }); hdS();
+    /* zrušeno 9. 12. (Mark): hlavička se při scrollu nemění, třída hd-s se nepřidává */
     const sl = hd.querySelector(".hd-sl"), mega = hd.querySelector(".hd-mega");
     let t;
     const setM = on => { clearTimeout(t); mega.classList.toggle("open", on); sl.setAttribute("aria-expanded", String(on)); };

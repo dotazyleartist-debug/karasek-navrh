@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NÁVRH kontakt-m1 · Kontakt a otevírací doba showroomu | Karásek</title>
+<meta name="description" content="Infolinka +420 777 727 328, showroom Nemanická 437/5, České Budějovice, Po–Pá 8–16. Tým, fakturační údaje, obchodní podmínky a reklamace.">
+<meta name="kr:cilova-url" content="https://karasek.cz/kontakty/">
+<script src="seo.js?v=20261128d" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;subset=latin-ext&amp;display=swap" rel="stylesheet">
+<style>
+/* Kontakt (dávka D, 30. 11. 2026): vlevo číslo a poptávka, vpravo showroom; pak formulář, mapa až po kliknutí, lidé, fakturační údaje. */
+:root{--ink:#0f1418;--muted:#4a545c;--bg:#fff;--soft:#f4f6f7;--line:#dde2e5;--red:#D22630;--red-h:#b51f28;--r-card:16px;--r-btn:12px;--pad:32px;--max:1320px;--f:"Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;font-family:var(--f);font-weight:500;font-size:18px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:700;line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:calc(var(--max) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+:focus-visible{outline:3px solid var(--modra,#0869eb);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r-btn);z-index:99}
+.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;font:700 17px/1.2 var(--f);border:0;border-radius:var(--r-btn);padding:0 24px;cursor:pointer;text-decoration:none;text-align:center;white-space:nowrap;transition:background .15s}
+.btn-red{background:var(--modra,#0869eb);color:#fff}
+.btn-red:hover{background:var(--modra-h,#075bcc)}
+.btn-line{background:#fff;color:var(--modra-h,#075bcc);box-shadow:inset 0 0 0 1.5px var(--modra,#0869eb)}
+.btn svg{width:20px;height:20px;flex:none}
+.lnk{display:inline-flex;align-items:center;min-height:48px;padding:0;background:none;border:0;font:700 17px/1.3 var(--f);color:var(--ink);text-decoration:underline;text-decoration-color:var(--modra,#0869eb);text-decoration-thickness:2px;text-underline-offset:6px;cursor:pointer}
+.crumbs{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center;font-size:16px;font-weight:600;color:var(--muted)}
+.crumbs a{display:inline-flex;align-items:center;min-height:48px;color:var(--ink);text-underline-offset:4px}
+section.sec{padding:96px 0}
+.sec h2{font-size:40px;line-height:1.12}
+/* vzor .phd a .dalsi: základ pro případ, že sdílený styl chybí; sdílený vzhled.css (načtený později) má při shodě přednost */
+.phd{padding:0 0 56px}
+.phd-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.phd h1{font-size:52px;line-height:1.08;letter-spacing:-.022em}
+.phd-lead{font-size:20px;line-height:1.55;color:var(--muted);margin-top:16px;max-width:60ch}
+.phd-a{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:24px}
+.phd-x{margin-top:12px;font-size:16px;line-height:1.5;font-weight:600;color:var(--muted)}
+.phd-v{margin:0;position:relative}
+.phd-v>img{width:100%;height:480px;object-fit:cover;border-radius:var(--r-card)}
+.dalsi{background:var(--modra-50,#ebf4ff);padding:64px 0}
+.dalsi-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
+.dalsi h2{font-size:40px;line-height:1.12}
+.dalsi-g>div:first-child p{margin-top:12px;max-width:60ch}
+.dalsi-a{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.dalsi-x{flex-basis:100%;font-size:16px;line-height:1.5;color:var(--muted);margin-top:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (max-width:1100px){
+  .phd-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+  .phd h1{font-size:40px}
+}
+@media (max-width:820px){
+  :root{--pad:16px}
+  html{scroll-padding-top:72px}
+  section.sec{padding:56px 0}
+  .sec h2{font-size:28px;line-height:1.18}
+  .btn{min-height:56px}
+  .phd{padding:0 0 40px}
+  .phd-g{grid-template-columns:minmax(0,1fr);gap:0}
+  .phd-v{order:-1;margin:0 -16px}
+  .phd-v>img{height:auto;aspect-ratio:16/10;max-height:42vh;border-radius:0}
+  .phd-t{padding-top:8px}
+  .phd h1{font-size:34px;line-height:1.12}
+  .phd-lead{font-size:18px;margin-top:12px}
+  .phd-a{flex-direction:column;align-items:stretch;margin-top:20px}
+  .phd-a .btn{width:100%}
+  .phd-a .lnk{justify-content:center}
+  .dalsi{padding:48px 0}
+  .dalsi-g{grid-template-columns:minmax(0,1fr);gap:24px}
+  .dalsi h2{font-size:28px;line-height:1.18}
+  .dalsi-a .btn{width:100%}
+}
+.tel-big{display:inline-flex;align-items:center;min-height:48px;margin-top:20px;font-size:36px;line-height:1.15;font-weight:800;letter-spacing:-.025em;text-decoration:none;white-space:nowrap}
+.tel-big:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px;text-decoration-color:var(--modra,#0869eb)}
+.tel-sub{display:block;margin-top:4px;font-size:16px;font-weight:600;color:var(--muted)}
+.k-m{display:none!important}
+.phd-a--k{margin-top:20px}
+/* karta showroomu vpravo */
+.phd-v.sc{height:auto;display:flex;flex-direction:column;background:#fff;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.phd-v.sc>img{height:260px;flex:none;object-position:50% 50%}
+.sc-t{padding:24px 28px 26px;display:grid;gap:6px}
+.sc-t b{font-size:22px;line-height:1.3;font-weight:700}
+.sc-t span{font-size:16px;line-height:1.5;color:var(--muted);font-weight:600}
+.sc-a{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:12px}
+.sc-a .btn{padding:0 28px}
+.sc-cap{display:block;margin-top:0;font-size:16px;color:var(--muted);font-weight:600;padding:8px 28px 0}
+/* formulář */
+.fm{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.fm h2{font-size:40px}
+.fm p.l{margin-top:12px;color:var(--muted);max-width:44ch}
+.box{background:#fff;border-radius:var(--r-card);padding:28px 28px 24px;box-shadow:0 0 0 1px var(--line),0 18px 40px rgba(15,20,24,.08)}
+.box h3{font-size:24px}
+.box .kf-lead{font-size:16px;margin:8px 0 18px;color:var(--muted)}
+.box .kf textarea{min-height:80px}
+/* mapa */
+.mp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.mp h2{font-size:40px;margin-bottom:24px}
+.dl{display:grid;grid-template-columns:130px minmax(0,1fr);margin:0;border-top:2px solid var(--ink)}
+.dl dt,.dl dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.dl dt{font-size:16px;font-weight:600;color:var(--muted)}
+.dl dd{font-weight:700}
+.dl .kde{display:flex;gap:10px;align-items:flex-start}
+.dl .kde svg{flex:none;width:22px;height:22px;margin-top:3px}
+.maps{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}
+.mapa{position:relative;aspect-ratio:16/10;border-radius:var(--r-card);overflow:hidden;background:var(--modra-50,#ebf4ff);box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;text-align:center;padding:24px}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapa b{display:block;font-size:22px;line-height:1.3;margin-bottom:6px}
+.mapa p{margin-bottom:18px;font-size:16px;font-weight:600;color:var(--muted)}
+/* lidé */
+.lh{margin-bottom:32px}
+.lh p{margin-top:8px;color:var(--muted)}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
+.team figure{margin:0}
+.team img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:var(--r-card);background:var(--soft)}
+.team b{display:block;margin-top:12px;font-size:18px;line-height:1.3}
+.team span{display:block;margin-top:2px;font-size:16px;line-height:1.45;color:var(--muted)}
+.team .pr{margin-top:10px;font-size:16px;line-height:1.5;color:var(--ink)}
+.team .pr a{font-weight:700;text-underline-offset:4px}
+/* firma */
+.firm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.firm h2{font-size:26px;margin-bottom:16px;padding-top:16px;border-top:2px solid var(--ink)}
+.firm .dl{border-top:0}
+.firm .dl dd,.firm .dl dt{font-size:17px}
+@media (max-width:1100px){
+  .team{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fm,.mp{gap:32px}
+}
+@media (max-width:820px){
+  .tel-big,.k-d{display:none!important}
+  .k-m{display:inline-flex!important}
+  .btn-pop{background:#fff;color:var(--modra-h,#075bcc);box-shadow:inset 0 0 0 1.5px var(--modra,#0869eb)}
+  .phd-a--k{margin-top:16px}
+  .phd-v.sc{display:block;background:none;box-shadow:none;margin-inline:-16px}
+  .phd-v.sc>img{height:auto;aspect-ratio:16/10;max-height:42vh;width:100%}
+  .sc-t,.sc-cap{display:none}
+  .fm,.mp{grid-template-columns:minmax(0,1fr);gap:24px}
+  .fm h2,.mp h2{font-size:28px}
+  .box{padding:20px 16px 18px}
+  .dl{grid-template-columns:110px minmax(0,1fr)}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+  .team li:last-child{grid-column:1/-1;max-width:calc(50% - 7px)}
+  .firm{grid-template-columns:minmax(0,1fr);gap:32px}
+}
+</style>
+<link rel="stylesheet" href="vzhled.css?v=20261201r">
+<style>
+/* návrh variant: pruh faktů přes celou šířku (vzor showroom .facts a produkt .pd) */
+.vf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:var(--s-6) 0 0;padding:0;list-style:none;border-top:2px solid var(--ink);border-bottom:1px solid var(--line,#e3e7ea)}
+.vf li{padding:22px 24px 22px 0;display:grid;gap:4px;align-content:start;min-width:0}
+.vf li+li{padding-left:24px;border-left:1px solid var(--line,#e3e7ea)}
+.vf b{font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+.vf span{font-size:16px;line-height:1.45;color:var(--muted);font-weight:600}
+.phd{padding-bottom:var(--s-8)}
+.phd-v{position:relative}
+.phd-v figcaption{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:10px;padding:8px 14px;font-size:15px;font-weight:700;color:var(--ink)}
+.v-tel{display:inline-flex;align-items:center;gap:12px;margin-top:var(--s-3);font-size:40px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.v-tel svg{width:34px;height:34px;color:var(--modra)}
+.v-sub{display:block;margin-top:6px;font-size:17px;font-weight:600;color:var(--muted)}
+/* kontakt B: tři cesty */
+.v-cesty{list-style:none;margin:var(--s-3) 0 0;padding:0;display:grid;gap:12px}
+.v-cesty a{display:grid;grid-template-columns:48px minmax(0,1fr) 24px;gap:16px;align-items:center;padding:16px 20px;border:1px solid var(--line,#dfe4e8);border-radius:14px;color:var(--ink);text-decoration:none;background:#fff}
+.v-cesty a:hover{border-color:var(--modra);box-shadow:0 0 0 1px var(--modra)}
+.v-cesty .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--modra-50,#eaf3ff);color:var(--modra)}
+.v-cesty b{display:block;font-size:21px;line-height:1.2;color:inherit}
+.v-cesty a:not(.hl){color:var(--ink)!important}
+.v-cesty span span{display:block;margin-top:2px;font-size:16px;line-height:1.4;color:var(--muted);font-weight:600}
+.v-cesty .arr{color:var(--modra)}
+.v-cesty .hl{border-color:var(--modra);background:var(--modra);color:#fff}
+.v-cesty .hl span span,.v-cesty .hl .arr{color:#fff}
+.v-cesty .hl .ic{background:#fff}
+.v-lide{grid-template-columns:repeat(5,minmax(0,1fr))}
+.v-lide li{grid-template-columns:56px minmax(0,1fr);gap:2px 12px;align-items:center}
+.v-lide img{grid-row:1/3;width:56px;height:56px;border-radius:50%;object-fit:cover}
+.v-lide b{font-size:17px;line-height:1.2;align-self:end;letter-spacing:0}
+.v-lide span{font-size:14px;align-self:start}
+/* postup B: kroky v hero */
+.v-kroky{list-style:none;margin:var(--s-3) 0 0;padding:0;display:grid;counter-reset:k}
+.v-kroky li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:center;padding:10px 0;border-top:1px solid var(--line,#e3e7ea);counter-increment:k}
+.v-kroky li:last-child{border-bottom:1px solid var(--line,#e3e7ea)}
+.v-kroky li::before{content:counter(k);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--modra);color:#fff;font-weight:700;font-size:18px}
+.v-kroky span{font-size:16px;line-height:1.4;color:var(--muted);font-weight:600}
+.v-kroky b{display:block;font-size:19px;line-height:1.3;color:var(--ink)}
+/* postup A: řada kroků pod pruhem */
+.v-rada{list-style:none;margin:var(--s-6) 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;counter-reset:k}
+.v-rada li{counter-increment:k;display:grid;gap:4px;position:relative;align-content:start}
+.v-rada li::before{content:counter(k);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--modra);color:#fff;font-weight:700;font-size:18px;margin-bottom:8px;position:relative;z-index:1}
+.v-rada li:not(:last-child)::after{content:"";position:absolute;left:52px;right:-4px;top:19px;height:2px;background:#cfe0f5}
+.v-rada b{font-size:19px;line-height:1.25}
+.v-rada span{font-size:15px;color:var(--muted);font-weight:600;line-height:1.4}
+@media (max-width:1023px){
+  .vf{grid-template-columns:1fr 1fr}
+  .vf li,.vf li+li{padding:16px 12px 16px 0;border-left:0}
+  .vf li:nth-child(even){padding-left:14px;border-left:1px solid var(--line,#e3e7ea)}
+  .vf li:nth-child(n+3){border-top:1px solid var(--line,#e3e7ea)}
+  .v-rada{grid-template-columns:1fr 1fr 1fr;row-gap:24px}
+}
+@media (max-width:699px){
+  .vf b{font-size:22px} .vf span{font-size:15px}
+  .v-tel{font-size:32px}
+  .v-cesty a{padding:14px 16px;grid-template-columns:44px minmax(0,1fr) 20px}
+  .v-cesty b{font-size:19px} .v-cesty .ic{width:44px;height:44px}
+  .v-rada{grid-template-columns:1fr 1fr}
+  .v-rada li:not(:last-child)::after{display:none}
+  .v-lide{display:none}
+  .phd{padding-bottom:var(--s-6)}
+}
+
+
+/* mapa: statický obrázek (OSM) + špendlík uprostřed; celý obrázek je odkaz na trasu */
+.kmap{position:relative;margin:0;border-radius:var(--r-card,16px);overflow:hidden;background:#e8edf0;box-shadow:0 0 0 1px var(--line,#dde2e5)}
+.kmap-a{position:absolute;inset:0;display:block;color:var(--ink);text-decoration:none}
+.kmap picture,.kmap img{display:block;width:100%;height:100%}
+.kmap img{object-fit:cover;object-position:50% 50%;transition:transform .4s}
+.kmap-a:hover img{transform:scale(1.02)}
+.kmap-pin{position:absolute;left:50%;top:50%;width:40px;height:52px;transform:translate(-50%,-100%);color:var(--modra,#0869eb);filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.kmap-l{position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-100% - 62px));background:#fff;border-radius:10px;padding:8px 14px;font-size:16px;line-height:1.3;font-weight:700;white-space:nowrap;box-shadow:0 4px 16px rgba(15,20,24,.2);text-align:center}
+.kmap-l small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.kmap-go{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:#fff;border-radius:10px;font-size:16px;font-weight:700;color:var(--modra-h,#075bcc);box-shadow:0 2px 10px rgba(15,20,24,.15)}
+.kmap-a:hover .kmap-go{text-decoration:underline;text-underline-offset:4px}
+.kmap-c{position:absolute;right:0;bottom:0;z-index:1;background:rgba(255,255,255,.85);font-size:12px;line-height:1.4;padding:2px 8px;border-top-left-radius:8px;color:#333}
+.kmap-c a{color:inherit}
+.kmap-a:focus-visible{outline-offset:-4px}
+@media (prefers-reduced-motion:reduce){.kmap img{transition:none}}
+.btn .arr{width:20px;height:20px}
+.m1-map{height:470px;align-self:stretch}
+.phd-v.m1-map figcaption{all:unset}
+.m1-sr{margin:32px 0 0}
+.m1-sr img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-card)}
+.m1-sr figcaption{margin-top:14px;font-size:16px;line-height:1.5;font-weight:600;color:var(--muted)}
+.m1-sr b{display:block;font-size:20px;color:var(--ink);margin-bottom:2px}
+@media (max-width:820px){
+  .phd-v.m1-map{order:2;height:auto;aspect-ratio:4/3;margin:24px 0 0;border-radius:var(--r-card)}
+  .phd-t{padding-top:0}
+  .m1-sr{margin-top:20px}
+}
+</style>
+</head>
+<body data-page="kontakt">
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<header id="hd"></header>
+
+<main id="obsah">
+<section class="phd"><div class="wrap"><nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Kontakt</span></nav>
+  <div class="phd-g"><div class="phd-t">
+    <h1 id="h1">Zavolejte, napište, nebo přijďte</h1>
+    <a class="v-tel" href="tel:+420777727328"><svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg>+420 777 727 328</a>
+    <span class="v-sub">Infolinka Po–Pá 8–16</span>
+    <div class="phd-a"><a class="btn btn-red btn-pop" href="#poptavka">Nezávazná poptávka</a><a class="lnk" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener">Navigovat do showroomu<svg class="arr" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+  <figure class="kmap phd-v m1-map">
+  <a class="kmap-a" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Mapa: showroom Karásek, Nemanická 5, České Budějovice. Otevřít trasu v Mapách Google">
+    <picture><source srcset="../assets/mapa-showroom.webp" type="image/webp"><img src="../assets/mapa-showroom.jpg" alt="" width="1600" height="1000" decoding="async" fetchpriority="high"></picture>
+    <span class="kmap-l" aria-hidden="true">Karásek · showroom<small>Nemanická 5, Areál Řempa</small></span>
+    <svg class="kmap-pin" aria-hidden="true" viewBox="0 0 40 52" width="40" height="52"><path d="M20 1C9.5 1 1 9.3 1 19.6 1 33.5 20 51 20 51s19-17.5 19-31.4C39 9.3 30.5 1 20 1z" fill="currentColor" stroke="#fff" stroke-width="2"/><circle cx="20" cy="19.5" r="7" fill="#fff"/></svg>
+    <span class="kmap-go" aria-hidden="true">Naplánovat trasu<svg class="arr" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a>
+  <small class="kmap-c">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">přispěvatelé OpenStreetMap</a></small>
+</figure></div>
+  <ul class="vf" aria-label="Ve zkratce"><li><b>Nemanická 5</b><span>Areál Řempa, 370 10 České Budějovice</span></li><li><b>Po–Pá 8–16</b><span>infolinka i showroom</span></li><li><b>Zdarma</b><span>parkování u showroomu</span></li><li><b>Celá ČR</b><span>montujeme po celé republice</span></li></ul>
+</div></section>
+
+<section class="sec soft" id="poptavka" style="padding:var(--s-8,64px) 0" aria-labelledby="fH">
+  <div class="wrap fm">
+    <div>
+      <h2>Napište nám</h2>
+      <p class="l">Raději telefonem? Volejte <a href="tel:+420777727328" style="font-weight:700;white-space:nowrap">777 727 328</a>, Po–Pá 8–16.</p>
+      <figure class="m1-sr"><img decoding="async" loading="lazy" src="../assets/video/video-move-showroom.jpg" alt="Showroom Karásek: posuvné zasklení Patio Living Move 3.0" width="1100" height="450">
+        <figcaption><b>Přijďte se podívat do showroomu</b>Nemanická 5, České Budějovice · Po–Pá 8–16 · parkování zdarma<br><button type="button" class="lnk" data-poptat="" data-tema="Showroom">Domluvit návštěvu</button></figcaption></figure>
+    </div>
+    <div class="box">
+      <h3 id="fH">Nezávazná poptávka</h3>
+      <p class="kf-lead" id="fL">Vyberte, o co máte zájem, a napište pár údajů. Ozveme se vám.</p>
+      <div id="fForm"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec soft" id="tym" style="padding:var(--s-8,64px) 0" aria-labelledby="h-tym">
+  <div class="wrap">
+    <div class="lh"><h2 id="h-tym" style="font-size:40px">Lidé, kteří vám odpoví</h2><p>Poptávky prosím posílejte přes <a href="#poptavka">poptávkový formulář</a>, aby se neztratily. Kontaktní osoby slouží pro další domluvu.</p></div>
+    <ul class="team">
+      <li><figure><img decoding="async" src="../assets/lide/rkarasek.jpg" alt="Rostislav Karásek" width="675" height="900"><figcaption><b>Rostislav Karásek</b><span>jednatel a majitel</span></figcaption></figure>
+        <p class="pr"><a href="tel:+420777146446">+420 777 146 446</a><br><a href="mailto:karasek@karasek.cz">karasek@karasek.cz</a></p></li>
+      <li><figure><img decoding="async" src="../assets/lide/vkarasek.jpg" alt="Viktor Karásek" width="900" height="900"><figcaption><b>Viktor Karásek (ml.)</b><span>jednatel, obchodně-technický specialista</span></figcaption></figure>
+        <p class="pr"><a href="tel:+420606607575">+420 606 607 575</a><br><a href="mailto:viktor@karasek.cz">viktor@karasek.cz</a></p></li>
+      <li><figure><img decoding="async" src="../assets/lide/sauer.jpg" alt="Ing. Nick Sauer" width="675" height="900"><figcaption><b>Ing. Nick Sauer</b><span>obchodně-technický specialista</span></figcaption></figure>
+        <p class="pr"><a href="tel:+420777141490">+420 777 141 490</a><br><a href="mailto:sauer@karasek.cz">sauer@karasek.cz</a></p></li>
+      <li><figure><img decoding="async" src="../assets/lide/sperl.jpg" alt="Bc. Vojtěch Šperl" width="710" height="900"><figcaption><b>Bc. Vojtěch Šperl</b><span>obchodně-technický specialista</span></figcaption></figure>
+        <p class="pr"><a href="tel:+420603471313">+420 603 471 313</a><br><a href="mailto:sperl@karasek.cz">sperl@karasek.cz</a></p></li>
+      <li><figure><img decoding="async" src="../assets/lide/pohanova.jpg" alt="Jana Pohanová" width="900" height="900"><figcaption><b>Jana Pohanová</b><span>sekretariát</span></figcaption></figure>
+        <p class="pr"><a href="tel:+420777727328">+420 777 727 328</a><br><a href="mailto:sekretarka@karasek.cz">sekretarka@karasek.cz</a></p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="firma" style="padding:var(--s-8,64px) 0" aria-label="Fakturační údaje a dokumenty">
+  <div class="wrap firm">
+    <div>
+      <h2>Fakturační údaje</h2>
+      <dl class="dl">
+        <dt>Firma</dt><dd>Karásek s.r.o.</dd>
+        <dt>Sídlo</dt><dd>Nemanická 437/5, 370 10 České Budějovice</dd>
+        <dt>IČO</dt><dd>25164589</dd>
+        <dt>DIČ</dt><dd>CZ25164589 (plátce DPH)</dd>
+        <dt>Účet</dt><dd>193472548/0300, ČSOB</dd>
+        <dt>Datová schránka</dt><dd>ubne4s7</dd>
+        <dt>Zápis</dt><dd>Krajský soud v Českých Budějovicích, oddíl C, vložka 7154</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>Dokumenty</h2>
+      <a class="lnk" href="https://karasek.cz/kontakty/" target="_blank" rel="noopener">Obchodní podmínky, reklamační formulář a ceník služeb na karasek.cz</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="kontakt"></footer>
+
+<script src="realizace-data.js?v=20261130u"></script>
+<script src="web.js?v=20261130u"></script>
+<script>
+(() => {
+  const h = document.getElementById("fH"), l = document.getElementById("fL"), el = document.getElementById("fForm");
+  el.addEventListener("kf-rezim", e => { const [a, b] = KRpoptat.nadpis(e.detail.s); h.textContent = a; l.textContent = b; });
+  KRpoptat.vlozit(el, {});
+  /* „Kde montujeme“: jednotné znění ze sdílené funkce, bez ní zůstává výchozí text */
+  if (window.KRkde && document.getElementById("kdeP")) { const p = document.getElementById("kdeP"), r = window.KRkde("", ""); if (typeof r === "string") p.innerHTML = r; else if (r && r.nodeType) p.replaceChildren(r); }
+})();
+</script>
+<script src="pripominky.js?v=20261201e" defer></script>
+</body>
+</html>
