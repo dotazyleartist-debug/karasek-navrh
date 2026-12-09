@@ -261,7 +261,26 @@ body:has(.hd-menu.open) .bn{display:none!important}
   .ft .slib li{white-space:nowrap}
   .ft .low{margin-top:32px;font-size:15px}
 }
-@media (prefers-reduced-motion:reduce){ .mt,.hd-sl::after,.hm-ab::after{transition:none} }`;
+/* blok důvěry (loga registrací a PR články), sdílený úvod + O nás */
+.duv{padding:56px 0;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.duv h2{font-size:28px;line-height:1.15;font-weight:600;margin:0 0 8px}
+.duv .duv-p{margin:0 0 24px;color:var(--muted);font-size:17px;line-height:1.55;max-width:62ch}
+.duv-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.duv-l a{display:flex;align-items:center;justify-content:center;height:104px;padding:4px 20px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background:#fff;transition:box-shadow .15s}
+.duv-l a:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.duv-l li:last-child a{background:#f1f3f6}
+.duv-l img{display:block;height:var(--lh,48px);width:auto;max-width:100%;object-fit:contain}
+.duv-h3{font-size:16px;font-weight:700;color:var(--muted);margin:32px 0 12px;letter-spacing:0}
+.duv-c{list-style:none;margin:0;padding:0;align-items:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.duv-c a{display:flex;flex-direction:column;gap:8px;height:100%;padding:20px 24px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background:var(--modra-50);color:var(--ink);text-decoration:none;transition:box-shadow .15s}
+.duv-c a:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.duv-c b{font-size:15px;font-weight:700;color:var(--muted)}
+.duv-c strong{font-size:19px;line-height:1.35;font-weight:600}
+.duv-c q{display:block;font-size:17px;line-height:1.5;font-style:italic;color:var(--ink);quotes:"„" "“"}
+.duv-c q+span{font-size:15px;color:var(--muted)}
+.duv-c em{margin-top:auto;font-style:normal;font-size:16px;font-weight:700;color:var(--modra);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+@media (max-width:820px){ .duv{padding:40px 0} .duv h2{font-size:24px} .duv-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} .duv-l a{height:92px;padding:4px 10px} .duv-c{grid-template-columns:minmax(0,1fr)} }
+@media (prefers-reduced-motion:reduce){ .mt,.hd-sl::after,.hm-ab::after,.duv-l a,.duv-c a{transition:none} }`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   const hd = document.getElementById("hd");
@@ -350,6 +369,30 @@ body:has(.hd-menu.open) .bn{display:none!important}
   const SLIB = ["Cenová nabídka zdarma", "Pevná cena ve smlouvě", "Montáž obvykle 1–3 dny", "Showroom v Českých Budějovicích"];
   const slibHtml = () => `<ul class="slib" aria-label="Co vám slibujeme">${SLIB.map(t => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".14"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}</li>`).join("")}</ul>`;
   document.querySelectorAll("[data-slib]").forEach(el => { el.classList.add("slib-pas"); el.innerHTML = `<div class="wrap">${slibHtml()}</div>`; });
+
+  /* blok důvěry: jedno místo pro úvod i O nás (prvek [data-duvera]); loga bez úprav, jen odkazy na program/profil; žádná loga výrobců a firem */
+  const DUV_L = [
+    ["drevostavitel.png", "Dřevostavitel", "https://www.drevostavitel.cz/firma/karasek", "profil firmy Karásek na Dřevostaviteli", 300, 100, 96],
+    ["rodinny-podnik.png", "Rodinný podnik, Česká republika", "https://www.amsp.cz/projekty-a-temata/registr-rodinnych-podniku", "registr rodinných podniků AMSP ČR", 600, 127, 56],
+    ["rodinne-pasy.jpg", "Rodinné pasy", "https://www.rodinnepasy.cz", "program Rodinné pasy", 1024, 375, 84],
+    ["senior-pasy.jpg", "Senior Pas", "https://www.seniorpasy.cz", "program Senior Pas", 300, 50, 44]
+  ];
+  const DUV_C = [
+    ["Budějcká Drbna", "Drbně", "Třicet let poctivé práce. Karásek je firma, na kterou se můžete spolehnout", "https://budejcka.drbna.cz/spolecnost/904903-tricet-let-poctive-prace-karasek-je-firma-na-kterou-se-muzete-spolehnout.html", "Je pro mě důležité, že firma pokračuje a že ji mohu pomalu předat někomu, komu důvěřuji.", "Rostislav Karásek, zakladatel"],
+    ["Deník.cz", "Deníku", "Terasa už není jen na léto. Stává se novým srdcem domova", "https://pr.denik.cz/doporucujeme/terasa-uz-neni-jen-na-leto-stava-se-novym-srdcem-domova/", "", ""]
+  ];
+  document.querySelectorAll("[data-duvera]").forEach(el => {
+    const quote = el.hasAttribute("data-citace");
+    el.className = "duv";
+    el.setAttribute("aria-labelledby", "h-duv");
+    el.innerHTML = `<div class="wrap">
+  <h2 id="h-duv">Firma, kterou si můžete ověřit</h2>
+  <p class="duv-p">Rodinná firma z Českých Budějovic. Registrace a programy, v nichž jsme zapsáni, a články, které o nás vyšly.</p>
+  <ul class="duv-l" aria-label="Registrace a programy">${DUV_L.map(([f, n, h, t, w, ht, lh]) => `<li><a class="duv-a" href="${h}" target="_blank" rel="noopener" aria-label="${n}: ${t} (otevře se v novém okně)"><img src="../assets/duvera/${f}" alt="${n}" width="${w}" height="${ht}" loading="lazy" decoding="async" style="--lh:${lh}px"></a></li>`).join("")}</ul>
+  <h3 class="duv-h3">Psali o nás</h3>
+  <ul class="duv-c" aria-label="Články o firmě">${DUV_C.map(([m, k, t, h, q, a]) => `<li><a class="duv-a" href="${h}" target="_blank" rel="noopener" aria-label="${m}: ${t} (otevře se v novém okně)"><b>${m}</b><strong>${t}</strong>${quote && q ? `<q>${q}</q><span>${a}</span>` : ""}<em>Číst článek na ${k}</em></a></li>`).join("")}</ul>
+</div>`;
+  });
 
   const ft = document.getElementById("kontakt");
   if (ft && ft.tagName === "FOOTER") {
