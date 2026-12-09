@@ -274,6 +274,8 @@ body:has(.hd-menu.open) .bn{display:none!important}
   .hd-top{display:block;height:52px;overflow:hidden;background:var(--modra-50);border-bottom:1px solid var(--line);transition:height .25s ease,visibility 0s}
   .hd .hd-tw{display:flex;align-items:center;justify-content:space-between;gap:24px;height:52px;font-size:16px}
   .hd-tl{color:var(--muted);font-weight:600;white-space:nowrap}
+  .hd-blog{margin-left:28px;padding-left:28px;border-left:1px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none}
+  .hd-blog:hover{text-decoration:underline;text-decoration-color:var(--modra);text-decoration-thickness:2px;text-underline-offset:5px}
   .hd-tr{display:flex;align-items:center;gap:28px}
   .hd-tr a:not(.btn){display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
   .hd-tr a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--modra);text-decoration-thickness:2px;text-underline-offset:5px}
@@ -317,7 +319,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
     const ca = c => cur(c);
     const realiz = page === "realizace" || page === "stavba" ;
     hd.innerHTML = `<div class="hd-in"><div class="hd-top"><div class="wrap hd-tw">
-  <span class="hd-tl">Showroom v Českých Budějovicích · Po–Pá 8–16</span>
+  <span class="hd-tl">Showroom v Českých Budějovicích · Po–Pá 8–16<a class="hd-blog" href="https://karasek.cz/blog/" target="_blank" rel="noopener">Blog</a></span>
   <div class="hd-tr">
     <a href="tel:+420777727328" aria-label="Zavolat +420 777 727 328">${TEL}+420&nbsp;777&nbsp;727&nbsp;328</a>
     <a href="mailto:sekretarka@karasek.cz"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>sekretarka@karasek.cz</a>
@@ -344,7 +346,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
 </div>
 <div class="hd-mega" id="hdMega"><div class="wrap">
   <div class="g">${SL.map(s => `<div class="col" style="--kc:var(--kat-${s[0]})">${tile(s, "mt")}<ul class="ms" aria-label="${s[1]}: typy">${subL(s[0])}</ul></div>`).join("")}</div>
-  <div class="low"><span class="lw-q">Nevíte, co vybrat?</span><a class="lnk" href="radce.html">Jak vybrat${SIP}</a><a class="lnk" href="sluzby.html">Všechny služby${SIP}</a><a class="lnk" href="realizace.html">Realizace${SIP}</a><span class="lw-r">Showroom Po–Pá 8–16</span><a class="btn btn-red" href="${ask}" data-hd-ask>Nezávazná poptávka</a></div>
+  <div class="low"><span class="lw-q">Nevíte, co vybrat?</span><a class="lnk" href="radce.html">Jak vybrat${SIP}</a><a class="lnk" href="sluzby.html">Všechny služby${SIP}</a><a class="lnk" href="realizace.html">Realizace${SIP}</a></div>
 </div></div>
 <div class="hd-menu" id="hdMenu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="hm-top"><img src="../assets/logo.svg?v=20261209a" alt="Karásek" width="84" height="42"><button type="button" class="hm-x"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Zavřít</button></div>
