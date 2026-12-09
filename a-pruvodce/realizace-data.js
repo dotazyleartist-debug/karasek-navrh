@@ -196,8 +196,8 @@ window.KR = (() => {
     barva: Object.fromEntries(barvy.map(([k, n]) => [k, n])),
     lokalita: Object.fromEntries(lokality)
   };
-  const stavbyLabel = n => n === 1 ? "stavbu" : n >= 2 && n <= 4 ? "stavby" : "staveb";
-  const stavbyNom = n => n === 1 ? "stavba" : n >= 2 && n <= 4 ? "stavby" : "staveb";
+  const stavbyLabel = n => n === 1 ? "realizaci" : n >= 2 && n <= 4 ? "realizace" : "realizací";
+  const stavbyNom = n => n === 1 ? "realizace" : n >= 2 && n <= 4 ? "realizace" : "realizací";
   /* srcset karty (TOP-CR R2 + final): zmenšeniny hlavní fotky (1400 px) bez úprav barev: -t 480, -k 600, -m 720 px šířky */
   const srcset = id => PLNA.has(id) ? `../assets/foto/${id}-t.jpg 480w, ../assets/foto/${id}-k.jpg 600w, ../assets/foto/${id}-m.jpg 720w, ../assets/foto/${id}.jpg 1400w`
     : `../assets/foto/${id}-t.jpg 480w, ../assets/foto/${id}.jpg 1024w`;

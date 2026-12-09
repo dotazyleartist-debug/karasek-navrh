@@ -37,9 +37,9 @@
     "produkt:stineni:zaluzie": ["/produkty/stinici-technika/venkovni-zaluzie-a-rolety/","Venkovní žaluzie a rolety s motorem | Karásek","Venkovní žaluzie a rolety na kliku, provázek nebo s motorem, s možností automatiky podle větru. Realizace pouze v Jižních Čechách.","Venkovní žaluzie a rolety"],
     "produkt:stineni:vnitrni": ["/produkty/stinici-technika/vnitrni-zastineni/","Vnitřní žaluzie, rolety a plissé | Karásek","Hliníkové a dřevěné žaluzie, rolety, duo rolety, plissé a japonské stěny do domu, bytu, pergoly i zimní zahrady. Realizace pouze v Jižních Čechách.","Vnitřní stínění"],
     "produkt:stineni:baldachyn": ["/produkty/stinici-technika/baldachynove-zastineni/","Baldachýn pod střechu pergoly a zimní zahrady | Karásek","Podvěsný baldachýn s markýzovou látkou TEXgard, modul až 6 000 × 6 000 mm, ovládání šňůrou. Lze namontovat i na stávající dřevěnou pergolu.","Baldachýnové zastínění"],
-    "realizace": ["/realizace/","Realizace zimních zahrad, zasklení a pergol | Karásek","957 zveřejněných realizací z více než 6500 staveb. Filtrujte podle typu, systému, barvy a kraje, u každé stavby fotky a parametry.","Naše realizace: zimní zahrady, zasklení teras, pergoly a stínění"],
-    "realizace:archiv": ["/kategorie/<typ>/","Realizace {termín} – fotky a parametry | Karásek (vzor)","Hotové stavby {termín} od Karáska: fotky, systém, barva a kraj u každé realizace. Cenu podobné stavby vám rádi spočítáme zdarma. (vzor)","Realizace: {název termínu} (např. „Realizace: Patio Living Move“)"],
-    "stavba": ["/reference/<slug>/","Sezonní zimní zahrada RAL 7016, PCD 16 – realizace Karásek","Sezonní zimní zahrada napojená na původní pergolu: antracit RAL 7016, střecha z polykarbonátu 16 mm, sklon 11°, LED. Fotky, video a parametry.","název stavby (např. „Sezonní zimní zahrada, napojená na původní pergolu, antracit 7016, PCD 16“)"],
+    "realizace": ["/realizace/","Realizace zimních zahrad, zasklení a pergol | Karásek","957 zveřejněných realizací z více než 6500 realizací. Filtrujte podle typu, systému, barvy a kraje, u každé realizace fotky a parametry.","Naše realizace: zimní zahrady, zasklení teras, pergoly a stínění"],
+    "realizace:archiv": ["/kategorie/<typ>/","Realizace {termín} – fotky a parametry | Karásek (vzor)","Hotové realizace {termín} od Karáska: fotky, systém, barva a kraj u každé realizace. Cenu podobného výrobku vám rádi spočítáme zdarma. (vzor)","Realizace: {název termínu} (např. „Realizace: Patio Living Move“)"],
+    "stavba": ["/reference/<slug>/","Sezonní zimní zahrada RAL 7016, PCD 16 – realizace Karásek","Sezonní zimní zahrada napojená na původní pergolu: antracit RAL 7016, střecha z polykarbonátu 16 mm, sklon 11°, LED. Fotky, video a parametry.","název realizace (např. „Sezonní zimní zahrada, napojená na původní pergolu, antracit 7016, PCD 16“)"],
     "recenze": ["/recenze/","Recenze zákazníků z Googlu a Seznamu | Karásek","Hodnocení zákazníků z Googlu a Firmy.cz se zdrojem a datem. Přečtěte si, jak u nás proběhla poptávka, zaměření i montáž.","Co říkají zákazníci"],
     "radce": ["/radce/","Rádce: zimní zahrady, zasklení a pergoly | Karásek","Odpovědi na otázky před nákupem: co ovlivní cenu, stavební povolení, sníh, údržba, sklo nebo polykarbonát. Z našich článků a praxe.","Rádce: vše o zimních zahradách, zasklení, pergolách a stínění"],
     "postup": ["/jak-to-probiha/","Jak probíhá zakázka: od poptávky po montáž | Karásek","Šest kroků od poptávky po montáž: schůzka ve vzorkovně, zaměření, projekt a smlouva, výroba a montáž za 1–3 dny. Záloha 60 %, doplatek po kontrole.","Jak spolupráce probíhá"],
@@ -48,7 +48,7 @@
     "kontakt": ["/kontakty/","Kontakt a otevírací doba showroomu | Karásek","Infolinka +420 777 727 328, showroom Nemanická 437/5, České Budějovice, Po–Pá 8–16. Tým, fakturační údaje, obchodní podmínky a reklamace.","Kontakt"],
     "poptavka": ["/poptavka/","Nezávazná poptávka, zaměření zdarma | Karásek","Popište, co plánujete, přiložte fotky nebo nákres a napište obec. Ozveme se vám, domluvíme zaměření a cenu spočítáme na základě hrubých rozměrů a podkladů zdarma.","Nezávazná poptávka"],
     "dekujeme": ["/poptavka/dekujeme/","Děkujeme za poptávku | Karásek","Poptávku máme. Co bude dál, kontakt a showroom Karásek s.r.o. v Českých Budějovicích.","Děkujeme, poptávku jsme přijali"],
-    "videa": ["/videa/","Videa z realizací zimních zahrad a zasklení | Karásek","Videa z hotových staveb, ze showroomu a od zákazníků: zimní zahrady, zasklení teras, pergoly a stínění. Podívejte se, jak vypadají naživo.","Videa ze staveb"],
+    "videa": ["/videa/","Videa z realizací zimních zahrad a zasklení | Karásek","Videa z hotových realizací, ze showroomu a od zákazníků: zimní zahrady, zasklení teras, pergoly a stínění. Podívejte se, jak vypadají naživo.","Videa z realizací"],
     "region:jizni-cechy": ["/region/jizni-cechy/","Zimní zahrady a zasklení teras v Jižních Čechách | Karásek","Rodinná firma s showroomem v Českých Budějovicích. Zimní zahrady, zasklení, pergoly a stínění v Jihočeském kraji, včetně markýz a vnitřního stínění.","Zimní zahrady, zasklení teras a pergoly v Jižních Čechách"],
     "region:plzensko": ["/region/plzensko/","Zimní zahrady a zasklení teras na Plzeňsku | Karásek","Zimní zahrady, zasklení teras a pergoly pro Plzeňský kraj od rodinné firmy z Českých Budějovic. Cenu spočítáme na základě hrubých rozměrů a podkladů zdarma.","Zimní zahrady, zasklení teras a pergoly na Plzeňsku"],
     "region:vysocina": ["/region/vysocina/","Zimní zahrady a zasklení teras na Vysočině | Karásek","Zimní zahrady, zasklení teras a pergoly pro kraj Vysočina od rodinné firmy z Českých Budějovic. Cenu spočítáme na základě hrubých rozměrů a podkladů zdarma.","Zimní zahrady, zasklení teras a pergoly na Vysočině"],
@@ -89,7 +89,7 @@
       if (!s) return { klic: "stavba", nf: true };
       const typy = s.typ.map(t => KR.label.typ[t]).join(" + "), lok = s.lok ? ", " + KR.label.lokalita[s.lok] : "";
       return { klic: "stavba", s, url: s.odkaz, h1: KR.nazev ? KR.nazev(s)[0] : s.n, title: fit(s.n, 60 - 20) + " – realizace Karásek",
-        desc: fitD(`${s.n}. ${typy}${lok}: fotky, systém, barva a parametry hotové stavby. Podobnou vám spočítáme na základě hrubých rozměrů a podkladů zdarma.`) };
+        desc: fitD(`${s.n}. ${typy}${lok}: fotky, systém, barva a parametry hotové realizace. Podobnou vám spočítáme na základě hrubých rozměrů a podkladů zdarma.`) };
     }
     /* článek rádce: data z rejstříku KRclanky [slug, název, datum, rubriky, popis, hlavní fotka]; články zůstávají v kořeni webu (/<slug>/) */
     if (p === "clanek") {
@@ -104,7 +104,7 @@
         const t = f[0], v = q.get(t), nm = t === "typ" ? KR.typy.find(x => x[0] === v)[2] : KR.label[t][v];
         let ti = `Realizace ${nm} – fotky a parametry | Karásek`; if (ti.length > 60) ti = `Realizace ${nm} | Karásek`; if (ti.length > 60) ti = fit(`Realizace ${nm}`, 49) + " | Karásek";
         return { klic: "realizace:archiv", f, url: K + ARCH[t](v), title: ti, h1: `Realizace: ${nm}`,
-          desc: fitD(`Hotové stavby ${nm} od Karáska: fotky, systém, barva a kraj u každé realizace. Cenu podobné stavby vám rádi spočítáme zdarma.`) };
+          desc: fitD(`Hotové realizace ${nm} od Karáska: fotky, systém, barva a kraj u každé realizace. Cenu podobného výrobku vám rádi spočítáme zdarma.`) };
       }
       if (f.length > 1) { const r = T.realizace; return { klic: "realizace:kombinace", f, url: K + "/realizace/?" + f.map(t => t + "=" + q.get(t)).join("&"), title: r[1], desc: r[2], h1: r[3] }; }
     }

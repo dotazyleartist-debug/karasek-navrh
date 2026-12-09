@@ -171,7 +171,7 @@ section{padding:var(--sek-y,96px) 0} /* D3 4. 12.: 112 -> 96 px (mobil 64) */
 .ko-k dd .kde{display:inline;font:inherit}.ko-k dd .kde svg{display:none}
 @media (max-width:820px){.ko-k{padding:40px 0}.ko-in{grid-template-columns:1fr;gap:16px}.ko-hd h2{font-size:26px}.ko-hd p{font-size:16px;margin-top:8px}
   .ko-k dl>div{grid-template-columns:1fr;gap:2px;padding:11px 0}.ko-k dt{font-size:16px}.ko-k dd{font-size:16px}}
-/* bod 2 (Mark 1. 12.): jedno hlavní tlačítko Detail, „Hotové stavby“ a „Poptat“ jako textové odkazy vedle sebe */
+/* bod 2 (Mark 1. 12.): jedno hlavní tlačítko Detail, „Hotové realizace“ a „Poptat“ jako textové odkazy vedle sebe */
 .var .go-l{display:flex;gap:4px 22px;flex-wrap:wrap;align-items:center}
 @media (max-width:820px){.var .go{flex-direction:column;align-items:stretch;gap:4px}.var .go .btn{justify-content:center}.var .go-l{gap:0 24px}}
 .vars.tri{grid-template-columns:repeat(3,1fr)}
@@ -569,12 +569,12 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   <div class="wrap">
     <div class="head">
       <h2 id="rH"></h2>
-      <p>Vyberte systém. U každé stavby můžete poslat poptávku na podobnou.</p>
+      <p>Vyberte systém. U každé realizace můžete poslat poptávku na podobnou.</p>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Filtr realizací podle systému"></div>
     <div class="grid" id="grid" aria-live="polite"></div>
     <div class="more">
-      <a class="btn btn-line" id="moreLink" href="realizace.html">Další stavby s filtrem</a>
+      <a class="btn btn-line" id="moreLink" href="realizace.html">Další realizace s filtrem</a>
       <a class="lnk" href="https://karasek.cz/reference/">Všechny zveřejněné realizace na karasek.cz</a>
     </div>
   </div>
@@ -590,7 +590,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
     <ol class="tl">
       <li><span class="n" aria-hidden="true">1</span><h3>Poptávka</h3><p>Napište nebo zavolejte. Stačí fotka a přibližné rozměry, připravíme předběžnou nezávaznou nabídku.</p></li>
       <li><span class="n" aria-hidden="true">2</span><h3>Zaměření</h3><p>Přijedeme, zaměříme a navrhneme řešení přesně pro váš dům.</p></li>
-      <li><span class="n" aria-hidden="true">3</span><h3>Montáž</h3><p>Stavbu vyrobíme a namontujeme. Montujeme po celé České republice, nejvíc v Jižních Čechách, na Plzeňsku a Vysočině.</p></li>
+      <li><span class="n" aria-hidden="true">3</span><h3>Montáž</h3><p>Zakázku vyrobíme a namontujeme. Montujeme po celé České republice, nejvíc v Jižních Čechách, na Plzeňsku a Vysočině.</p></li>
     </ol>
     <div class="tl-cta">
       <a class="btn btn-red" href="#poptavka" data-krp>Nezávazná poptávka</a>
@@ -623,7 +623,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   <div class="wrap">
     <div class="head">
       <h2>Spojte to s další oblastí</h2>
-      <p>Oblasti se dají spojit v jednu stavbu: zasklená pergola se stíněním, zimní zahrada s posuvnými stěnami.</p>
+      <p>Oblasti se dají spojit v jednu zakázku: zasklená pergola se stíněním, zimní zahrada s posuvnými stěnami.</p>
     </div>
     <div class="others" id="others"></div>
   </div>
@@ -824,7 +824,7 @@ const CITACE = {
   $$(".vid .play").forEach(b => b.addEventListener("click", () => playIn(b.closest(".vid"), b.closest(".vid").dataset.yt, b.textContent.trim())));
 
   // realizace oblasti: čipy jen se systémy, které v oblasti opravdu jsou
-  $("#rH").textContent = "Hotové stavby: " + O.nazev.toLowerCase();
+  $("#rH").textContent = "Hotové realizace: " + O.nazev.toLowerCase();
   /* hodnocení 4. 12. (bod 5): ručně vybrané stavby s nejlepšími fotkami první, ostatní od nejnovější */
   const VYBER = ["25483", "17372", "18873", "24158", "17845", "24141", "23236", "17747", "29532", "24199", "24151", "23293"], rank = id => { const i = VYBER.indexOf(id); return i < 0 ? 99 : i; };
   const inO = KR.filter({ typ: o, system: "", barva: "", lokalita: "" }).sort((a, b) => rank(a.id) - rank(b.id) || b.d.localeCompare(a.d));
@@ -844,7 +844,7 @@ const CITACE = {
         <button type="button" class="btn btn-red" data-like="${s.id}">Chci podobnou</button></div></article>`;
     }).join("");
     $("#moreLink").href = "realizace.html" + KR.toQuery({ typ: o, system: sys });
-    $("#moreLink").textContent = list.length > STEP ? "Další stavby s filtrem" : "Otevřít ve filtru realizací";
+    $("#moreLink").textContent = list.length > STEP ? "Další realizace s filtrem" : "Otevřít ve filtru realizací";
   }
   $("#chips").addEventListener("click", e => {
     const c = e.target.closest(".chip"); if (!c) return;

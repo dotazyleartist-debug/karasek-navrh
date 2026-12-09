@@ -194,11 +194,11 @@ section.sec{padding:96px 0}
 
 <section class="sec" aria-labelledby="h-st">
   <div class="wrap">
-    <div class="sek-h"><div><h2 id="h-st">Podívejte se, co jsme postavili</h2><p>Výběr z hotových staveb.</p></div></div>
+    <div class="sek-h"><div><h2 id="h-st">Podívejte se, co jsme postavili</h2><p>Výběr z hotových realizací.</p></div></div>
     <div class="proof" id="proof"></div>
     <div class="more">
-      <a class="btn btn-line" href="realizace.html">Všechny hotové stavby</a>
-      <a class="lnk" href="videa.html">Videa ze staveb</a>
+      <a class="btn btn-line" href="realizace.html">Všechny hotové realizace</a>
+      <a class="lnk" href="videa.html">Videa z realizací</a>
     </div>
   </div>
 </section>
@@ -222,7 +222,7 @@ section.sec{padding:96px 0}
 <script>
 (() => {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  /* důkaz: tři hotové stavby z různých oblastí; karta ze sdílené KRkarta, bez ní jednoduchá náhrada */
+  /* důkaz: tři hotové realizace z různých oblastí; karta ze sdílené KRkarta, bez ní jednoduchá náhrada */
   const IDS = ["29555", "24141", "23329"];
   document.getElementById("proof").innerHTML = IDS.map(id => KR.stavby.find(s => s.id === id)).filter(Boolean).map(s =>
     window.KRkarta ? KRkarta(s) :

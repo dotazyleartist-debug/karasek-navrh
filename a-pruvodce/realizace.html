@@ -5,7 +5,7 @@
 <meta charset="utf-8"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Realizace zimních zahrad, zasklení a pergol | Karásek</title>
-<meta name="description" content="957 zveřejněných realizací z více než 6500 staveb. Filtrujte podle typu, systému, barvy a kraje, u každé stavby fotky a parametry.">
+<meta name="description" content="957 zveřejněných realizací z více než 6500 realizací. Filtrujte podle typu, systému, barvy a kraje, u každé realizace fotky a parametry.">
 <meta name="kr:cilova-url" content="https://karasek.cz/realizace/">
 <script src="seo.js?v=20261207pr" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -215,7 +215,7 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
   <div class="phd-g">
   <div class="phd-t">
     <h1>Naše realizace</h1>
-    <p class="phd-lead">Skutečné stavby, které jsme navrhli a namontovali. Vyberte typ, systém nebo barvu a u každé pošlete poptávku na podobnou.</p>
+    <p class="phd-lead">Skutečné realizace, které jsme navrhli a namontovali. Vyberte typ, systém nebo barvu a u každé pošlete poptávku na podobnou.</p>
     <div class="phd-a"><button type="button" class="btn btn-red" data-poptat="">Nezávazná poptávka</button><a class="lnk" href="radce.html">Jak vybrat<svg class="arr" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     <ul class="cisla3 phd-x" aria-label="Hodnocení a počet realizací">
       <li><b class="cn"><span class="cs" aria-hidden="true">★</span> 4,9</b><span class="cl">110 recenzí Google</span></li>
@@ -231,13 +231,13 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
   <div class="wrap fb-in">
     <div class="tabs" id="tabs" role="group" aria-label="Typ výrobku"></div>
     <button type="button" class="fopen" id="openFilter" aria-controls="filters" aria-expanded="false"><svg aria-hidden="true"><use href="#i-filtr"/></svg>Filtry<span class="badge" id="badge"></span></button>
-    <div class="fx" id="filters" aria-label="Filtr staveb">
+    <div class="fx" id="filters" aria-label="Filtr realizací">
       <div class="sheet-head"><h2 id="fh">Filtry</h2><button type="button" class="sheet-close" id="sheetClose"><svg aria-hidden="true"><use href="#i-x-ink"/></svg>Zavřít</button></div>
       <div class="dd" data-k="system"><p class="dd-l" id="l-system">Systém nebo materiál</p><button type="button" class="ddf" aria-expanded="false" aria-controls="p-system"></button><div class="pop" id="p-system" role="group" aria-labelledby="l-system"></div></div>
       <div class="dd" data-k="barva"><p class="dd-l" id="l-barva">Barva konstrukce</p><button type="button" class="ddf" aria-expanded="false" aria-controls="p-barva"></button><div class="pop" id="p-barva" role="group" aria-labelledby="l-barva"></div></div>
       <div class="sheet-foot">
         <button type="button" class="btn btn-line" id="sheetClear">Zrušit vše</button>
-        <button type="button" class="btn btn-red" id="sheetDone">Ukázat stavby</button>
+        <button type="button" class="btn btn-red" id="sheetDone">Ukázat realizace</button>
       </div>
     </div>
   </div>
@@ -245,7 +245,7 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
 <div class="scrim" id="scrim"></div>
 
 <section id="vysledky" class="wrap res" aria-labelledby="vh">
-  <h2 id="vh" class="sr">Hotové stavby</h2>
+  <h2 id="vh" class="sr">Hotové realizace</h2>
   <div class="rbar">
     <p class="count" id="count" aria-live="polite"></p>
     <div class="acts" id="acts" aria-label="Aktivní filtry"></div>
@@ -254,7 +254,7 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
   <div class="vice" id="vice" hidden><button type="button" class="btn btn-line" id="viceBtn"></button></div>
 </section>
 <section class="dalsi" aria-labelledby="h-dalsi"><div class="wrap dalsi-g">
-  <div><h2 id="h-dalsi">Líbí se vám některá stavba? Pošlete poptávku na podobnou.</h2><p>Pošlete rozměry a pár fotek místa. Poradíme se systémem i postupem.</p></div>
+  <div><h2 id="h-dalsi">Líbí se vám některá realizace? Pošlete poptávku na podobnou.</h2><p>Pošlete rozměry a pár fotek místa. Poradíme se systémem i postupem.</p></div>
   <div class="dalsi-a"><button type="button" class="btn btn-red" data-poptat="">Nezávazná poptávka</button><a class="btn btn-line" href="tel:+420777727328">777 727 328</a>
   <p class="dalsi-x">Infolinka Po–Pá 8–16 · Showroom Nemanická 5, České Budějovice</p></div>
 </div></section>
@@ -285,10 +285,10 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
   function empty() {
     const on = KEYS.filter(k => f[k]);
     return `<div class="empty" role="status">
-      <h2>Této kombinaci žádná zveřejněná stavba neodpovídá</h2>
-      <p>Uvolněte jednu z voleb, ukážeme nejbližší stavby.</p>
+      <h2>Této kombinaci žádná zveřejněná realizace neodpovídá</h2>
+      <p>Uvolněte jednu z voleb, ukážeme nejbližší realizace.</p>
       <div class="relax">${on.map(k => `<button type="button" class="btn btn-line" data-drop="${k}">Bez „${esc(D.label[k][f[k]])}“</button>`).join("")}<button type="button" class="btn btn-line" data-drop="*">Zrušit všechny filtry</button></div>
-      <div class="alt"><p>Nebo nám napište, co hledáte. Podobnou stavbu navrhneme na míru.</p><button type="button" class="btn btn-red" data-poptat="" data-oblast="${f.typ}">Napsat poptávku</button></div>
+      <div class="alt"><p>Nebo nám napište, co hledáte. Podobný výrobek navrhneme na míru.</p><button type="button" class="btn btn-red" data-poptat="" data-oblast="${f.typ}">Napsat poptávku</button></div>
     </div>`;
   }
 
@@ -325,7 +325,7 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
     $("#badge").textContent = extra || "";
     $("#openFilter").classList.toggle("on", !!extra);
     $("#openFilter").setAttribute("aria-label", extra ? `Filtry, aktivních ${extra}` : "Filtry");
-    $("#sheetDone").textContent = n ? `Ukázat ${n} ${D.stavbyLabel(n)}` : "Ukázat stavby";
+    $("#sheetDone").textContent = n ? `Ukázat ${n} ${D.stavbyLabel(n)}` : "Ukázat realizace";
     if (window.KRseo) KRseo.obnov(); /* title, description, H1 a JSON-LD archivu podle mapy (seo.js) */
     if (push) {
       const url = (location.pathname.split("/").pop() || "realizace.html") + D.toQuery(f);

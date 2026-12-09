@@ -487,7 +487,7 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
   /* Formulář je vždy nezávazná poptávka s přílohami (klient: samostatné psaní otázek na webu nechceme).
      Při vložení panel i stránky mění nadpis přes událost „kf-rezim“ (detail {s}). */
   let nForm = 0;
-  const NADPIS = s => s ? ["Chcete podobnou stavbu?", "Napište pár údajů, ozveme se vám a domluvíme další postup.", "Nezávazná poptávka"]
+  const NADPIS = s => s ? ["Chcete podobnou realizaci?", "Napište pár údajů, ozveme se vám a domluvíme další postup.", "Nezávazná poptávka"]
     : ["Nezávazná poptávka", "Vyberte, o co máte zájem, a napište pár údajů. Ozveme se vám.", "Nezávazná poptávka"];
   const zprava = (s, zam, tema) => !s ? (tema === "Showroom" ? "Dobrý den, chtěl(a) bych si domluvit návštěvu showroomu. " : tema ? `Dobrý den, zajímá mě téma: ${tema}. ` : "") : `Dobrý den, líbí se mi vaše realizace „${s.n}“ a chci podobnou. `;
 
@@ -542,7 +542,7 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
   ${s ? zamer : `<fieldset class="kf-pl"><legend>O co máte zájem?</legend><div class="kf-ch">${OBL.concat([["jine", "Jiné"]]).map(([k, n]) => radio("oblast", k, n, k === ob)).join("")}</div></fieldset>`}
   <div class="kf-2">${fld("jmeno", "Jméno a příjmení", "text", "name", true).replace('class="kf-f"', 'class="kf-f kf-pl"')}${fld("telefon", "Telefon", "tel", "tel", true)}${fld("email", "E-mail", "email", "email", true).replace('class="kf-f"', 'class="kf-f kf-pl"')}${fld("obec", "Obec", "text", "address-level2", false).replace('class="kf-f"', 'class="kf-f kf-pl"')}</div>
   <div class="kf-f kf-pl"><label for="${p}z">Popište vaši poptávku</label><textarea id="${p}z" name="zprava" rows="3" placeholder="Co plánujete, přibližné rozměry, co se vám líbí…">${esc(keep.zprava || zprava(s, "podobna", o.tema))}</textarea></div>
-  <div class="kf-f kf-pl"><label for="${p}od">Odkud jste se o nás dozvěděli? <i>(nepovinné)</i></label><select id="${p}od" name="odkud"><option value="">Vyberte</option><option>Google nebo Seznam</option><option>Doporučení</option><option>Facebook nebo Instagram</option><option>Firmy.cz</option><option>Viděl(a) jsem naši stavbu</option><option>Jinde</option></select></div>
+  <div class="kf-f kf-pl"><label for="${p}od">Odkud jste se o nás dozvěděli? <i>(nepovinné)</i></label><select id="${p}od" name="odkud"><option value="">Vyberte</option><option>Google nebo Seznam</option><option>Doporučení</option><option>Facebook nebo Instagram</option><option>Firmy.cz</option><option>Viděl(a) jsem naši realizaci</option><option>Jinde</option></select></div>
   <div class="kf-up"><div data-kup></div><p class="kf-err" id="${p}fE"></p></div>
   ${s ? `<input type="hidden" name="stavba" value="${s.id}">` : ""}
   <p class="kf-gd">Odesláním souhlasíte se zpracováním údajů pro vyřízení poptávky. <a href="ochrana-osobnich-udaju.html">Jak s údaji nakládáme</a></p>
@@ -556,7 +556,7 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
     const nastavCestu = c => {
       f.dataset.cesta = c; const foto = c === "foto";
       kup.querySelector(".kup-l").innerHTML = foto ? "Fotka terasy" : KUP0[0];
-      kup.querySelector(".kup-h").textContent = foto ? "Vyfoťte terasu nebo místo, kam stavbu chcete. Stačí jedna fotka z telefonu." : KUP0[1];
+      kup.querySelector(".kup-h").textContent = foto ? "Vyfoťte terasu nebo místo, kam výrobek chcete. Stačí jedna fotka z telefonu." : KUP0[1];
       kup.querySelector(".kup-b").textContent = foto ? "Vyfotit nebo vybrat fotku" : KUP0[2];
       odeslat.textContent = foto ? "Poslat fotku" : "Odeslat poptávku";
       fE.textContent = "";
@@ -652,7 +652,7 @@ a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{
     const s = najdi(o.id);
     opener = document.activeElement;
     const body = kp.querySelector(".kp-body");
-    body.innerHTML = `${s ? `<div class="kp-st"><img src="../assets/foto/${s.id}.jpg" alt=""><div><span>Stavba</span><b>${esc(s.n)}</b></div></div>` : ""}
+    body.innerHTML = `${s ? `<div class="kp-st"><img src="../assets/foto/${s.id}.jpg" alt=""><div><span>Realizace</span><b>${esc(s.n)}</b></div></div>` : ""}
 <h2 id="kpH" tabindex="-1"></h2><p class="kp-lead"></p><div class="kp-f"></div>`;
     formular(body.querySelector(".kp-f"), o);
     body.scrollTop = 0;
@@ -676,7 +676,7 @@ a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{
     const H = o.h || "h3";
     return `<article class="card rk"><div class="ph"><img src="../assets/foto/${s.id}.jpg" alt="${esc(nm)}" loading="lazy" width="944" height="708">${stitek ? `<span class="rk-b">${stitek}</span>` : ""}</div>
 <div class="tx"><p class="meta">${meta}</p><${H}><a href="stavba.html?id=${s.id}">${esc(nm)}</a></${H}></div>
-<div class="go"><button type="button" class="lnk" data-poptat="${s.id}" aria-label="Chci podobnou stavbu: ${esc(nm)}">Chci podobnou${SIP}</button></div></article>`;
+<div class="go"><button type="button" class="lnk" data-poptat="${s.id}" aria-label="Chci podobnou realizaci: ${esc(nm)}">Chci podobnou${SIP}</button></div></article>`;
   };
   /* Kde montujeme (spec 1.9): jeden řádek se špendlíkem; typy jen pro Jižní Čechy podle spec, ostatní celá ČR */
   const JEN_JC = ["markyzy", "zaluzie", "vnitrni", "screen", "latkove", "site", "velux"]; // samostatné stínění jen Jižní Čechy (klient 7. 12. 2026)
@@ -720,7 +720,7 @@ a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{
     } else if (page === "stavba") {
       const s = najdi(q.get("id") || document.body.dataset.stavba);
       T.push(["realizace.html", "Realizace"]);
-      if (s) T.push([`realizace.html?typ=${s.typ[0]}`, NAZ[s.typ[0]]], ["", s.n]); else T.push(["", "Stavba nenalezena"]);
+      if (s) T.push([`realizace.html?typ=${s.typ[0]}`, NAZ[s.typ[0]]], ["", s.n]); else T.push(["", "Realizace nenalezena"]);
     } else if (page === "region") {
       const r = REG.find(x => x[0] === q.get("r"));
       /* mapa kap. 1.1: regiony visí přímo pod úvodem (patička „Kde stavíme“ není samostatná stránka) */

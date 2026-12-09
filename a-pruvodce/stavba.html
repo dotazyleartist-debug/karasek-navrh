@@ -5,7 +5,7 @@
 <meta charset="utf-8"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Realizace | Karásek s.r.o.</title>
-<meta name="description" content="Hotová stavba Karásek s.r.o.: fotky, co jsme na stavbě dělali, systém, barva a podobné realizace. Showroom Nemanická 5, České Budějovice.">
+<meta name="description" content="Hotová realizace Karásek s.r.o.: fotky, co jsme na této realizaci dělali, systém, barva a podobné realizace. Showroom Nemanická 5, České Budějovice.">
 <meta name="kr:cilova-url" content="https://karasek.cz/reference/&lt;slug&gt;/">
 <script src="seo.js?v=20261207pr" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -263,7 +263,7 @@ section.sec{padding:72px 0}
 
 <header id="hd"></header>
 
-<dialog class="lb" id="lb" aria-label="Fotky stavby" aria-modal="true">
+<dialog class="lb" id="lb" aria-label="Fotky realizace" aria-modal="true">
   <div class="lb-top"><p class="lb-c" id="lbC" aria-live="polite"></p>
     <div class="lb-act"><button type="button" class="lb-ask" id="lbAsk">Chci podobnou</button><button type="button" class="lb-x" id="lbX" aria-label="Zavřít galerii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>Zavřít</button></div></div>
   <div class="lb-stage" id="lbS"></div>
@@ -273,7 +273,7 @@ section.sec{padding:72px 0}
   <div class="lb-strip" id="lbT" aria-label="Náhledy"></div>
 </dialog>
 <main id="obsah">
-<section class="stv" aria-label="Detail stavby"><div class="wrap">
+<section class="stv" aria-label="Detail realizace"><div class="wrap">
   <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><a href="realizace.html">Realizace</a><span aria-hidden="true">/</span><a id="cObl" href="realizace.html?typ=zaskleni">Zasklení pergol a teras</a><span aria-hidden="true">/</span><span aria-current="page" id="cName"></span></nav>
   <p class="note" id="note" role="status" hidden></p>
 
@@ -287,14 +287,14 @@ section.sec{padding:72px 0}
           <button type="button" class="zoom" id="zoom" aria-label="Zvětšit fotku"><img decoding="async" id="mainImg" src="" alt="" fetchpriority="high" width="944" height="708"></button>
           <button type="button" class="launch" id="launch">Zvětšit fotku</button>
         </div>
-        <div class="thumbs" id="thumbs" role="group" aria-label="Další fotky stavby" hidden></div>
+        <div class="thumbs" id="thumbs" role="group" aria-label="Další fotky realizace" hidden></div>
       </div>
       <div class="sum"><button type="button" class="btn btn-red" id="mAsk" data-poptat="">Chci podobnou</button></div>
       <section class="blk blk-par" aria-labelledby="h-par">
-        <h2 id="h-par">Parametry stavby</h2>
+        <h2 id="h-par">Parametry realizace</h2>
         <dl class="par" id="par"></dl>
       </section>
-      <aside class="ask" id="askBox" aria-label="Poptat podobnou stavbu">
+      <aside class="ask" id="askBox" aria-label="Poptat podobnou realizaci">
       <div class="kf-box">
         <dl class="fakta" id="fakta"></dl>
         <button type="button" class="btn btn-red" id="askB" data-poptat="">Chci podobnou</button>
@@ -302,7 +302,7 @@ section.sec{padding:72px 0}
       </div>
       </aside>
       <section class="blk blk-co" id="blkCo" aria-labelledby="h-co">
-        <h2 id="h-co">Co jsme na stavbě dělali</h2>
+        <h2 id="h-co">Co jsme na této realizaci dělali</h2>
         <div class="text" id="text"></div>
       </section>
   </article>
@@ -310,17 +310,17 @@ section.sec{padding:72px 0}
 
 <section id="podobne" class="sec" aria-labelledby="h-pod">
   <div class="wrap">
-    <div class="sek-h"><div><h2 id="h-pod">Podobné stavby</h2><p>Další hotové realizace stejného typu.</p></div></div>
+    <div class="sek-h"><div><h2 id="h-pod">Podobné realizace</h2><p>Další hotové realizace stejného typu.</p></div></div>
     <div class="grid" id="grid"></div>
     <div class="more">
-      <a class="lnk" id="moreF" href="realizace.html">Všechny stavby</a>
+      <a class="lnk" id="moreF" href="realizace.html">Všechny realizace</a>
     </div>
   </div>
 </section>
 
 <section class="dalsi" id="poptavka" aria-labelledby="dh"><div class="wrap dalsi-g">
   <div>
-    <h2 id="dh">Chcete podobnou stavbu?</h2>
+    <h2 id="dh">Chcete podobnou realizaci?</h2>
     <p class="lead2">Napište pár údajů, ozveme se vám a domluvíme další postup.</p>
     <div class="dalsi-mini"><img id="miniImg" src="" alt="" width="120" height="90" loading="lazy" decoding="async"><p id="miniT"></p></div>
     <div class="dalsi-t">
@@ -353,9 +353,9 @@ document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const { s, ok, id } = STAV;
   if (!s) {
-    document.title = "Stavba nenalezena | Karásek s.r.o.";
-    $("#top2").innerHTML = `<div><h1>Stavba nenalezena</h1><p style="margin-top:20px"><a class="btn btn-red" href="realizace.html">Všechny realizace</a></p></div>`;
-    $("#cName").textContent = "Stavba nenalezena";
+    document.title = "Realizace nenalezena | Karásek s.r.o.";
+    $("#top2").innerHTML = `<div><h1>Realizace nenalezena</h1><p style="margin-top:20px"><a class="btn btn-red" href="realizace.html">Všechny realizace</a></p></div>`;
+    $("#cName").textContent = "Realizace nenalezena";
     $$("#podobne,#poptavka,#lb").forEach(e => e.remove());
     return;
   }
@@ -367,7 +367,7 @@ document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
 
   // title, description, JSON-LD: seo.js podle mapy webu (dávka 3b)
 
-  if (!ok) { const n = $("#note"); n.hidden = false; n.innerHTML = `Stavbu${id ? " s číslem " + esc(id) : ""} jsme nenašli, ukazujeme jinou. <a href="realizace.html">Všechny realizace</a>`; }
+  if (!ok) { const n = $("#note"); n.hidden = false; n.innerHTML = `Realizaci${id ? " s číslem " + esc(id) : ""} jsme nenašli, ukazujeme jinou. <a href="realizace.html">Všechny realizace</a>`; }
 
   // drobečky
   const kratky = s.n.length > 44 ? s.n.slice(0, 44).replace(/\s+\S*$/, "") + "…" : s.n;
@@ -527,7 +527,7 @@ document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
   const pod = KR.stavby.filter(x => x.id !== s.id && x.typ.includes(o)).sort((a, b) => sc(b) - sc(a) || b.d.localeCompare(a.d)).slice(0, 3);
   if (!pod.length) $("#podobne").remove();
   else $("#grid").innerHTML = KR.sadaFotek(pod.map(x => KRkarta(x, { f: { typ: o } })).join(""), "(max-width: 820px) 100vw, (max-width: 1100px) 50vw, 420px");
-  $("#moreF").href = "realizace.html?typ=" + o; $("#moreF").textContent = `Všechny stavby: ${oPl.toLowerCase()}`;
+  $("#moreF").href = "realizace.html?typ=" + o; $("#moreF").textContent = `Všechny realizace: ${oPl.toLowerCase()}`;
 })();
 </script>
 <script src="pripominky.js?v=20261208e" defer></script>

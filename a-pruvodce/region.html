@@ -135,7 +135,7 @@ body .rhero h1{font-size:54px;line-height:1.06;letter-spacing:-.03em}
 <section class="sec" aria-labelledby="h-real"><div class="wrap" id="rReal"></div></section>
 <section class="sec" aria-labelledby="h-svc">
   <div class="wrap">
-    <div class="sek-h"><div><h2 id="h-svc">Co pro vás postavíme</h2><p>Typy, parametry a hotové stavby ke každé službě.</p></div><a class="lnk" href="sluzby.html">Všechny služby a typy<svg class="arr" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <div class="sek-h"><div><h2 id="h-svc">Co pro vás postavíme</h2><p>Typy, parametry a hotové realizace ke každé službě.</p></div><a class="lnk" href="sluzby.html">Všechny služby a typy<svg class="arr" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     <ul class="svc" id="rSvc"></ul>
     <p class="note" id="rNote"></p>
     <h3 class="reg-h" id="h-reg">Další regiony</h3>
@@ -143,7 +143,7 @@ body .rhero h1{font-size:54px;line-height:1.06;letter-spacing:-.03em}
   </div>
 </section>
 <section class="dalsi" aria-labelledby="h-dalsi"><div class="wrap dalsi-g">
-  <div><h2 id="h-dalsi">Chcete stavbu ve svém regionu?</h2><p>Pošlete rozměry a pár fotek místa. Poradíme se systémem i postupem.</p></div>
+  <div><h2 id="h-dalsi">Chcete realizaci ve svém regionu?</h2><p>Pošlete rozměry a pár fotek místa. Poradíme se systémem i postupem.</p></div>
   <div class="dalsi-a"><button type="button" class="btn btn-red" data-poptat="">Nezávazná poptávka</button><a class="btn btn-line" href="tel:+420777727328">777 727 328</a>
   <p class="dalsi-x">Infolinka Po–Pá 8–16 · Showroom Nemanická 5, České Budějovice</p></div>
 </div></section>
@@ -167,7 +167,7 @@ body .rhero h1{font-size:54px;line-height:1.06;letter-spacing:-.03em}
   const regL = Object.entries(R).map(([k, x]) => `<li><a class="reg-a" href="region.html?r=${k}"${k === key ? ' aria-current="page"' : ""}>${x.n}</a></li>`).join("");
   if (!r) {
     document.title = "Region nenalezen | Karásek s.r.o.";
-    $("#rBody").innerHTML = `<div class="phd-t"><h1 id="h1">Vyberte region</h1><p class="phd-lead">Tento odkaz na region neznáme. Vyberte jeden z regionů nebo se podívejte na všechny hotové stavby.</p><div class="phd-a"><a class="btn btn-red" href="realizace.html">Všechny realizace</a></div></div>`;
+    $("#rBody").innerHTML = `<div class="phd-t"><h1 id="h1">Vyberte region</h1><p class="phd-lead">Tento odkaz na region neznáme. Vyberte jeden z regionů nebo se podívejte na všechny hotové realizace.</p><div class="phd-a"><a class="btn btn-red" href="realizace.html">Všechny realizace</a></div></div>`;
     $("#rBody").style.gridTemplateColumns = "minmax(0,1fr)";
     $("#rReal").closest("section").remove();
     const so = $("#rSvc").closest("section"); so.innerHTML = `<div class="wrap"><h2 class="sr-only" style="position:absolute;left:-9999px">Další regiony</h2><h3 class="reg-h" style="margin-top:0">Další regiony</h3><ul class="reg">${regL}</ul></div>`; so.classList.remove("soft");
@@ -186,9 +186,9 @@ body .rhero h1{font-size:54px;line-height:1.06;letter-spacing:-.03em}
   </div>
   <figure class="phd-v"><img decoding="async" src="../assets/foto/${hero.id}.jpg" alt="${esc(hero.n)}" width="944" height="708" fetchpriority="high"></figure>`;
   const MAX = 9;
-  $("#rReal").innerHTML = `<div class="sek-h"><div><h2 id="h-real">Realizace ${r.v}</h2><p>${S.length ? "Stavby, u kterých lokalitu uvádíme v popisu realizace." : "Ukázky z tohoto regionu na webu zatím nemáme označené."}</p></div></div>
-${S.length ? `<div class="grid3">${S.slice(0, MAX).map(karta).join("")}</div><p class="vsechny"><a class="lnk" href="realizace.html?lokalita=${r.lok}">Všechny realizace ${r.v} (${S.length})<svg class="arr" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p><p class="note">U většiny zveřejněných staveb lokalitu zatím neuvádíme. Další ukázky najdete ve <a href="realizace.html">všech realizacích</a>.</p>`
-  : `<div class="none"><div><h3>Ukázky ${r.v} připravujeme</h3><p>Mezitím se podívejte na hotové stavby z jiných míst. Systémy i provedení jsou stejné.</p></div><a class="btn btn-line" href="realizace.html">Všechny realizace</a></div><div class="grid3">${jine.map(karta).join("")}</div>`}`;
+  $("#rReal").innerHTML = `<div class="sek-h"><div><h2 id="h-real">Realizace ${r.v}</h2><p>${S.length ? "Realizace, u kterých lokalitu uvádíme v popisu." : "Ukázky z tohoto regionu na webu zatím nemáme označené."}</p></div></div>
+${S.length ? `<div class="grid3">${S.slice(0, MAX).map(karta).join("")}</div><p class="vsechny"><a class="lnk" href="realizace.html?lokalita=${r.lok}">Všechny realizace ${r.v} (${S.length})<svg class="arr" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p><p class="note">U většiny zveřejněných realizací lokalitu zatím neuvádíme. Další ukázky najdete ve <a href="realizace.html">všech realizacích</a>.</p>`
+  : `<div class="none"><div><h3>Ukázky ${r.v} připravujeme</h3><p>Mezitím se podívejte na hotové realizace z jiných míst. Systémy i provedení jsou stejné.</p></div><a class="btn btn-line" href="realizace.html">Všechny realizace</a></div><div class="grid3">${jine.map(karta).join("")}</div>`}`;
   $("#rSvc").innerHTML = SL.map(([k, n, f]) => `<li style="--kc:var(--kat-${k})"><a class="fk" href="kategorie.html?oblast=${k}"><img decoding="async" src="../assets/foto/${f}.jpg" alt="" loading="eager" width="944" height="708"><span class="ft-t"><b>${n}</b><span>${KR.filter({ typ: k }).length} ${KR.stavbyNom(KR.filter({ typ: k }).length)} ve fotogalerii</span></span></a></li>`).join("");
   $("#rNote").innerHTML = key === "jizni-cechy"
     ? "Markýzy, venkovní žaluzie a rolety a vnitřní zastínění realizujeme pouze v Jižních Čechách. <a href=\"kategorie.html?oblast=stineni\">Stínění</a>"

@@ -234,7 +234,7 @@ window.KRkatalog2026 = {
        f = foto ze stavby 18873 (assets/foto), odkazy = typy webu, které na téma navazují. Strany = PDF katalogu. */
     temata: [{
       h: "Ovládání lamel a senzory",
-      p: "Lamely se natáčejí elektricky až o 170°. Natočením regulujete slunce i větrání, po zavření lamely nepropustí vodu. Na stavbě v galerii lamely pohánějí motory Somfy a senzory samy rozpoznají déšť či silný vítr.",
+      p: "Lamely se natáčejí elektricky až o 170°. Natočením regulujete slunce i větrání, po zavření lamely nepropustí vodu. Na realizaci v galerii lamely pohánějí motory Somfy a senzory samy rozpoznají déšť či silný vítr.",
       par: [["Natáčení lamel", "elektricky, až 170°"],
         ["Ovládání", "dálkový ovladač nebo mobilní aplikace"],
         ["Automatika", "volitelný větrný senzor a dešťové čidlo, které lamely samy uzavřou či otevřou"],
@@ -250,7 +250,7 @@ window.KRkatalog2026 = {
       f: ["18873-g4", "Pergola zvenku: lamelová střecha a nosný přední profil"]
     }, {
       h: "Boční uzavření a doplňky",
-      p: "Boky pergoly lze uzavřít navazujícími systémy: sklem, svislými roletami ZIP nebo posuvnými lamelovými stěnami. Na této stavbě je rámové zasklení Combi.",
+      p: "Boky pergoly lze uzavřít navazujícími systémy: sklem, svislými roletami ZIP nebo posuvnými lamelovými stěnami. Na této realizaci je rámové zasklení Combi.",
       par: [["Zasklení", "skleněné výplně rámové i bezrámové"],
         ["Rolety ZIP", "svislé motorické rolety; Screen Zip Lamelovka má šířku pole až 6 m a výšku až 3,5 m"],
         ["Lamelové stěny", "boční posuvné panely Patio Living Tilt k pergole Panorama 2.0"],

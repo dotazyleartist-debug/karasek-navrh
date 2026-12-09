@@ -121,7 +121,7 @@ p{margin:0}
       <h1 id="h1">Nezávazná poptávka</h1>
       <p class="lead">Vyberte, o co máte zájem, a napište pár údajů. Ozveme se vám a domluvíme další postup.</p>
       <p class="note" id="note" role="status" hidden></p>
-      <div class="st" id="st" hidden><img loading="lazy" decoding="async" id="stImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="104" height="78"><div><small>Stavba, o kterou máte zájem</small><b id="stN"></b></div></div>
+      <div class="st" id="st" hidden><img loading="lazy" decoding="async" id="stImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="104" height="78"><div><small>Realizace, o kterou máte zájem</small><b id="stN"></b></div></div>
       <div class="kfw" id="formular">
         <h2 id="fH">Nezávazná poptávka</h2>
         <p class="kf-lead" id="fL">Vyberte, o co máte zájem, a napište pár údajů. Ozveme se vám.</p>
@@ -135,7 +135,7 @@ p{margin:0}
         <ol class="steps">
           <li><span class="n" aria-hidden="true">1</span><h3>Poptávka</h3><p>Napište nebo zavolejte. Stačí fotka a přibližné rozměry, připravíme předběžnou nezávaznou nabídku.</p></li>
           <li><span class="n" aria-hidden="true">2</span><h3>Zaměření</h3><p>Přijedeme, zaměříme a navrhneme řešení přesně pro váš dům.</p></li>
-          <li><span class="n" aria-hidden="true">3</span><h3>Montáž</h3><p>Stavbu vyrobíme a namontujeme. Montujeme po celé České republice.</p></li>
+          <li><span class="n" aria-hidden="true">3</span><h3>Montáž</h3><p>Zakázku vyrobíme a namontujeme. Montujeme po celé České republice.</p></li>
         </ol>
         <p style="margin-top:16px"><a class="lnk" href="postup.html">Celý postup krok za krokem</a></p>
       </section>
@@ -190,7 +190,7 @@ p{margin:0}
   $("#kfEl").addEventListener("kf-rezim", e => { const [h, l] = KRpoptat.nadpis(e.detail.s); $("#fH").textContent = h; $("#fL").textContent = l; });
   const f = KRpoptat.vlozit($("#kfEl"), { id: stavba ? stavba.id : "", oblast });
 
-  if (q.get("id") && !stavba) { const n = $("#note"); n.hidden = false; n.textContent = "Stavbu s číslem " + q.get("id") + " jsme nenašli. Poptávku můžete poslat i tak."; }
+  if (q.get("id") && !stavba) { const n = $("#note"); n.hidden = false; n.textContent = "Realizaci s číslem " + q.get("id") + " jsme nenašli. Poptávku můžete poslat i tak."; }
   if (stavba) {
     $("#st").hidden = false; $("#stImg").src = `../assets/foto/${stavba.id}.jpg`; $("#stN").textContent = stavba.n;
     document.title = `Poptávka: ${stavba.n} | Karásek s.r.o.`;

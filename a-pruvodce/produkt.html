@@ -581,9 +581,9 @@ body{font-size:18px}
   if (!p) {
     document.title = "Typ nenalezen | Karásek s.r.o.";
     main.innerHTML = `<div class="wrap nf"><nav class="crumbs" aria-label="Drobečková navigace" style="padding-left:0"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Typ nenalezen</span></nav>
-<h1>Tento typ jsme nenašli</h1><p>Odkaz je zřejmě starý nebo upravený. Vyberte službu, ve které typ hledáte, nebo se podívejte na hotové stavby.</p>
+<h1>Tento typ jsme nenašli</h1><p>Odkaz je zřejmě starý nebo upravený. Vyberte službu, ve které typ hledáte, nebo se podívejte na hotové realizace.</p>
 <ul class="tl">${Object.keys(NAZ).map(k => `<li><a href="kategorie.html?oblast=${k}">${NAZ[k]}</a></li>`).join("")}</ul>
-<div class="acts"><a class="btn btn-line" href="realizace.html">Hotové stavby</a><button type="button" class="btn btn-red" id="nfAsk">Nezávazná poptávka</button></div></div>`;
+<div class="acts"><a class="btn btn-line" href="realizace.html">Hotové realizace</a><button type="button" class="btn btn-red" id="nfAsk">Nezávazná poptávka</button></div></div>`;
     $("#nfAsk").addEventListener("click", () => KRpoptat({}));
     return;
   }
@@ -643,7 +643,7 @@ body{font-size:18px}
       co: "Boční posuvné panely s hliníkovými lamelami nebo screenovou látkou do otvoru širokého 1 000–7 000 mm a vysokého 550–2 700 mm.",
       pro: "K lamelové pergole Panorama 2.0 a ke carportu. Chrání před větrem a sluncem a přidají soukromí.",
       cena: ["plocha otvoru", "typ lamely (pevná, zkosená, otočná, nebo látka)", "barva"],
-      m: 1, d: ["18873"], pod: "Stavbu s lamelovými stěnami Tilt zatím v realizacích nemáme. Ukazujeme lamelovou pergolu, ke které se systém dodává.",
+      m: 1, d: ["18873"], pod: "Realizaci s lamelovými stěnami Tilt zatím nemáme. Ukazujeme lamelovou pergolu, ke které se systém dodává.",
       dop: [{ h: "Výplně a barvy", d: [["Výplně", "hliníkové lamely FIX, FIX FABRIC, SLOPE, SLOPE ROTATING nebo screenová látka; výplně lze vzájemně kombinovat podle požadovaného stínění a vzhledu"], ["Barvy", "standardně RAL 9006, 9007, 9010, 7016, 8014, DB702, DB703; ostatní RAL na přání"]] }],
       faq: [{ q: "K čemu se lamelové stěny hodí?", a: "Jsou to boční posuvné panely k lamelové pergole Panorama 2.0 a ke carportům. Chrání před větrem, sluncem a částečně i deštěm a přidají pergole soukromí.", z: KAT + "Patio Living Tilt" },
         { q: "Jaké výplně panely mají?", a: "Lamela může být pevná, zkosená nebo otočná, místo lamel jde i screenová látka. Rámy jsou v barvě RAL.", z: KAT + "Patio Living Tilt" },
@@ -708,7 +708,7 @@ body{font-size:18px}
       co: "Hliníková pergola se zastíněním z markýzové látky, kterou jde úplně odsunout. Například pergola ZEN nebo Veranda Box.",
       pro: "Pro terasy, kde nepotřebujete celoroční zastřešení.",
       cena: ["rozměr", "látka", "motor"],
-      m: 1, d: ["17692", "21454"], pod: "Pergolu s látkovou střechou zatím v realizacích nemáme. Ukazujeme stavby s látkovým stíněním pod střechou.",
+      m: 1, d: ["17692", "21454"], pod: "Pergolu s látkovou střechou zatím v realizacích nemáme. Ukazujeme realizace s látkovým stíněním pod střechou.",
       faq: ["pergola.2", { q: "Jak velká může být pergola ZEN?", a: "Pergola ZEN má rozměr maximálně 500 × 500 cm a dodává se i s motorem.", z: W }, "pergola.1"] },
 
     "stineni/markyzy": { h: "Markýzy na terasu", sys: "Klasické, kazetové a výklopné",
@@ -730,7 +730,7 @@ body{font-size:18px}
     "stineni/velux": { h: "Stínění střešních oken Velux",
       co: "Vnitřní i venkovní stínění střešních oken Velux: žaluzie, rolety, plissé, sítě proti hmyzu a další.",
       pro: "Pro podkrovní místnosti se střešními okny Velux.",
-      d: [], pod: "Stínění oken Velux zatím v realizacích nemáme. Ukazujeme stavby se stíněním ze stejné služby.",
+      d: [], pod: "Stínění oken Velux zatím v realizacích nemáme. Ukazujeme realizace se stíněním ze stejné služby.",
       par: [["Sortiment", "žaluzie, rolety, plissé, sítě proti hmyzu"], ["Umístění", "vnitřní i venkovní stínění"]],
       dop: [{ h: "Sortiment Velux", d: [["Vnitřní rolety", "zatemňující, kombinovaná, dvojitě plisovaná, zastiňovací a plisovaná roleta"], ["Žaluzie", "lamelová žaluzie"], ["Venkovní", "venkovní markýza, lehká venkovní roleta, venkovní roleta; montujeme i venkovní rolety se solárním napájením"], ["Další", "síť proti hmyzu"]] },
         { h: "Jak objednat", d: [["Rozměry", "doplňky Velux se neobjednávají podle rozměrů, ale podle kódu okna, nic tedy nemusíte měřit"], ["Co poslat", "kódy oken: pošlete je, nebo je vezměte s sebou do showroomu"]] }],
@@ -740,7 +740,7 @@ body{font-size:18px}
     "stineni/site": { h: "Sítě proti hmyzu",
       co: "Rolovací sítě, sítě s panty a plissé sítě do oken i dveří, v barvách podle vzorníku RAL.",
       pro: "Do oken a dveří. Plissé se hodí tam, kde je málo místa.",
-      d: [], pod: "Sítě proti hmyzu zatím v realizacích nemáme. Ukazujeme stavby se stíněním ze stejné služby.",
+      d: [], pod: "Sítě proti hmyzu zatím v realizacích nemáme. Ukazujeme realizace se stíněním ze stejné služby.",
       par: [["Typy", "rolovací, s panty, plissé"], ["Použití", "okna i dveře"], ["Barvy", "podle vzorníku RAL"], ["Demontáž", "snadná"]],
       dop: [{ h: "Sítě do oken", d: [["Moderní okna", "snadno demontovatelné sítě"], ["Starší okna", "sítě s pružinovými kolíky, případně obrtlíky, které vyžadují vrtání do okna"]] }],
       faq: [{ q: "Jaké sítě proti hmyzu dodáváte?", a: "Rolovací, s panty a plissé, do oken i dveří. Všechny jsou snadno demontovatelné.", z: W },
@@ -756,13 +756,13 @@ body{font-size:18px}
     "stineni/zaluzie": { h: "Venkovní žaluzie a rolety",
       co: "Venkovní žaluzie a rolety na kliku, provázek nebo s motorem. Doplnit lze automatické řízení podle větru.",
       pro: "Proti ostrému slunci i pro soukromí. Realizace pouze v Jižních Čechách.",
-      hc: "Stavba s roletami", d: ["25483", "17392", "17332"], pod: "U těchto staveb jsme montovali rolety, jejich typ ale v popisu realizace uvedený není.",
+      hc: "Realizace s roletami", d: ["25483", "17392", "17332"], pod: "U těchto realizací jsme montovali rolety, jejich typ ale v popisu realizace uvedený není.",
       dop: [{ h: "Náš tip: City Screen", d: [["Co to je", "svislá venkovní kazetová roletka do pergol a před okna bytů a rodinných domů"], ["K čemu", "levné řešení pro snížení teploty v zavřených místnostech nebo ochrana proti slunci v pergole"], ["Mechanismus", "pružinový, montáž i obsluha je velmi jednoduchá"], ["Maximální rozměr", "250 × 250 cm"], ["Vlastní montáž", "rolety prodáváme i pro vlastní montáž"]] }],
       faq: ["stineni.0", { q: "Prodáváte rolety i pro vlastní montáž?", a: "Ano, svislou kazetovou roletku City Screen prodáváme i pro vlastní montáž. Má pružinový mechanismus a maximální rozměr 250 × 250 cm.", z: W }, "stineni.3", "stineni.5"] },
     "stineni/vnitrni": { h: "Vnitřní stínění",
       co: "Hliníkové a dřevěné žaluzie, rolety, duo rolety, plissé a japonské stěny.",
       pro: "Do domu, bytu, pergoly i zimní zahrady. Realizace pouze v Jižních Čechách.",
-      hc: "Stavba s hliníkovými žaluziemi", d: ["21506"], pod: "Ukazujeme zasklenou terasu, kde jsme jako vnitřní stínění montovali hliníkové žaluzie.",
+      hc: "Realizace s hliníkovými žaluziemi", d: ["21506"], pod: "Ukazujeme zasklenou terasu, kde jsme jako vnitřní stínění montovali hliníkové žaluzie.",
       par: [["Sortiment", "hliníkové a dřevěné žaluzie, rolety, duo rolety, plissé, japonské stěny"], ["Rolety", "látkové, s řetízkem nebo motorem, i kazetové"], ["Plissé", "mezi krokve, ovládání tyčkou, vedené na lankách"]],
       faq: [{ q: "Jak se vnitřní rolety ovládají?", a: "Ručně řetízkem, nebo motorem. Dodáváme i kazetové rolety.", z: KAT + "Stínící technika" },
         { q: "Kam se hodí plissé?", a: "Plissé žaluzie se instalují mezi krokve zimní zahrady a ovládají se tyčkou. Do otevřených pergol se nehodí kvůli vlhkosti.", z: [KAT + "Stínící technika", "https://karasek.cz/produkty/stinici-technika/markyzy-pro-zimni-zahrady-a-pergoly/"] },
@@ -941,7 +941,7 @@ body{font-size:18px}
   const dlHtml = dl.length ? `<div class="kd-dl"><h3>Katalogy ke stažení</h3><ul>${dl.map(([n, f, kb]) => `<li><a href="${esc(/^https?:/.test(f) ? f : "../" + f)}" target="_blank" rel="noopener">${esc(nfc(KN[n] || n))}</a><span>${/^https?:/.test(f) ? "na karasek.cz" : "PDF"}, ${vel(kb)}</span></li>`).join("")}</ul><p class="src"><a href="ke-stazeni.html">Všechny dokumenty ke stažení</a></p></div>` : "";
   const parHtml = (KAT26
     ? `<p class="sub">${esc(KAT26.uvod)}</p>${grid(KAT26.systemy)}${DOP.length > 1 && !DOP.some(x => SY[x.h]) ? `<details class="sk-d sk-dal"><summary>Další provedení a parametry (${DOP.length})</summary>${grid(DOP)}</details>` : DOP.length ? grid(DOP) : ""}<p class="src">Podle katalogu Karásek 2026 (${esc(KAT26.zdroj.join(", "))}). Rozměry a provedení upřesníme při zaměření.${DOP.length ? ` Doplněno podle popisu na ${zdroj(p.url, "karasek.cz")}.` : ""}</p>`
-    : web.length || DOP.length ? `${grid(web.concat(DOP))}<p class="src">Údaje z popisu na ${zdroj(p.url, "karasek.cz")}. U konkrétní stavby se rozměry a provedení řídí zaměřením.</p>` : "") + dlHtml;
+    : web.length || DOP.length ? `${grid(web.concat(DOP))}<p class="src">Údaje z popisu na ${zdroj(p.url, "karasek.cz")}. U konkrétní realizace se rozměry a provedení řídí zaměřením.</p>` : "") + dlHtml;
 
   /* video jen tam, kde k typu patří (ID z BRIEF.md) */
   const VID = { "zahrada/celorocni": ["CDzwiIPHD5s", "Patio Living Therm: celoroční zimní zahrada", "../assets/video/video-therm-zimni-zahrada.jpg", "Rostislav Karásek ve video prohlídce temperované zimní zahrady Patio Living Therm."],
@@ -962,15 +962,15 @@ body{font-size:18px}
   const GAL = { "18873": 5, "17372": 3, "29570": 3, "29555": 5, "17845": 5 };
   const gN = hero && GAL[hero.id] || 0;
   const gItems = Array.from({ length: gN }, (_, i) => ({ f: `../assets/foto/${hero.id}-g${i + 1}`, alt: `${hero.n}, fotka ${i + 2}` }));
-  const galHtml = gN ? `<section class="sec" aria-labelledby="hGal" data-blok="galerie"><div class="wrap"><h2 id="hGal">${pod ? "Fotky z podobné stavby" : "Fotky ze stavby"}</h2>
+  const galHtml = gN ? `<section class="sec" aria-labelledby="hGal" data-blok="galerie"><div class="wrap"><h2 id="hGal">${pod ? "Fotky z podobné realizace" : "Fotky z realizace"}</h2>
 <div class="gl${gN === 3 ? " n3" : ""}">${gItems.map((it, i) => `<button type="button" data-i="${i}" aria-label="Zvětšit fotku ${i + 1} z ${gN}"><img src="${it.f}${i ? "-t" : ""}.jpg" alt="${esc(it.alt)}" width="${i ? 480 : 1400}" height="${i ? 360 : 1050}" loading="lazy" decoding="async"></button>`).join("")}</div>
-<p class="gl-p">${esc(hero.n)}. <a href="stavba.html?id=${hero.id}">Celá stavba a popis</a></p></div></section>` : "";
+<p class="gl-p">${esc(hero.n)}. <a href="stavba.html?id=${hero.id}">Celá realizace a popis</a></p></div></section>` : "";
 
   /* podtémata s H2 (bioklima) a srovnání sezonní × celoroční z katalogy-2026.js */
   const temHtml = KAT26 && KAT26.temata ? `<section class="sec" data-blok="podtemata"><div class="wrap">${KAT26.temata.map((t, i) => `<div class="tm"><div><h2 id="hTm${i}">${esc(t.h)}</h2><p class="tp">${esc(t.p)}</p>
 <dl>${t.par.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
 ${t.odkazy ? `<ul class="odk">${t.odkazy.map(([oo, k, n]) => `<li><a href="produkt.html?o=${oo}&amp;p=${k}">${esc(n)}</a></li>`).join("")}</ul>` : ""}</div>
-${t.f ? `<figure class="tm-f"><img src="../assets/foto/${t.f[0]}.jpg" alt="${esc(t.f[1])}" width="1400" height="1050" loading="lazy" decoding="async"><figcaption>${esc(t.f[1])}. Stavba: ${esc((byId(t.f[0].split("-")[0]) || {}).n || "")}</figcaption></figure>` : ""}</div>`).join("")}
+${t.f ? `<figure class="tm-f"><img src="../assets/foto/${t.f[0]}.jpg" alt="${esc(t.f[1])}" width="1400" height="1050" loading="lazy" decoding="async"><figcaption>${esc(t.f[1])}. Realizace: ${esc((byId(t.f[0].split("-")[0]) || {}).n || "")}</figcaption></figure>` : ""}</div>`).join("")}
 <p class="src">Podle katalogů Karásek 2026 (PANORAMA 2.0, PATIO LIVING PILLAR, PATIO LIVING TILT, SCREEN ZIP LAMELOVKA).</p></div></section>` : "";
   const C = KAT26 && KAT26.srovnani;
   const cmpHtml = C ? `<section class="sec" aria-labelledby="hCmp" data-blok="srovnani"><div class="wrap"><h2 id="hCmp">${esc(C.h)}</h2><p class="sub">${esc(C.p)}</p>
@@ -1024,7 +1024,7 @@ ${t.f ? `<figure class="tm-f"><img src="../assets/foto/${t.f[0]}.jpg" alt="${esc
   } else if (panPar.length) {
     heroHtml = `<aside class="ph-pan" style="--kc:var(--kat-${o})" aria-label="${esc(H1)} v kostce"><p class="pp-k">V kostce</p>
 <dl>${panPar.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
-<p class="pp-n">Vlastní fotku tohoto typu zatím nemáme, proto tu neukazujeme cizí stavbu. Rozměry a provedení upřesníme při zaměření zdarma.</p>
+<p class="pp-n">Vlastní fotku tohoto typu zatím nemáme, proto tu neukazujeme cizí realizaci. Rozměry a provedení upřesníme při zaměření zdarma.</p>
 <div class="pp-a"><a href="realizace.html?typ=${o}">${NAZ[o]} v realizacích (${nO})</a><a href="showroom.html">Showroom Nemanická 5</a></div></aside>`;
   }
 
@@ -1078,10 +1078,10 @@ ${temHtml}
 ${cmpHtml}
 ${galHtml}
 ${V ? `<section class="sec" aria-labelledby="hVid" data-blok="video"><div class="wrap"><h2 id="hVid">Video</h2><div class="vwrap"><div class="vid" id="vid" data-yt="${V[0]}"><img src="${vPoster}" alt="${esc(V[3])}" loading="lazy" width="944" height="531"><button type="button" class="btn play"><svg aria-hidden="true" viewBox="0 0 12 12"><path fill="currentColor" d="M2 1l9 5-9 5z"/></svg>Pustit video</button></div><div><h3>${esc(V[1])}</h3><p>${esc(V[3])} Video se načte z YouTube až po kliknutí.</p></div></div></div></section>` : ""}
-<section class="sec" aria-labelledby="hSt" data-blok="vypis-realizaci"><div class="wrap"><h2 id="hSt">${pod ? "Podobné stavby" : dal.length ? `Hotové stavby tohoto typu a další ${NAZ[o].toLowerCase()}` : "Hotové stavby tohoto typu"}</h2>
+<section class="sec" aria-labelledby="hSt" data-blok="vypis-realizaci"><div class="wrap"><h2 id="hSt">${pod ? "Podobné realizace" : dal.length ? `Hotové realizace tohoto typu a další ${NAZ[o].toLowerCase()}` : "Hotové realizace tohoto typu"}</h2>
 ${pod ? `<p class="sub">${esc(T.pod)} Fotky přímo tohoto typu doplňujeme.</p>` : ""}
 <div class="rgrid">${S.slice(0, S.length >= 6 ? 6 : 3).map(s => KRkarta(s, { f })).join("")}${dal.slice(0, 3 - Math.min(S.length, 3)).map(s => KRkarta(s, { f: { typ: o } })).join("")}</div>
-<p class="after"><a class="lnk" href="${qs}">${f.system || f.typ !== o ? "Všechny stavby tohoto systému" : `Všechny stavby: ${NAZ[o]}`} (${nS})</a></p></div></section>
+<p class="after"><a class="lnk" href="${qs}">${f.system || f.typ !== o ? "Všechny realizace tohoto systému" : `Všechny realizace: ${NAZ[o]}`} (${nS})</a></p></div></section>
 ${rvHtml}
 ${FQ.length ? `<section class="sec faq" aria-labelledby="hFaq" data-blok="otazky-faq"><div class="wrap faq-g"><div><h2 id="hFaq">Otázky k typu</h2><p class="sub">Odpovědi vycházejí z katalogů Karásek 2026 a z karasek.cz. Na cokoli dalšího se zeptejte v poptávce nebo po telefonu.</p></div>
 <div>${FQ.map(x => `<details><summary>${esc(x.q)}</summary><div class="fa"><p>${esc(x.a)}</p><span class="fz">Zdroj: ${zdroje(x.z)}</span></div></details>`).join("")}</div></div></section>` : ""}
@@ -1155,7 +1155,7 @@ ${FQ.length ? `<section class="sec faq" aria-labelledby="hFaq" data-blok="otazky
 
   /* fotky ze stavby: lightbox (vzor stavba.html) */
   if (gN) {
-    document.body.insertAdjacentHTML("beforeend", `<dialog class="lb" id="lb" aria-label="Fotky ze stavby"><div class="lb-c" id="lbC" aria-live="polite"></div><div class="lb-stage" id="lbS"></div>
+    document.body.insertAdjacentHTML("beforeend", `<dialog class="lb" id="lb" aria-label="Fotky z realizace"><div class="lb-c" id="lbC" aria-live="polite"></div><div class="lb-stage" id="lbS"></div>
 <button type="button" class="lb-x" aria-label="Zavřít fotky"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <button type="button" class="lb-p" aria-label="Předchozí fotka"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button type="button" class="lb-n" aria-label="Další fotka"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></dialog>`);
