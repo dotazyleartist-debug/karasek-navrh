@@ -270,7 +270,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
     const ca = c => cur(c);
     const realiz = page === "realizace" || page === "stavba" ;
     hd.innerHTML = `<div class="wrap">
-  <a class="hd-logo" href="index.html" aria-label="Karásek s.r.o. – úvod"><img src="../assets/logo.svg?v=20261126" alt="Karásek" width="104" height="52"></a>
+  <a class="hd-logo" href="index.html" aria-label="Karásek s.r.o. – úvod"><img src="../assets/logo.svg?v=20261209a" alt="Karásek" width="104" height="52"></a>
   <nav class="hd-nav" aria-label="Hlavní menu">
     <button type="button" class="hd-sl${["kategorie", "produkt", "sluzby", "region"].includes(page) ? " cur" : ""}" aria-expanded="false" aria-controls="hdMega">Služby</button>
     <a href="realizace.html"${ca(realiz)}>Realizace</a>
@@ -291,7 +291,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
   <div class="low"><span class="lw-q">Nevíte, co vybrat?</span><a class="lnk" href="radce.html">Jak vybrat${SIP}</a><a class="lnk" href="sluzby.html">Všechny služby${SIP}</a><a class="lnk" href="realizace.html">Realizace${SIP}</a><span class="lw-r">Showroom Po–Pá 8–16</span><a class="btn btn-red" href="${ask}" data-hd-ask>Nezávazná poptávka</a></div>
 </div></div>
 <div class="hd-menu" id="hdMenu" role="dialog" aria-modal="true" aria-label="Menu">
-  <div class="hm-top"><img src="../assets/logo.svg?v=20261126" alt="Karásek" width="84" height="42"><button type="button" class="hm-x"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Zavřít</button></div>
+  <div class="hm-top"><img src="../assets/logo.svg?v=20261209a" alt="Karásek" width="84" height="42"><button type="button" class="hm-x"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Zavřít</button></div>
   <div class="hm-c">
     <a class="btn btn-line" href="tel:+420777727328">${TEL.replace("<svg", '<svg width="20" height="20"')}Zavolat 777&nbsp;727&nbsp;328</a>
     <div class="hm-q"><a href="${P.showroom}"${ca(page === "showroom")}>Showroom</a><a href="${P.kontakt}"${ca(page === "kontakt")}>Kontakt</a></div>
@@ -357,7 +357,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
     const li = (h, n, ex = "") => `<li><a href="${h}"${ex}>${n}</a></li>`;
     const fa = (h, n, ex = "") => `<a href="${h}"${ex}>${n}</a>`;
     ft.innerHTML = `<div class="wrap">${slibHtml()}<nav class="cols" aria-label="Mapa webu">
-  <div><img src="../assets/logo-bila.svg?v=20261126" alt="Karásek" width="144" height="72" loading="lazy" decoding="async"><p>Karásek s.r.o.<br><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a><br>Showroom Po–Pá 8–16<br>Infolinka a showroom: <a href="tel:+420777727328">+420&nbsp;777&nbsp;727&nbsp;328</a><br>IČO 25164589</p>
+  <div><img src="../assets/logo-bila.svg?v=20261209a" alt="Karásek" width="144" height="72" loading="lazy" decoding="async"><p>Karásek s.r.o.<br><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a><br>Showroom Po–Pá 8–16<br>Infolinka a showroom: <a href="tel:+420777727328">+420&nbsp;777&nbsp;727&nbsp;328</a><br>IČO 25164589</p>
   </div>
   <div class="fs"><div class="grp">${SL.map(([k, n]) => `<div style="--kc:var(--kat-${k})"><h4><a href="kategorie.html?oblast=${k}">${n}</a></h4><ul>${subL(k)}</ul></div>`).join("")}</div>
     <div class="fl">${fa("realizace.html", "Realizace")}${fa(P.recenze, "Recenze")}${fa(P.videa, "Videa")}${fa("radce.html", "Jak vybrat")}${fa(P.postup, "Jak to probíhá")}${fa(P.showroom, "Showroom")}${fa(P.onas, "O nás")}${fa("https://karasek.cz/blog/", "Blog", ' target="_blank" rel="noopener"')}${fa("ke-stazeni.html", "Ke stažení")}${fa(P.kontakt, "Kontakt")}</div></div>

@@ -7,9 +7,9 @@
 <title>Zimní zahrady, zasklení teras, pergoly a stínění | Karásek</title>
 <meta name="description" content="Rodinná firma z Českých Budějovic od roku 1995: zimní zahrady, zasklení teras, pergoly a stínění. 6500+ realizací. Cenu spočítáme na základě hrubých rozměrů a podkladů zdarma.">
 <meta name="kr:cilova-url" content="https://karasek.cz/">
-<script src="seo.js?v=20261207pr" defer></script>
-<link rel="preload" as="image" href="../assets/video/hero-pc-poster.jpg?v=20261208a" media="(min-width: 821px)" fetchpriority="high">
-<link rel="preload" as="image" href="../assets/video/hero-mobil-poster.jpg?v=20261208a" media="(max-width: 820px)" fetchpriority="high">
+<script src="seo.js?v=20261209a" defer></script>
+<link rel="preload" as="image" href="../assets/video/hero-pc-poster.jpg?v=20261209a" media="(min-width: 821px)" fetchpriority="high">
+<link rel="preload" as="image" href="../assets/video/hero-mobil-poster.jpg?v=20261209a" media="(max-width: 820px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;subset=latin-ext&amp;display=swap" rel="stylesheet">
@@ -116,18 +116,18 @@ p{margin:0}
 .fld:has(select:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 .fld::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .fld.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.pick{--c:var(--line);position:relative;isolation:isolate;display:block;height:210px;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;background:#20282e;transition:box-shadow .2s,transform .2s}
-.pick::before{content:"";position:absolute;inset:0;z-index:1;background:var(--c);mix-blend-mode:color;opacity:.34;transition:opacity .3s}
-.pick::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,12,15,0) 38%,rgba(8,12,15,.8) 100%)}
-.pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.pick b{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px;font-size:21px;font-weight:700;letter-spacing:-.01em;text-shadow:0 1px 12px rgba(0,0,0,.35)}
-.pick b svg{width:19px;height:19px;flex:none;transition:transform .15s}
-.pick:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(15,20,24,.18)!important}
-.pick:hover img{transform:scale(1.05)}
-.pick:hover::before{opacity:.12}
-.pick:hover b svg{transform:translateX(3px)}
+.kk{--c:var(--line);position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:226px;padding:26px 22px 20px;border-radius:16px;overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 2px var(--line);transition:box-shadow .2s,transform .2s}
+.kk[data-a]::before{opacity:1}
+.kk::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--kc,var(--c))}
+.kk-i{display:grid;place-items:center;flex:none;width:116px;height:116px;border-radius:50%;background:color-mix(in srgb,var(--kc,var(--c)) 16%,#fff)}
+.kk-i img{display:block;width:84px;height:84px;object-fit:contain}
+.kk b{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;width:100%;font-size:22px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.kk b svg{width:22px;height:22px;flex:none;color:var(--kc,var(--ink));transition:transform .15s}
+.kk-p{font-size:17px;line-height:1.35;color:var(--muted)}
+.kk:hover,.kk:focus-visible{transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--kc,var(--c)),0 14px 32px rgba(15,20,24,.14)!important}
+.kk:hover b svg{transform:translateX(3px)}
 .rlab{grid-column:1/-1;font-size:16px;font-weight:700;margin:4px 0 -6px}
-.pick[data-a="zahrada"]{--c:var(--zahrada)}.pick[data-a="zaskleni"]{--c:var(--zaskleni)}.pick[data-a="pergola"]{--c:var(--pergola)}.pick[data-a="stineni"]{--c:var(--stineni)}
+.kk[data-a="zahrada"]{--c:var(--zahrada);--kc:var(--kat-zahrada)}.kk[data-a="zaskleni"]{--c:var(--zaskleni);--kc:var(--kat-zaskleni)}.kk[data-a="pergola"]{--c:var(--pergola);--kc:var(--kat-pergola)}.kk[data-a="stineni"]{--c:var(--stineni);--kc:var(--kat-stineni)}
 .proof{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;padding:22px 0 8px;font-size:16px;color:var(--muted);list-style:none;margin:0}
 .proof li{display:flex;align-items:center;gap:8px}
 .proof b{color:var(--ink);font-weight:700}
@@ -281,7 +281,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   html{scroll-behavior:auto}
   .hero video{display:none}
   .track{visibility:hidden}
-  .pick,.btn,.rw,.nv{transition:none}
+  .kk,.btn,.rw,.nv{transition:none}
 }
 
 /* ---------- mobil ---------- */
@@ -317,9 +317,13 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   .panel{grid-template-columns:1fr;grid-template-areas:"h" "picks" "ref" "show";padding:22px 16px 20px;border-radius:20px;gap:16px}
   .panel h2{font-size:24px}
   .picks{grid-template-columns:1fr 1fr;gap:12px}
-  .pick{height:112px}
-  .pick b{font-size:17px;padding:12px 14px}
-  .pick .ok{top:14px;right:8px;width:30px;height:30px}
+  .kk{min-height:0;gap:8px;padding:20px 12px 14px}
+  .kk-i{width:84px;height:84px}
+  .kk-i img{width:66px;height:66px}
+  .kk b{font-size:17px}
+  .kk b svg{width:18px;height:18px}
+  .kk-p{font-size:14.5px}
+  .kk b svg{display:none}
   .refine{grid-template-columns:1fr 1fr;gap:10px}
   .refine .fld:last-child:nth-child(even){grid-column:1/-1}
   .refine .fld{padding-right:34px}
@@ -383,8 +387,6 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 }
 
 /* ---------- doplňky 2026-11-20 ---------- */
-/* dlaždice: silnější ztmavení zespodu, bílý text čitelný i na světlé fasádě */
-.pick::after{background:linear-gradient(180deg,rgba(8,12,15,0) 25%,rgba(8,12,15,.55) 55%,rgba(8,12,15,.88) 100%)}
 /* pás důkazů: 3 položky s vlastní čárovou ikonou (showroom je v pruhu slibu hned pod, bod 4 / design-eye 2. 12.) */
 .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:26px 0 6px}
 .proof li{display:flex;align-items:center;gap:14px;padding:4px 24px;color:var(--ink)}
@@ -420,8 +422,6 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 .panel .show:hover{background:#000}
 .panel .show.off{background:#e9edef;color:var(--ink)}
 @media (max-width:820px){
-  /* nízké dlaždice: tmavší přechod výš, ať je bílý text čitelný i na světlé fasádě */
-  .pick::after{background:linear-gradient(180deg,rgba(8,12,15,.2) 0%,rgba(8,12,15,.66) 38%,rgba(8,12,15,.9) 100%)}
   .proof{grid-template-columns:1fr 1fr;gap:14px 0;padding:20px 0 0}
   .proof li:nth-child(3){grid-column:1/-1}
   .proof li{padding:2px 12px;gap:10px;align-items:flex-start}
@@ -466,27 +466,6 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 .pc .body h3::after{content:"";display:block;width:36px;height:3px;border-radius:2px;background:var(--kc,var(--modra));margin-top:12px}
 .pc .go a.lnk{text-decoration-color:var(--kc,var(--modra));text-decoration-thickness:1.5px;text-underline-offset:5px}
 
-/* přepínač zobrazení kategorií: fotky / ilustrace (připomínka klienta 8. 12.: ikony místo fotek, jen jako návrh) */
-.vw{grid-area:ask;justify-self:end;align-self:center;display:inline-flex;padding:4px;border-radius:999px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
-.vw button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:700 16px/1 var(--f);color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
-.vw button svg{width:20px;height:20px;flex:none}
-.vw button[aria-pressed=true]{background:var(--ink);color:#fff}
-.vw button:not([aria-pressed=true]):hover{color:var(--ink)}
-.vw button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.ill{display:none}
-.ill img{position:static;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.picks.is-ill .pick{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--kc,var(--c)) 45%,#fff)}
-.picks.is-ill .pick>img,.picks.is-ill .pick::before,.picks.is-ill .pick::after{display:none}
-.picks.is-ill .ill{display:block;position:absolute;inset:0;z-index:0}
-.picks.is-ill .pick b{text-shadow:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.9) 45%);padding-top:30px}
-.picks.is-ill .pick:hover{box-shadow:inset 0 0 0 2px var(--kc,var(--c)),0 14px 32px rgba(15,20,24,.14)!important}
-@media (max-width:820px){
-  .vw{grid-area:auto;justify-self:start}
-  .panel{grid-template-areas:"h" "ask" "picks" "ref" "show"}
-  .vw button{min-height:44px;padding:0 16px}
-  .picks.is-ill .pick{height:124px}
-}
-@media (prefers-reduced-motion:reduce){.vw button{transition:none}}
 .hist{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:24px 40px;align-items:start;margin-top:36px;padding:32px 36px;border-radius:var(--r-card);background:var(--soft)}
 .hist b{display:block;font-size:22px;letter-spacing:-.01em;margin-bottom:6px}
 .hist p{margin:0;color:var(--muted);font-size:17px}
@@ -498,7 +477,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 .form-wrap>*{min-width:0}
 @media (max-width:820px){.form-wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261208rw">
+<link rel="stylesheet" href="vzhled.css?v=20261209a">
 </head>
 <body data-page="uvod">
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -519,7 +498,7 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 
 <main id="obsah">
 <div class="hero">
-  <picture><source media="(max-width: 820px)" srcset="../assets/video/hero-mobil-poster.jpg?v=20261208a" width="720" height="1280"><img width="1920" height="1080" decoding="async" fetchpriority="high" class="poster" id="poster" src="../assets/video/hero-pc-poster.jpg?v=20261208a" alt=""></picture>
+  <picture><source media="(max-width: 820px)" srcset="../assets/video/hero-mobil-poster.jpg?v=20261209a" width="720" height="1280"><img width="1920" height="1080" decoding="async" fetchpriority="high" class="poster" id="poster" src="../assets/video/hero-pc-poster.jpg?v=20261209a" alt=""></picture>
   <video id="hv" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="pf" id="pf" aria-hidden="true"><img alt="" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img alt="" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div>
   <div class="shade"></div>
@@ -536,12 +515,11 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 <div class="wrap choose">
   <div class="panel" role="group" aria-labelledby="q">
     <h2 id="q">Co chcete u domu?</h2>
-    <div class="vw" role="group" aria-label="Jak zobrazit kategorie"><button type="button" data-v="foto" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="7" cy="8.5" r="1.4" fill="currentColor"/><path d="M3.5 15l4.5-4.5 3 3 2-2 3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Fotky</button><button type="button" data-v="ill" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V9l7-5 7 5v8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.5 17v-5h5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Ilustrace</button></div>
     <div class="picks" id="picks">
-      <a class="pick" data-a="zahrada" href="kategorie.html?oblast=zahrada"><span class="ill" aria-hidden="true"><img width="720" height="480" loading="lazy" decoding="async" src="../assets/ilustrace/zahrada.webp" srcset="../assets/ilustrace/zahrada-t.webp 480w, ../assets/ilustrace/zahrada.webp 720w" sizes="(max-width: 820px) 46vw, 300px" alt=""></span><img width="1400" height="1054" decoding="async" src="../assets/foto/25190.jpg" srcset="../assets/foto/25190-t.jpg 480w, ../assets/foto/25190-m.jpg 720w, ../assets/foto/25190.jpg 1400w" sizes="(max-width: 820px) 46vw, 300px" alt=""><b>Zimní zahrady<svg aria-hidden="true"><use href="#i-sip"/></svg></b></a>
-      <a class="pick" data-a="zaskleni" href="kategorie.html?oblast=zaskleni"><span class="ill" aria-hidden="true"><img width="720" height="480" loading="lazy" decoding="async" src="../assets/ilustrace/zaskleni.webp" srcset="../assets/ilustrace/zaskleni-t.webp 480w, ../assets/ilustrace/zaskleni.webp 720w" sizes="(max-width: 820px) 46vw, 300px" alt=""></span><img width="480" height="360" decoding="async" src="../assets/foto/17845-t.jpg" srcset="../assets/foto/17845-t.jpg 480w, ../assets/foto/17845-m.jpg 720w, ../assets/foto/17845.jpg 1400w" sizes="(max-width: 820px) 46vw, 300px" alt=""><b>Zasklení pergol a teras<svg aria-hidden="true"><use href="#i-sip"/></svg></b></a>
-      <a class="pick" data-a="pergola" href="kategorie.html?oblast=pergola"><span class="ill" aria-hidden="true"><img width="720" height="480" loading="lazy" decoding="async" src="../assets/ilustrace/pergola.webp" srcset="../assets/ilustrace/pergola-t.webp 480w, ../assets/ilustrace/pergola.webp 720w" sizes="(max-width: 820px) 46vw, 300px" alt=""></span><img width="1400" height="1050" decoding="async" src="../assets/foto/17692.jpg" srcset="../assets/foto/17692-t.jpg 480w, ../assets/foto/17692-m.jpg 720w, ../assets/foto/17692.jpg 1400w" sizes="(max-width: 820px) 46vw, 300px" alt=""><b>Pergoly<svg aria-hidden="true"><use href="#i-sip"/></svg></b></a>
-      <a class="pick" data-a="stineni" href="kategorie.html?oblast=stineni"><span class="ill" aria-hidden="true"><img width="720" height="480" loading="lazy" decoding="async" src="../assets/ilustrace/stineni.webp" srcset="../assets/ilustrace/stineni-t.webp 480w, ../assets/ilustrace/stineni.webp 720w" sizes="(max-width: 820px) 46vw, 300px" alt=""></span><img width="1400" height="1050" decoding="async" src="../assets/foto/21454.jpg" srcset="../assets/foto/21454-t.jpg 480w, ../assets/foto/21454-m.jpg 720w, ../assets/foto/21454.jpg 1400w" sizes="(max-width: 820px) 46vw, 300px" alt=""><b>Stínění<svg aria-hidden="true"><use href="#i-sip"/></svg></b></a>
+      <a class="kk" data-a="zahrada" href="kategorie.html?oblast=zahrada"><span class="kk-i" aria-hidden="true"><img src="../assets/ikony-karasek/ikona-zimni-zahrady.svg" alt="" width="53" height="56" decoding="async"></span><b>Zimní zahrady<svg aria-hidden="true"><use href="#i-sip"/></svg></b><span class="kk-p">Sezonní i celoroční</span></a>
+      <a class="kk" data-a="zaskleni" href="kategorie.html?oblast=zaskleni"><span class="kk-i" aria-hidden="true"><img src="../assets/ikony-karasek/ikona-zaskleni-teras.svg" alt="" width="39" height="56" decoding="async"></span><b>Zasklení pergol a teras<svg aria-hidden="true"><use href="#i-sip"/></svg></b><span class="kk-p">Posuvné sklo na terasu i do pergoly</span></a>
+      <a class="kk" data-a="pergola" href="kategorie.html?oblast=pergola"><span class="kk-i" aria-hidden="true"><img src="../assets/ikony-karasek/ikona-pergoly.svg" alt="" width="53" height="56" decoding="async"></span><b>Pergoly<svg aria-hidden="true"><use href="#i-sip"/></svg></b><span class="kk-p">Střecha nad terasou, i lamelová</span></a>
+      <a class="kk" data-a="stineni" href="kategorie.html?oblast=stineni"><span class="kk-i" aria-hidden="true"><img src="../assets/ikony-karasek/ikona-stinici-technika.svg" alt="" width="55" height="56" decoding="async"></span><b>Stínění<svg aria-hidden="true"><use href="#i-sip"/></svg></b><span class="kk-p">Markýzy, rolety, žaluzie, baldachýny</span></a>
     </div>
     <div class="refine" role="group" aria-labelledby="rlab">
       <p class="rlab" id="rlab">Nebo hledejte v hotových realizacích</p>
@@ -691,14 +669,14 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 <div class="lbbg" id="lbbg" hidden></div>
 
 <footer id="kontakt"></footer>
-<script src="web.js?v=20261208fx"></script>
+<script src="web.js?v=20261209a"></script>
 
 <div class="mbar">
   <a class="call" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328"><svg aria-hidden="true"><use href="#i-tel"/></svg></a>
   <button type="button" class="btn btn-red" data-ask="">Nezávazná poptávka</button>
 </div>
 
-<script src="realizace-data.js?v=20261204hod2"></script>
+<script src="realizace-data.js?v=20261209a"></script>
 <script>
 (() => {
   const $ =(s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -708,11 +686,11 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   // --- hero video ---
   let hoverAt = 0, hoverOff = 0;
   const v = $("#hv"), poster = $("#poster"), prog = $("#prog");
-  const pst = mobile ? "../assets/video/hero-mobil-poster.jpg?v=20261208a" : "../assets/video/hero-pc-poster.jpg?v=20261208a";
+  const pst = mobile ? "../assets/video/hero-mobil-poster.jpg?v=20261209a" : "../assets/video/hero-pc-poster.jpg?v=20261209a";
   poster.src = pst; v.poster = pst;
   // TOP-CR U2 (28. 11. 2026): mobil video nestahuje sám (2,3 MB) – plakát + „Přehrát video“; slova se točí podle hodin, po spuštění podle videa
   let vidOn = false;
-  const startVid = () => { if (!vidOn) { vidOn = true; v.preload = "auto"; v.src = mobile ? "../assets/video/hero-mobil.mp4?v=20261208a" : "../assets/video/hero-pc.mp4?v=20261208a"; } return v.play().catch(() => {}); };
+  const startVid = () => { if (!vidOn) { vidOn = true; v.preload = "auto"; v.src = mobile ? "../assets/video/hero-mobil.mp4?v=20261209a" : "../assets/video/hero-pc.mp4?v=20261209a"; } return v.play().catch(() => {}); };
   if (!reduce) {
     if (!mobile) startVid();
     const T0 = performance.now(), LOOP = 16; // 4 slova × 4 s = délka smyčky videa
@@ -922,21 +900,6 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
   }
 })();
 </script>
-<script>
-(function(){
-  var box=document.getElementById("picks"); if(!box) return;
-  var bt=document.querySelectorAll(".vw button");
-  function nast(v,uloz){
-    box.classList.toggle("is-ill",v==="ill");
-    bt.forEach(function(b){ b.setAttribute("aria-pressed",b.getAttribute("data-v")===v?"true":"false"); });
-    if(uloz){ try{ localStorage.setItem("kr-pick-view",v); }catch(e){} }
-  }
-  bt.forEach(function(b){ b.addEventListener("click",function(){ nast(b.getAttribute("data-v"),true); }); });
-  var v="foto"; try{ v=localStorage.getItem("kr-pick-view")||"foto"; }catch(e){}
-  if(/[?&]kat=ill/.test(location.search)) v="ill";
-  nast(v==="ill"?"ill":"foto",false);
-})();
-</script>
-<script src="pripominky.js?v=20261208e" defer></script>
+<script src="pripominky.js?v=20261209a" defer></script>
 </body>
 </html>
