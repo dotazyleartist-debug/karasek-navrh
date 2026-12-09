@@ -316,6 +316,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
     hd.className = "hd";
     const ca = c => cur(c);
     const realiz = page === "realizace" || page === "stavba" ;
+    const blog = page === "blog" || page === "clanek"; /* článek je součást blogu */
     hd.innerHTML = `<div class="hd-in"><div class="hd-top"><div class="wrap hd-tw">
   <span class="hd-tl">Showroom v Českých Budějovicích · Po–Pá 8–16</span>
   <div class="hd-tr">
@@ -333,7 +334,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
     <a href="${P.postup}"${ca(page === "postup")}>Jak to probíhá</a>
     <a href="${P.showroom}"${ca(page === "showroom")}>Showroom</a>
     <a href="${P.onas}"${ca(page === "onas")}>O nás</a>
-    <a href="https://karasek.cz/blog/" target="_blank" rel="noopener">Blog</a>
+    <a href="blog.html"${ca(blog)}>Blog</a>
     <a href="${P.kontakt}"${ca(page === "kontakt")}>Kontakt</a>
   </nav>
   <a class="hd-tel" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328">${TEL}<span>+420&nbsp;777&nbsp;727&nbsp;328</span></a>
@@ -364,7 +365,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
     <li><a href="${P.postup}"${ca(page === "postup")}>Jak to probíhá${SIP}</a></li>
     <li><a href="${P.recenze}"${ca(page === "recenze")}>Recenze${SIP}</a></li>
     <li><a href="${P.onas}"${ca(page === "onas")}>O nás${SIP}</a></li>
-    <li><a href="https://karasek.cz/blog/" target="_blank" rel="noopener">Blog${SIP}</a></li>
+    <li><a href="blog.html"${ca(blog)}>Blog${SIP}</a></li>
   </ul>
   <p class="hm-adr">Showroom: <a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a> · Po–Pá 8–16</p>
 </div></div>`;
@@ -445,7 +446,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
   <div><img src="../assets/logo-bila.svg?v=20261209a" alt="Karásek" width="144" height="72" loading="lazy" decoding="async"><p>Karásek s.r.o.<br><a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a><br>Showroom Po–Pá 8–16<br>Infolinka a showroom: <a href="tel:+420777727328">+420&nbsp;777&nbsp;727&nbsp;328</a><br>IČO 25164589</p>
   </div>
   <div class="fs"><div class="grp">${SL.map(([k, n]) => `<div style="--kc:var(--kat-${k})"><h4><a href="kategorie.html?oblast=${k}">${n}</a></h4><ul>${subL(k)}</ul></div>`).join("")}</div>
-    <div class="fl">${fa("realizace.html", "Realizace")}${fa(P.recenze, "Recenze")}${fa(P.videa, "Videa")}${fa("radce.html", "Jak vybrat")}${fa(P.postup, "Jak to probíhá")}${fa(P.showroom, "Showroom")}${fa(P.onas, "O nás")}${fa("https://karasek.cz/blog/", "Blog", ' target="_blank" rel="noopener"')}${fa("ke-stazeni.html", "Ke stažení")}${fa(P.kontakt, "Kontakt")}</div></div>
+    <div class="fl">${fa("realizace.html", "Realizace")}${fa(P.recenze, "Recenze")}${fa(P.videa, "Videa")}${fa("radce.html", "Jak vybrat")}${fa(P.postup, "Jak to probíhá")}${fa(P.showroom, "Showroom")}${fa(P.onas, "O nás")}${fa("blog.html", "Blog")}${fa("ke-stazeni.html", "Ke stažení")}${fa(P.kontakt, "Kontakt")}</div></div>
 </nav>
   <div class="fb">  <div class="os"><img src="../assets/lide/sauer.jpg" alt="" width="52" height="52" loading="lazy" decoding="async"><p><b>Ing. Nick Sauer</b>obchodně-technický specialista<br><a href="tel:+420777141490">+420&nbsp;777&nbsp;141&nbsp;490</a><br><a href="mailto:sauer@karasek.cz">sauer@karasek.cz</a></p></div>
   <div class="rt" aria-label="Hodnocení zákazníků"><div class="rc"><span class="rl"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="#4285F4" d="M23 12.27c0-.8-.07-1.56-.2-2.27H12v4.3h6.17a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.17-2 3.43-4.95 3.43-8.43z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1.03 7.57-2.8l-3.7-2.9c-1.03.7-2.35 1.1-3.87 1.1-2.97 0-5.5-2-6.4-4.7H1.77v2.97A11.4 11.4 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.6 14.7a6.9 6.9 0 0 1 0-4.4V7.33H1.77a11.4 11.4 0 0 0 0 10.34z"/><path fill="#EA4335" d="M12 4.75c1.68 0 3.18.58 4.37 1.7l3.28-3.28A11.4 11.4 0 0 0 1.77 7.33L5.6 10.3C6.5 7.6 9.03 4.75 12 4.75z"/></svg></span><span class="rv"><b>4,9</b><span class="st" aria-hidden="true">★★★★★</span></span><span class="rs">Google <em>ze 110 recenzí</em></span></div><div class="rc"><span class="rl fz">Firmy<i>.cz</i></span><span class="rv"><b>98,9 %</b></span><span class="rs">pozitivních <em>z 38 hodnocení</em></span></div></div>
@@ -788,7 +789,7 @@ a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{
   /* ---------- drobečková navigace (dávka 2, 28. 11. 2026): jedna sdílená funkce pro všechny stránky kromě úvodu.
      Cesta podle data-page, data-oblast a parametrů o/p (produkt), id (stavba), r (region); vyplní každé nav.crumbs na stránce,
      stránka bez něj dostane nové nahoře v main. Spouští se po skriptech stránky (DOMContentLoaded). JSON-LD zatím ne. */
-  const STR = { realizace: "Realizace", radce: "Jak vybrat", postup: "Jak to probíhá", showroom: "Showroom", onas: "O nás", kontakt: "Kontakt",
+  const STR = { realizace: "Realizace", blog: "Blog", radce: "Jak vybrat", postup: "Jak to probíhá", showroom: "Showroom", onas: "O nás", kontakt: "Kontakt",
     poptavka: "Nezávazná poptávka", videa: "Videa", kestazeni: "Ke stažení", recenze: "Recenze", sluzby: "Služby", gdpr: "Ochrana osobních údajů", cookies: "Cookies", nenalezeno: "Stránka nenalezena" };
   const NAZ = Object.fromEntries(SL.map(([k, n]) => [k, n]));
   const cesta = () => {

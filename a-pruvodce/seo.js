@@ -40,6 +40,7 @@
     "realizace": ["/realizace/","Realizace zimních zahrad, zasklení a pergol | Karásek","957 zveřejněných realizací z více než 6500 realizací. Filtrujte podle typu, systému, barvy a kraje, u každé realizace fotky a parametry.","Naše realizace: zimní zahrady, zasklení teras, pergoly a stínění"],
     "realizace:archiv": ["/kategorie/<typ>/","Realizace {termín} – fotky a parametry | Karásek (vzor)","Hotové realizace {termín} od Karáska: fotky, systém, barva a kraj u každé realizace. Cenu podobného výrobku vám rádi spočítáme zdarma. (vzor)","Realizace: {název termínu} (např. „Realizace: Patio Living Move“)"],
     "stavba": ["/reference/<slug>/","Sezonní zimní zahrada RAL 7016, PCD 16 – realizace Karásek","Sezonní zimní zahrada napojená na původní pergolu: antracit RAL 7016, střecha z polykarbonátu 16 mm, sklon 11°, LED. Fotky, video a parametry.","název realizace (např. „Sezonní zimní zahrada, napojená na původní pergolu, antracit 7016, PCD 16“)"],
+    "blog": ["/blog/","Blog: zimní zahrady, zasklení, pergoly a stínění | Karásek","Články rodinné firmy Karásek o zimních zahradách, zasklení teras, pergolách a stínění: ceny, výběr systému, údržba v zimě a hotové realizace.","Blog"],
     "recenze": ["/recenze/","Recenze zákazníků z Googlu a Seznamu | Karásek","Hodnocení zákazníků z Googlu a Firmy.cz se zdrojem a datem. Přečtěte si, jak u nás proběhla poptávka, zaměření i montáž.","Co říkají zákazníci"],
     "radce": ["/radce/","Rádce: zimní zahrady, zasklení a pergoly | Karásek","Odpovědi na otázky před nákupem: co ovlivní cenu, stavební povolení, sníh, údržba, sklo nebo polykarbonát. Z našich článků a praxe.","Rádce: vše o zimních zahradách, zasklení, pergolách a stínění"],
     "postup": ["/jak-to-probiha/","Jak probíhá zakázka: od poptávky po montáž | Karásek","Šest kroků od poptávky po montáž: schůzka ve vzorkovně, zaměření, projekt a smlouva, výroba a montáž za 1–3 dny. Záloha 60 %, doplatek po kontrole.","Jak spolupráce probíhá"],
@@ -61,7 +62,7 @@
   const SOUBOR = { "index.html": "uvod", "": "uvod", "sluzby.html": "sluzby", "kategorie.html": "kategorie", "produkt.html": "produkt", "realizace.html": "realizace",
     "stavba.html": "stavba", "recenze.html": "recenze", "radce.html": "radce", "postup.html": "postup", "showroom.html": "showroom", "o-nas.html": "onas",
     "kontakt.html": "kontakt", "poptavka.html": "poptavka", "dekujeme.html": "dekujeme", "videa.html": "videa", "region.html": "region",
-    "ochrana-osobnich-udaju.html": "gdpr", "cookies.html": "cookies", "clanek.html": "clanek" };
+    "ochrana-osobnich-udaju.html": "gdpr", "cookies.html": "cookies", "clanek.html": "clanek", "blog.html": "blog" };
   const SLUZBA = { zahrada: "Zimní zahrady", zaskleni: "Zasklení pergol a teras a pergol", pergola: "Pergoly", stineni: "Stínění" };
   const KRAJ = { "jizni-cechy": "Jihočeský kraj", plzensko: "Plzeňský kraj", vysocina: "Kraj Vysočina" };
   /* archivy realizací: doložená je jen /kategorie/zimni-zahrady/; ostatní termíny typů NEOVĚŘENO (O-TEC-2), proto parametr na /realizace/.
@@ -96,7 +97,7 @@
       const r = (window.KRclanky || []).find(x => x[0] === q.get("c"));
       if (!r) return { klic: "clanek", nf: true };
       return { klic: "clanek", c: r, url: `${K}/${r[0]}/`, h1: r[1], title: `${r[1]} | Karásek s.r.o.`, desc: r[4] || undefined,
-        img: r[5] ? abs(`../assets/clanky/${r[5]}`) : undefined };
+        img: r[5] ? abs(`../assets/blog/${r[5].replace(/\.\w+$/, "")}.webp`) : undefined };
     }
     if (p === "realizace") {
       const f = filtry(q);
@@ -158,7 +159,7 @@
   const drobky = () => {
     if (page() === "clanek") {
       const I = info(); if (!I.c) return null;
-      const C = [["index.html", "Úvod"], ["radce.html", "Jak vybrat"], ["", I.h1]];
+      const C = [["index.html", "Úvod"], ["blog.html", "Blog"], ["", I.h1]];
       return { "@type": "BreadcrumbList", itemListElement: C.map(([h, n], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: i === C.length - 1 ? I.url : cil(abs(h)) })) };
     }
     if (typeof window.KRcesta !== "function") return null;
@@ -191,6 +192,12 @@
       const L = [...new Map([...document.querySelectorAll('main a[href*="stavba.html?id="]')].map(a => [new URL(a.href).searchParams.get("id"), a])).keys()].map(stavba).filter(Boolean);
       G.push({ ...web, "@type": "CollectionPage", ...(p === "realizace" ? { mainEntity: { "@type": "ItemList", numberOfItems: L.length,
         itemListElement: L.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.n, url: s.odkaz })) } } : {}) });
+    }
+    /* blog: výpis článků jako CollectionPage + ItemList (adresy článků zůstávají v kořeni webu /<slug>/) */
+    if (p === "blog") {
+      const A = (window.KRclanky || []).filter(r => !(window.KRblogSkryt || []).includes(r[0]));
+      G.push({ ...web, "@type": "CollectionPage", mainEntity: { "@type": "ItemList", numberOfItems: A.length,
+        itemListElement: A.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r[1], url: `${K}/${r[0]}/` })) } });
     }
     if (p === "clanek" && I.c) {
       G.push({ "@type": "BlogPosting", "@id": I.url + "#clanek", headline: I.h1, ...(I.desc ? { description: I.desc } : {}), url: I.url,

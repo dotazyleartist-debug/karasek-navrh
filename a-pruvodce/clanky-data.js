@@ -119,3 +119,18 @@ window.KRclanky = [["zaskleni-pergoly-patio-living-therm-realizace-jizni-cechy",
 ["hlinikova-nebo-drevena-pergola","Hliníková nebo dřevěná pergola?","2014-02-17",["Zasklívací systémy a pergoly"],"Je-li pro Vás uvedený titulek zajímavý, zřejmě uvažujete o výstavbě nějaké konstrukce se střešní krytinou a právě hledáte informace, které vám pomohou ke správn","729-0.jpg"],
 ["jak-na-plastove-shrnovaci-dvere","Jak na plastové shrnovací dveře","2014-02-03",[],"Téma shrnovacích dveří již znáte medializované z dřívějších dob. Přesto je toto zboží stále jedno z nejvhodnějších, když povážíme cenu a výkon. Když bych rozděl","727-0.jpg"],
 ["na-co-si-dat-pozor-pri-nakupu-markyzy","Na co si dát pozor při nákupu markýzy?","2014-01-26",["Markýzy a stínící technika"],"Jak se horizontální markýza vybírá a podle jakých parametrů si ji vybrat jako vhodnou alternativu právě pro vaší terasu, balkon? Na úvod ještě upřesním pojem ho","719-0.jpg"]];
+
+/* Blog (9. 12. 2026): témata pro filtr výpisu a související články. Článek může patřit do víc témat; první je hlavní (štítek na kartě).
+   Rubriky starého blogu se překrývají („Zasklívací systémy a pergoly“), proto rozhoduje i název článku. */
+window.KRtemata = [["zahrady", "Zimní zahrady"], ["zaskleni", "Zasklení"], ["pergoly", "Pergoly"], ["stineni", "Stínění"], ["ostatni", "Ostatní"]];
+/* články, které na karasek.cz/blog/ už nejsou (stažená akce) – ve výpisu se neukazují, odkaz na ně dál funguje */
+window.KRblogSkryt = ["podzimni-akce-teplo-na-terase-jako-darek-k-realizaci"];
+window.KRtema = r => {
+  const k = r[3], n = r[1].toLowerCase(), o = [];
+  if (k.includes("Markýzy a stínící technika") || /markýz|stín|screen|žaluzi|baldach|rolet/.test(n)) o.push("stineni");
+  if (k.includes("Zimní zahrady") || /zimní zahrad/.test(n)) o.push("zahrady");
+  if (/zaskl|sklo|skel|patio living|combi|posuvn|shrnovac|dveř/.test(n) || (k.includes("Zasklívací systémy a pergoly") && !/pergol|přístřeš/.test(n))) o.push("zaskleni");
+  if (k.includes("Pergoly") || k.includes("Bioklimatické pergoly") || /pergol|přístřeš|zastřešení|carport/.test(n)) o.push("pergoly");
+  if (o[0] === "stineni" && o.length > 1 && !/markýz|stín|screen|žaluzi|baldach|rolet/.test(n)) o.push(o.shift());
+  return o.length ? o : ["ostatni"];
+};

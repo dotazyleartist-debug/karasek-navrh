@@ -5,9 +5,9 @@
 <meta charset="utf-8"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Článek | Karásek s.r.o.</title>
-<meta name="description" content="Článek z rádce Karásek s.r.o.: zimní zahrady, zasklení teras, pergoly a stínění.">
+<meta name="description" content="Článek z blogu Karásek s.r.o.: zimní zahrady, zasklení teras, pergoly a stínění.">
 <meta name="kr:cilova-url" content="https://karasek.cz/">
-<script src="seo.js?v=20261209a" defer></script>
+<script src="seo.js?v=20261209m" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;subset=latin-ext&amp;display=swap" rel="stylesheet">
@@ -112,6 +112,7 @@ body.rytmus #obsah>section.clsec{padding-top:0}
 .cl h1{font-size:46px;line-height:1.08;letter-spacing:-.03em}
 .cl .meta{margin-top:14px;font-size:15px;font-weight:600;color:var(--muted)}
 .cl .hl{margin-top:28px;border-radius:var(--r-card);width:100%;height:auto;aspect-ratio:auto;max-height:560px;object-fit:contain;object-position:top;background:var(--soft)}
+.cl .meta a{color:var(--ink);text-underline-offset:4px}
 .tx{margin-top:32px;font-size:18px;line-height:1.7}
 .tx>*+*{margin-top:16px}
 .tx h2{font-size:30px;line-height:1.2;margin-top:40px}
@@ -140,11 +141,22 @@ body.rytmus #obsah>section.clsec{padding-top:0}
 .side{position:sticky;top:110px;align-self:start;display:grid;gap:16px;padding:24px;border-radius:var(--r-card);background:var(--soft)}
 .side h2{font-size:22px}
 .side p{font-size:16px;color:var(--muted)}
-.dal{margin-top:var(--sek-y,64px);border-top:1px solid var(--ink)}
-.dal h2{font-size:26px;margin:20px 0 8px}
-.dal a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-weight:700;text-decoration:none}
-.dal a:hover{text-decoration:underline;text-underline-offset:4px}
-.dal small{display:block;font-weight:600;color:var(--muted);font-size:14px;margin-top:2px}
+/* související články z blogu: 3 karty se stejnou kresbou jako výpis blog.html */
+.sou{padding:var(--sek-y,88px) 0 0}
+.sou-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin-bottom:28px;border-top:1px solid var(--ink);padding-top:24px}
+.sou-h h2{font-size:30px;letter-spacing:-.02em}
+.sou-h a{font-weight:700;text-underline-offset:5px}
+.sou ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;margin:0;padding:0}
+.sou li{min-width:0}
+.bk{display:grid;gap:10px;align-content:start;text-decoration:none;color:var(--ink)}
+.bk-f{display:block;aspect-ratio:3/2;border-radius:var(--r-card);overflow:hidden;background:var(--soft)}
+.bk-f img{width:100%;height:100%;object-fit:cover}
+.bk-m{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:14px;font-weight:600;color:var(--muted)}
+.bk-m em{font-style:normal;color:var(--ink)}
+.bk b{font-size:20px;line-height:1.28;letter-spacing:-.012em}
+.bk:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+@media (max-width:1023px){ .sou ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .sou li:nth-child(3){display:none} }
+@media (max-width:820px){ .sou{padding-top:56px} .sou-h h2{font-size:24px} .sou ul{grid-template-columns:minmax(0,1fr);gap:32px} .sou li:nth-child(3){display:block} }
 @media (max-width:1100px){ .cl{grid-template-columns:minmax(0,1fr);gap:32px} .side{display:none} } /* pod 1100 px by boční box stál hned nad .dalsi = dvě stejné výzvy za sebou; .dalsi stačí */
 @media (max-width:820px){
   .cl{padding:12px 0 0}
@@ -170,16 +182,16 @@ body.rytmus #obsah>section.clsec{padding-top:0}
       <p class="meta" id="meta"></p>
       <div class="tx" id="tx"><p>Načítáme článek…</p></div>
       <p class="src" id="src"></p>
-      <nav class="dal" id="dal" aria-labelledby="h-dal" hidden><h2 id="h-dal">Další články k tématu</h2><div id="dalL"></div></nav>
     </article>
     <aside class="side" aria-labelledby="h-side">
       <h2 id="h-side">Chcete to spočítat pro váš dům?</h2>
       <p>Pošlete nám pár fotek a přibližné rozměry. Cenu spočítáme na základě hrubých rozměrů a podkladů zdarma.</p>
       <a class="btn btn-red" href="poptavka.html">Nezávazná poptávka</a>
       <a class="lnk" href="tel:+420777727328">Zavolat +420 777 727 328</a>
-      <a class="lnk" href="radce.html">Všechny články a rady</a>
+      <a class="lnk" href="blog.html">Všechny články na blogu</a>
     </aside>
   </div>
+  <nav class="sou" id="dal" aria-labelledby="h-dal" hidden><div class="sou-h"><h2 id="h-dal">Související články</h2><a href="blog.html">Všechny články na blogu</a></div><ul id="dalL"></ul></nav>
 </div></section>
 <section class="dalsi" aria-labelledby="h-dalsi"><div class="wrap dalsi-g">
   <div><h2 id="h-dalsi">Chcete to řešit u svého domu?</h2><p>Pošlete rozměry a pár fotek místa. Cenu spočítáme na základě hrubých rozměrů a podkladů zdarma.</p></div>
@@ -191,8 +203,8 @@ body.rytmus #obsah>section.clsec{padding-top:0}
 <footer id="kontakt"></footer>
 
 <script src="realizace-data.js?v=20261209a"></script>
-<script src="web.js?v=20261209j"></script>
-<script src="clanky-data.js?v=20261209a"></script>
+<script src="web.js?v=20261209m"></script>
+<script src="clanky-data.js?v=20261209m"></script>
 <script>
 /* Článek ze starého webu (převod 30. 11. 2026): text v clanky/<slug>.js je převzatý doslovně a očištěný jen o značky,
    odkazy na karasek.cz vedou na odpovídající stránky prototypu. Načítá se skriptem (funguje i ze souboru). */
@@ -202,9 +214,10 @@ body.rytmus #obsah>section.clsec{padding-top:0}
   const L = window.KRclanky || [];
   const q = new URLSearchParams(location.search).get("c") || "";
   const row = L.find(r => r[0] === q);
+  const TN = Object.fromEntries(window.KRtemata || []);
   const MES = ["ledna", "února", "března", "dubna", "května", "června", "července", "srpna", "září", "října", "listopadu", "prosince"];
   const datum = d => { const [y, m, dd] = d.split("-"); return `${+dd}. ${MES[+m - 1]} ${y}`; };
-  const drob = n => { const c = $("nav.crumbs"); if (c) c.innerHTML = `<a href="index.html">Úvod</a><span aria-hidden="true">/</span><a href="radce.html">Jak vybrat</a><span aria-hidden="true">/</span><span aria-current="page" title="${esc(n)}">${esc(n)}</span>`; };
+  const drob = n => { const c = $("nav.crumbs"); if (c) c.innerHTML = `<a href="index.html">Úvod</a><span aria-hidden="true">/</span><a href="blog.html">Blog</a><span aria-hidden="true">/</span><span aria-current="page" title="${esc(n)}">${esc(n)}</span>`; };
   const nenalezen = () => {
     document.title = "Článek nenalezen | Karásek s.r.o.";
     $("#h1").textContent = "Článek nenalezen";
@@ -216,8 +229,12 @@ body.rytmus #obsah>section.clsec{padding-top:0}
     const md = document.querySelector('meta[name="description"]'); if (md && a.popis) md.content = a.popis;
     const mc = document.querySelector('meta[name="kr:cilova-url"]'); if (mc) mc.content = a.odkaz;
     $("#h1").textContent = a.n;
-    $("#meta").textContent = [datum(a.d), a.kat.join(", ")].filter(Boolean).join(" · ");
-    $("#tx").innerHTML = (a.hl ? `<img class="hl" src="../assets/clanky/${a.hl}" alt="" width="1200" height="750" decoding="async" onerror="this.remove()">` : "") + a.h;
+    const tem = (row ? window.KRtema(row) : []).filter(k => k !== "ostatni");
+    $("#meta").innerHTML = `<time datetime="${esc(a.d)}">${datum(a.d)}</time>` + tem.map(k => ` · <a href="blog.html?tema=${k}">${esc(TN[k])}</a>`).join("");
+    $("#tx").innerHTML = (a.hl ? `<img class="hl" src="../assets/blog/${a.hl.replace(/\.\w+$/, "")}.webp" alt="" width="1200" height="750" decoding="async" fetchpriority="high">` : "") + a.h;
+    /* rozbité HTML starého webu: po odstraněné galerii zůstaly samostatné <br> a prázdné odstavce, které dělaly díru v textu */
+    [...$("#tx").children].forEach(e => { if (e.tagName === "BR" || (/^(P|DIV|SPAN)$/.test(e.tagName) && !e.textContent.trim() && !e.querySelector("img,iframe,video,table"))) e.remove(); });
+    $("#tx").querySelectorAll("p").forEach(p => { while (p.lastElementChild && p.lastElementChild.tagName === "BR" && !(p.lastChild.nodeType === 3 && p.lastChild.textContent.trim())) p.lastElementChild.remove(); });
     /* „EEAT“ je interní pojem, čtenáři ukážeme „O autorovi“ */
     $("#tx").querySelectorAll("h2,h3,h4,strong,b").forEach(e => { if (/EEAT/.test(e.textContent)) e.textContent = e.textContent.replace(/(?:O autorovi\s*\()?\s*EEAT\s+Medailonek\s*\)?/i, "O autorovi").replace(/EEAT/g, "O autorovi"); });
     /* tabulky: na mobilu karty, popisek buňky z hlavičky */
@@ -227,10 +244,20 @@ body.rytmus #obsah>section.clsec{padding-top:0}
       if (!hr.parentElement.matches("thead")) hr.classList.add("hdr");
       rows.slice(1).forEach(r => [...r.cells].forEach((c, i) => { if (hs[i]) c.dataset.l = hs[i]; }));
     });
-    $("#tx").querySelectorAll("img").forEach(i => i.addEventListener("error", () => i.remove()));
+    $("#tx").querySelectorAll("img").forEach(i => i.addEventListener("error", () => {
+      /* hlavní fotka: když chybí WebP, zkusit původní JPG, teprve pak schovat */
+      if (i.classList.contains("hl") && !i.dataset.z) { i.dataset.z = 1; i.src = `../assets/clanky/${a.hl}`; } else i.remove();
+    }));
     $("#src").innerHTML = `Článek převzatý ze stávajícího webu: <a href="${esc(a.odkaz)}" target="_blank" rel="noopener">karasek.cz</a>.`;
-    const dal = L.filter(r => r[0] !== a.c && r[3].some(k => a.kat.includes(k))).slice(0, 5);
-    if (dal.length) { $("#dal").hidden = false; $("#dalL").innerHTML = dal.map(r => `<a href="clanek.html?c=${encodeURIComponent(r[0])}">${esc(r[1])}<small>${datum(r[2])}</small></a>`).join(""); }
+    /* 3 související: stejné hlavní téma, nejbližší datem; když jich je málo, doplnit z příbuzných témat */
+    const ja = row ? window.KRtema(row) : [], dn = s => Date.parse(s), d0 = dn(a.d);
+    const kand = L.filter(r => r[0] !== a.c && !window.KRblogSkryt.includes(r[0]));
+    const sk = r => { const t = window.KRtema(r); return (t[0] === ja[0] ? 0 : t.some(x => ja.includes(x)) ? 1 : 2) * 1e13 + Math.abs(dn(r[2]) - d0); };
+    const dal = kand.slice().sort((x, y) => sk(x) - sk(y)).slice(0, 3);
+    if (dal.length) {
+      $("#dal").hidden = false;
+      $("#dalL").innerHTML = dal.map(r => `<li><a class="bk" href="clanek.html?c=${encodeURIComponent(r[0])}">${r[5] ? `<span class="bk-f"><img src="../assets/blog/${r[5].replace(/\.\w+$/, "")}-600.webp" alt="" width="600" height="400" loading="lazy" decoding="async"></span>` : ""}<span class="bk-m"><em>${esc(TN[window.KRtema(r)[0]])}</em><time datetime="${r[2]}">${datum(r[2])}</time></span><b>${esc(r[1])}</b></a></li>`).join("");
+    }
     drob(a.n);
   };
   if (!row) { nenalezen(); addEventListener("DOMContentLoaded", nenalezen); return; }

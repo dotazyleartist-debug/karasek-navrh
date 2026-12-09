@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog: zimní zahrady, zasklení, pergoly a stínění | Karásek</title>
+<meta name="description" content="Články rodinné firmy Karásek o zimních zahradách, zasklení teras, pergolách a stínění: ceny, výběr systému, údržba v zimě a hotové realizace.">
+<meta name="kr:cilova-url" content="https://karasek.cz/blog/">
+<script src="seo.js?v=20261209m" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;subset=latin-ext&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1418; --muted:#4a545c; --bg:#fff; --soft:#f4f6f7; --dark:#1d2328; --line:#dde2e5;
+  --red:#D22630; --red-h:#b51f28;
+  --t-zahrady:var(--kat-zahrada,#e85946); --t-zaskleni:var(--kat-zaskleni,#3bbf4c); --t-pergoly:var(--kat-pergola,#0972ff); --t-stineni:var(--kat-stineni,#ffa826); --t-ostatni:#8a959d;
+  --r-card:16px; --r-btn:12px; --pad:32px; --max:1320px; --f:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:110px}
+body{margin:0;font-family:var(--f);font-weight:500;font-size:17px;line-height:1.55;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:0}
+p{margin:0}
+.wrap{max-width:calc(var(--max) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r-btn);z-index:99}
+.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 17px/1.2 var(--f);border:0;border-radius:var(--r-btn);padding:16px 22px;cursor:pointer;text-decoration:none;text-align:center}
+.btn-dark,.btn-red{background:var(--red);color:#fff}
+.btn-dark:hover,.btn-red:hover{background:var(--red-h)}
+.btn-line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #c3cad0}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.crumbs{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--muted);margin:0}
+.crumbs a{font-weight:600;color:var(--ink);text-underline-offset:4px}
+.arr{width:20px;height:20px;flex:none}
+
+/* hlavička: vlevo úvod, vpravo nejnovější článek (místo ilustrační fotky) */
+.phd-n{margin:0;min-width:0}
+.top{position:relative;display:block;height:clamp(400px,48vh,480px);border-radius:var(--r-card);overflow:hidden;background:#2c353c;color:#fff;text-decoration:none}
+.top img{width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,17,0) 38%,rgba(10,14,17,.86));pointer-events:none}
+.top .tt{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:28px 32px;display:grid;gap:8px}
+.top .tl{justify-self:start;font-size:14px;font-weight:700;background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px}
+.top b{font-size:28px;line-height:1.2;letter-spacing:-.015em;max-width:30ch}
+.top .td{font-size:15px;font-weight:600;color:#e6ebee}
+.top:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.phd-c{margin-top:var(--s-3,24px);font-size:16px;color:var(--muted)}
+.phd-c b{color:var(--ink)}
+
+/* filtr podle tématu */
+.fbar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.tabs{display:flex;align-items:stretch;gap:4px;min-height:64px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;gap:8px;padding:0 14px;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;background:none;font:600 17px/1 var(--f);color:var(--ink);cursor:pointer;white-space:nowrap}
+.tab i{width:10px;height:10px;border-radius:50%;background:var(--k)}
+.tab span{font-size:14px;font-weight:600;color:var(--muted)}
+.tab:hover{border-bottom-color:#c3cad0}
+.tab[aria-pressed="true"]{border-bottom-color:var(--ink);font-weight:700}
+
+/* výpis */
+.res{padding-top:32px;padding-bottom:var(--sek-y,96px)}
+body.rytmus main>#vysledky{padding-top:32px}
+@media (max-width:820px){ body.rytmus main>#vysledky{padding-top:24px} }
+.count{font-size:17px;font-weight:600;margin-bottom:24px}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px;list-style:none;margin:0;padding:0}
+.bgrid>li{min-width:0}
+.bk{display:grid;gap:10px;align-content:start;text-decoration:none;color:var(--ink)}
+.bk-f{display:block;aspect-ratio:3/2;border-radius:var(--r-card);overflow:hidden;background:var(--soft)}
+.bk-f img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.bk:hover .bk-f img{transform:scale(1.03)}
+.bk-f.no{display:grid;place-items:end start;padding:20px;background:linear-gradient(135deg,var(--soft),#e7ecef);box-shadow:inset 0 -6px 0 var(--k)}
+.bk-f.no span{font-size:22px;font-weight:700;color:var(--ink)}
+.bk-m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:6px;font-size:14px;font-weight:600;color:var(--muted)}
+.bk-m i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--k);margin-right:-4px}
+.bk-m em{font-style:normal;color:var(--ink)}
+.bk b{font-size:21px;line-height:1.28;letter-spacing:-.012em}
+.bk:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.bk-p{font-size:16px;line-height:1.55;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vice{margin-top:48px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.vice[hidden]{display:none}
+.vice p{font-size:15px;color:var(--muted)}
+.empty{padding:40px;border-radius:var(--r-card);background:var(--soft)}
+
+@media (prefers-reduced-motion:reduce){ .bk-f img{transition:none} .bk:hover .bk-f img{transform:none} }
+@media (max-width:1180px){ .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:1023px){ .top{height:380px} }
+@media (max-width:820px){
+  :root{--pad:16px}
+  body{font-size:16px}
+  .crumbs{font-size:14px}
+  .top{height:auto;aspect-ratio:4/3.4}
+  .top .tt{padding:18px 18px 20px}
+  .top b{font-size:21px}
+  .tabs{min-height:56px;gap:0;margin:0 calc(-1*var(--pad));padding:0 var(--pad)}
+  .tab{padding:0 12px;font-size:16px}
+  .res{padding-top:24px}
+  .count{font-size:16px;margin-bottom:18px}
+  .bgrid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .bk b{font-size:20px}
+  .vice .btn{width:100%}
+}
+</style>
+<link rel="stylesheet" href="vzhled.css?v=20261209a">
+</head>
+<body data-page="blog" class="rytmus">
+<a class="skip" href="#vysledky">Přeskočit na články</a>
+<header id="hd"></header>
+
+<main>
+<section class="phd"><div class="wrap">
+  <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></nav>
+  <div class="phd-g">
+  <div class="phd-t">
+    <h1>Blog</h1>
+    <p class="phd-lead">Píšeme o tom, co od nás lidé chtějí vědět: kolik co stojí, jaký systém vybrat, jak se o zasklení starat v zimě a jak dopadly naše realizace.</p>
+    <div class="phd-a"><button type="button" class="btn btn-red" data-poptat="">Nezávazná poptávka</button><a class="lnk" href="radce.html">Jak vybrat<svg class="arr" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <p class="phd-c" id="pocet"></p>
+  </div>
+  <figure class="phd-n" id="top"></figure>
+  </div>
+</div></section>
+
+<div class="fbar"><div class="wrap"><div class="tabs" id="tabs" role="group" aria-label="Téma článků"></div></div></div>
+
+<section id="vysledky" class="wrap res" aria-labelledby="vh">
+  <h2 id="vh" class="sr">Články</h2>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="bgrid" id="grid"></ul>
+  <div class="vice" id="vice" hidden><button type="button" class="btn btn-line" id="viceBtn">Načíst další články</button><p id="viceN"></p></div>
+</section>
+
+<section class="dalsi" aria-labelledby="h-dalsi"><div class="wrap dalsi-g">
+  <div><h2 id="h-dalsi">Chcete to řešit u svého domu?</h2><p>Pošlete rozměry a pár fotek místa. Cenu spočítáme na základě hrubých rozměrů a podkladů zdarma.</p></div>
+  <div class="dalsi-a"><button type="button" class="btn btn-red" data-poptat="">Nezávazná poptávka</button><a class="btn btn-line" href="tel:+420777727328">777 727 328</a>
+  <p class="dalsi-x">Infolinka Po–Pá 8–16 · Showroom Nemanická 5, České Budějovice</p></div>
+</div></section>
+</main>
+
+<footer id="kontakt"></footer>
+
+<script src="realizace-data.js?v=20261209a"></script>
+<script src="web.js?v=20261209m"></script>
+<script src="clanky-data.js?v=20261209m"></script>
+<script>
+/* Blog (9. 12. 2026): výpis článků ze starého blogu karasek.cz (rejstřík KRclanky, plný text v clanky/<slug>.js).
+   Filtr podle tématu v adrese (?tema=…), po 12 článcích „Načíst další“. Fotky karet: assets/blog/<id>-600.webp. */
+(() => {
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const TEM = window.KRtemata, TN = Object.fromEntries(TEM);
+  const L = (window.KRclanky || []).filter(r => !window.KRblogSkryt.includes(r[0])).map(r => ({ r, t: window.KRtema(r) }));
+  const MES = ["ledna", "února", "března", "dubna", "května", "června", "července", "srpna", "září", "října", "listopadu", "prosince"];
+  const dl = d => { const [y, m, dd] = d.split("-"); return `${+dd}. ${MES[+m - 1]} ${y}`; };
+  const dk = d => { const [y, m, dd] = d.split("-"); return `${+dd}. ${+m}. ${y}`; };
+  const pl = n => n === 1 ? "článek" : n >= 2 && n <= 4 ? "články" : "článků";
+  const foto = (hl, suf) => hl ? `../assets/blog/${hl.replace(/\.\w+$/, "")}${suf}.webp` : "";
+  /* popis ze starého webu je někdy useknutý uprostřed slova: zkrátit na celé slovo a dát tři tečky */
+  const perex = p => { p = (p || "").trim(); if (!p || /[.!?…"“]$/.test(p)) return p; return p.replace(/\s+\S*$/, "").replace(/[,;:–-]$/, "") + "…"; };
+  const N = 12;
+  const q = new URLSearchParams(location.search);
+  let tema = TN[q.get("tema")] ? q.get("tema") : "", kolik = N;
+
+  const newest = L[0];
+  $("#top").innerHTML = `<a class="top" href="clanek.html?c=${encodeURIComponent(newest.r[0])}">
+    <img src="${foto(newest.r[5], "")}" alt="" width="1200" height="800" decoding="async" fetchpriority="high">
+    <span class="tt"><span class="tl">Nejnovější článek</span><b>${esc(newest.r[1])}</b><span class="td">${dl(newest.r[2])} · ${esc(TN[newest.t[0]])}</span></span></a>`;
+  $("#pocet").innerHTML = `<b>${L.length} ${pl(L.length)}</b> od roku ${L[L.length - 1].r[2].slice(0, 4)}`;
+
+  const karta = ({ r, t }) => {
+    const k = t[0], img = r[5]
+      ? `<span class="bk-f"><img src="${foto(r[5], "-600")}" alt="" width="600" height="400" loading="lazy" decoding="async"></span>`
+      : `<span class="bk-f no" style="--k:var(--t-${k})"><span>${esc(TN[k])}</span></span>`;
+    return `<li><a class="bk" href="clanek.html?c=${encodeURIComponent(r[0])}">${img}
+      <span class="bk-m" style="--k:var(--t-${k})"><i aria-hidden="true"></i><em>${esc(TN[k])}</em><time datetime="${r[2]}">${dk(r[2])}</time></span>
+      <b>${esc(r[1])}</b><span class="bk-p">${esc(perex(r[4]))}</span></a></li>`;
+  };
+
+  $("#tabs").innerHTML = `<button type="button" class="tab" data-t="">Vše <span>${L.length}</span></button>` +
+    TEM.map(([k, n]) => `<button type="button" class="tab" data-t="${k}" style="--k:var(--t-${k})"><i aria-hidden="true"></i>${n} <span>${L.filter(x => x.t.includes(k)).length}</span></button>`).join("");
+
+  const render = () => {
+    /* bez filtru je nejnovější článek nahoře velký, ve výpisu se neopakuje */
+    const F = tema ? L.filter(x => x.t.includes(tema)) : L.slice(1);
+    $("#tabs").querySelectorAll(".tab").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === tema)));
+    $("#count").textContent = tema ? `${TN[tema]}: ${F.length} ${pl(F.length)}` : "Všechny články, od nejnovějšího";
+    $("#grid").innerHTML = F.length ? F.slice(0, kolik).map(karta).join("") : '<li class="empty">K tomuto tématu zatím článek nemáme.</li>';
+    $("#grid").querySelectorAll(".bk-f img").forEach(i => i.addEventListener("error", () => {
+      const f = i.parentElement, a = f.closest(".bk"), k = a.querySelector(".bk-m").style.getPropertyValue("--k");
+      f.classList.add("no"); f.style.setProperty("--k", k); f.innerHTML = `<span>${esc(a.querySelector(".bk-m em").textContent)}</span>`;
+    }, { once: true }));
+    const zb = F.length - kolik;
+    $("#vice").hidden = zb <= 0;
+    $("#viceN").textContent = zb > 0 ? `Zobrazeno ${Math.min(kolik, F.length)} z ${F.length}` : "";
+  };
+  $("#tabs").addEventListener("click", e => {
+    const b = e.target.closest(".tab"); if (!b) return;
+    tema = b.dataset.t; kolik = N;
+    const u = new URL(location.href); if (tema) u.searchParams.set("tema", tema); else u.searchParams.delete("tema");
+    history.replaceState(null, "", u);
+    render();
+  });
+  $("#viceBtn").addEventListener("click", () => {
+    const prvni = $("#grid").children.length;
+    kolik += N; render();
+    const a = $("#grid").children[prvni]?.querySelector("a"); if (a) a.focus({ preventScroll: true });
+  });
+  render();
+})();
+</script>
+<script src="pripominky.js?v=20261209a" defer></script>
+</body>
+</html>
