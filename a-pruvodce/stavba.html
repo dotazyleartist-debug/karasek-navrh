@@ -304,7 +304,6 @@ section.sec{padding:72px 0}
       <section class="blk blk-co" id="blkCo" aria-labelledby="h-co">
         <h2 id="h-co">Co jsme na stavbě dělali</h2>
         <div class="text" id="text"></div>
-        <a class="lnk orig" id="orig" href="https://karasek.cz/reference/" target="_blank" rel="noopener">Celý popis na karasek.cz<span class="sr"> (otevře se nové okno)</span></a>
       </section>
   </article>
 </div></section>
@@ -381,7 +380,6 @@ document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
   $("#h1").textContent = h1T; $("#h1").style.setProperty("--zn", h1T.length);
   if (techT) $("#h1").insertAdjacentHTML("afterend", `<p class="tech">${esc(techT)}</p>`);
   $("#mAsk").dataset.poptat = s.id; $("#askB").dataset.poptat = s.id;
-  $("#orig").href = s.odkaz;
 
   // parametry (systémy s krátkým vysvětlením v závorce)
   const popis = k => (KR.systemPopis && KR.systemPopis[k]) || KR.label.system[k];
@@ -395,7 +393,7 @@ document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
     datum: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',
     sklo: '<path d="M4 4h16v16H4zM8 15l7-7M8 10l2-2"/>'
   };
-  const ikona = k => /výška/i.test(k) ? "vyska" : /Rozměr/i.test(k) ? "rozmer" : k === "Typ stavby" ? "typ" : /^Systém/.test(k) ? "sys" : /^Sklo/.test(k) ? "sklo" : /^Barva/.test(k) ? "barva" : k === "Místo" ? "misto" : "datum";
+  const ikona = k => /výška/i.test(k) ? "vyska" : /Rozměr/i.test(k) ? "rozmer" : k === "Typ výrobku" ? "typ" : /^Systém/.test(k) ? "sys" : /^Sklo/.test(k) ? "sklo" : /^Barva/.test(k) ? "barva" : k === "Místo" ? "misto" : "datum";
   /* panel (dodělávka 4. 12.): sklo zvlášť ze systémů stavby; barva z dat, jinak „RAL ####“ doslovně z názvu; rozměr z dat, jinak doslovně z názvu (např. 4,5x3m).
      Když údaj v datech ani v názvu není, řádek se nekreslí (nic se nedomýšlí). */
   const SKLO = new Set(((KR.systemy.find(g => g[0] === "Sklo a střecha") || [])[1] || []).map(x => x[0]));
@@ -403,7 +401,7 @@ document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
   const ralN = (s.n.match(/RAL\s?\d{4}/i) || [""])[0];
   const mR = (s.rozmer || []).length ? null : s.n.match(/(\d+(?:,\d+)?)\s*[x×]\s*(\d+(?:,\d+)?)(?![\d,D])\s*(cm|m\b|metr)?/);
   const rozN = mR ? [["Rozměr", `${mR[1]} × ${mR[2]}${mR[3] ? (mR[3] === "cm" ? " cm" : " m") : ""}`]] : [];
-  const P = [["Typ stavby", typy], ["Systém", sysK.map(popis).join(", "), sysK], ["Sklo a střecha", skloK.map(popis).join(", "), skloK], ["Barva konstrukce", (s.barva && KR.label.barva[s.barva]) || ralN], ...(s.rozmer || []), ...rozN, ["Místo", lok], ["Realizace", kdy]].filter(p => p[1]);
+  const P = [["Typ výrobku", typy], ["Systém", sysK.map(popis).join(", "), sysK], ["Sklo a střecha", skloK.map(popis).join(", "), skloK], ["Barva konstrukce", (s.barva && KR.label.barva[s.barva]) || ralN], ...(s.rozmer || []), ...rozN, ["Místo", lok], ["Realizace", kdy]].filter(p => p[1]);
   const polozka = ([k, v, kl], pul) => { const i = ikona(k);
     const dd = pul && kl && kl.length ? `<dd class="stt">${kl.map(x => `<span>${esc(popis(x))}</span>`).join("")}</dd>` : `<dd>${esc(v)}</dd>`;
     return `<div class="fk${pul && (i === "rozmer" || i === "vyska") ? " pul" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true">${IK[i]}</svg><div><dt>${k}</dt>` + dd + `</div></div>`; };

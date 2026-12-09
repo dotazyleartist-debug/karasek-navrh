@@ -371,7 +371,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
 
   /* ---------- Poptávkový panel + karta realizace (Mark 2026-11-20: „hned form modul“, „prodávat, co jsme dělali“) ----------
      API: KRpoptat({id, oblast, zamer}) otevře poptávkový panel (PC zprava 480 px, mobil celá obrazovka zdola);
-          id = stavba z KR (miniatura, předvyplněná zpráva), oblast = zahrada|zaskleni|pergola|stineni, zamer = podobna|info.
+          id = stavba z KR (miniatura, předvyplněná zpráva), oblast = zahrada|zaskleni|pergola|stineni, zamer = podobna.
           KRpoptat({tema}) předvyplní zprávu tématem (Showroom = domluva návštěvy); formulář je vždy poptávka s přílohami.
           KRpoptat.zavrit() panel zavře. Tlačítko [data-poptat="id"] (+ data-oblast, data-tema) otevře panel bez vlastního JS.
           KRpoptat.vlozit(el, {id, oblast}) vloží stejný formulář přímo do stránky (detail stavby).
@@ -489,9 +489,7 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
   let nForm = 0;
   const NADPIS = s => s ? ["Chcete podobnou stavbu?", "Napište pár údajů, ozveme se vám a domluvíme další postup.", "Nezávazná poptávka"]
     : ["Nezávazná poptávka", "Vyberte, o co máte zájem, a napište pár údajů. Ozveme se vám.", "Nezávazná poptávka"];
-  const zprava = (s, zam, tema) => !s ? (tema === "Showroom" ? "Dobrý den, chtěl(a) bych si domluvit návštěvu showroomu. " : tema ? `Dobrý den, zajímá mě téma: ${tema}. ` : "") : zam === "info"
-    ? `Dobrý den, chci víc informací o vaší stavbě „${s.n}“. `
-    : `Dobrý den, líbí se mi vaše stavba „${s.n}“ a chci podobnou. `;
+  const zprava = (s, zam, tema) => !s ? (tema === "Showroom" ? "Dobrý den, chtěl(a) bych si domluvit návštěvu showroomu. " : tema ? `Dobrý den, zajímá mě téma: ${tema}. ` : "") : `Dobrý den, líbí se mi vaše realizace „${s.n}“ a chci podobnou. `;
 
   /* Sdílená příloha (fotky, plánek, nákres) pro všechny formuláře poptávky: KRpriloha(el) vloží pole do prázdného kontejneru.
      Seznam souborů drží DataTransfer, takže jde po jednom odebírat. Prototyp nic neodesílá. */
@@ -533,7 +531,7 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
     const s = najdi(o.id), p = "kf" + (++nForm), ob = o.oblast || (s ? s.typ[0] : "");
     const radio = (name, v, t, on) => `<label><input type="radio" name="${name}" value="${v}"${on ? " checked" : ""}><span class="r" aria-hidden="true"></span>${t}</label>`;
     const fld = (n, lab, typ, ac, req, extra = "") => `<div class="kf-f"><label for="${p}${n}">${lab}</label><input type="${typ}" id="${p}${n}" name="${n}" autocomplete="${ac}"${typ === "tel" ? ' inputmode="tel"' : ""}${req ? ` required aria-describedby="${p}${n}E"` : ""} value="${esc(keep[n] || "")}"${extra}>${req ? `<p class="kf-err" id="${p}${n}E"></p>` : ""}</div>`;
-    const zamer = s ? `<fieldset><legend>Co si přejete?</legend><div class="kf-ch kf-ch1">${radio("zamer", "podobna", "Chci podobnou stavbu", o.zamer !== "info")}${radio("zamer", "info", "Chci víc informací o této stavbě", o.zamer === "info")}</div></fieldset>` : "";
+    const zamer = s ? `<input type="hidden" name="zamer" value="podobna">` : "";
     /* bod 5 (Mark 1. 12.): nejrychlejší cesta „Pošlete fotku terasy“ (fotka + telefon) jako první volba nahoře; ne u formuláře ke konkrétní stavbě */
     /* Mark 2. 12.: na mobilu předvybraná fotka; plná poptávka, když formulář nese téma (zpráva je předvyplněná) nebo o.cesta = "form" */
     /* klient 7. 12. 2026: „v žádném případě, jen pořádná poptávka“ → rychlá cesta jen s fotkou a telefonem zrušena, vždy plná poptávka */
@@ -543,7 +541,7 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
   ${cesta}
   ${s ? zamer : `<fieldset class="kf-pl"><legend>O co máte zájem?</legend><div class="kf-ch">${OBL.concat([["jine", "Jiné"]]).map(([k, n]) => radio("oblast", k, n, k === ob)).join("")}</div></fieldset>`}
   <div class="kf-2">${fld("jmeno", "Jméno a příjmení", "text", "name", true).replace('class="kf-f"', 'class="kf-f kf-pl"')}${fld("telefon", "Telefon", "tel", "tel", true)}${fld("email", "E-mail", "email", "email", true).replace('class="kf-f"', 'class="kf-f kf-pl"')}${fld("obec", "Obec", "text", "address-level2", false).replace('class="kf-f"', 'class="kf-f kf-pl"')}</div>
-  <div class="kf-f kf-pl"><label for="${p}z">Popište vaši poptávku</label><textarea id="${p}z" name="zprava" rows="3" placeholder="Co plánujete, přibližné rozměry, co se vám líbí…">${esc(keep.zprava || zprava(s, o.zamer === "info" ? "info" : "podobna", o.tema))}</textarea></div>
+  <div class="kf-f kf-pl"><label for="${p}z">Popište vaši poptávku</label><textarea id="${p}z" name="zprava" rows="3" placeholder="Co plánujete, přibližné rozměry, co se vám líbí…">${esc(keep.zprava || zprava(s, "podobna", o.tema))}</textarea></div>
   <div class="kf-f kf-pl"><label for="${p}od">Odkud jste se o nás dozvěděli? <i>(nepovinné)</i></label><select id="${p}od" name="odkud"><option value="">Vyberte</option><option>Google nebo Seznam</option><option>Doporučení</option><option>Facebook nebo Instagram</option><option>Firmy.cz</option><option>Viděl(a) jsem naši stavbu</option><option>Jinde</option></select></div>
   <div class="kf-up"><div data-kup></div><p class="kf-err" id="${p}fE"></p></div>
   ${s ? `<input type="hidden" name="stavba" value="${s.id}">` : ""}
@@ -568,9 +566,6 @@ form.kf{display:grid;grid-template-columns:1fr!important;background:none!importa
     f.addEventListener("change", e => {
       if (e.target.name === "cesta") { nastavCestu(e.target.value); return; }
       if (e.target.name === "prilohy" && fE.textContent) fE.textContent = "";
-      if (e.target.name !== "zamer" || !s) return;
-      const v = e.target.value;
-      if (ta.value === zprava(s, v === "info" ? "podobna" : "info")) ta.value = zprava(s, v);
     });
     f.addEventListener("submit", e => {
       e.preventDefault();
