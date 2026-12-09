@@ -442,10 +442,25 @@ document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
   lb.classList.toggle("one", items.length === 1);
   strip.innerHTML = items.map((it, i) => `<button type="button" data-i="${i}" class="${it.yt ? "vid" : ""}" aria-label="${it.yt ? "Video" : `Fotka ${i + 1}`}"><img src="${it.th}" alt="" width="85" height="64">${it.yt ? `<span>${PLAY}</span>` : ""}</button>`).join("");
   /* fotka co největší, nejvýš 1,25× své skutečné šířky (nic se neupscaluje do rozmazání) */
+  // 9. 12. 2026 (posudek ChatGPT): na mobilu fotka, popisek a náhledy jako jeden svisle vycentrovaný blok (dřív 185/200 px mezery)
+  const mobLb = matchMedia("(max-width: 640px)");
+  const lbReset = () => { [stage, cap, strip].forEach(el => { el.style.top = el.style.bottom = el.style.height = ""; }); };
   const fit = im => {
+    lbReset();
     if (!im.naturalWidth) return;
-    const r = stage.getBoundingClientRect(), k = Math.min(r.width / im.naturalWidth, r.height / im.naturalHeight, 1.25);
-    im.style.width = Math.round(im.naturalWidth * k) + "px"; im.style.height = Math.round(im.naturalHeight * k) + "px";
+    const nw = im.naturalWidth, nh = im.naturalHeight, TOP = 64, GAP = 12;
+    let k;
+    if (mobLb.matches) {
+      const capH = cap.offsetHeight, stH = strip.offsetHeight, rest = GAP + capH + (stH ? GAP + stH : 0);
+      k = Math.min(innerWidth / nw, (innerHeight - TOP - rest - 24) / nh, 1.25);
+      const h = Math.round(nh * k), t0 = TOP + Math.max(0, (innerHeight - TOP - 12 - h - rest) / 2);
+      stage.style.top = t0 + "px"; stage.style.bottom = "auto"; stage.style.height = h + "px";
+      cap.style.top = (t0 + h + GAP) + "px"; cap.style.bottom = "auto";
+      if (stH) { strip.style.top = (t0 + h + GAP + capH + GAP) + "px"; strip.style.bottom = "auto"; }
+    } else {
+      const r = stage.getBoundingClientRect(); k = Math.min(r.width / nw, r.height / nh, 1.25);
+    }
+    im.style.width = Math.round(nw * k) + "px"; im.style.height = Math.round(nh * k) + "px";
   };
   addEventListener("resize", () => { const im = stage.querySelector(":scope > img"); if (im) fit(im); });
   const show = i => {
@@ -496,8 +511,12 @@ document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
   });
   let x0 = null;
   stage.addEventListener("pointerdown", e => { x0 = e.clientX; });
-  stage.addEventListener("pointerup", e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 40) show(cur + (d < 0 ? 1 : -1)); });
+  stage.addEventListener("pointerup", e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 40 && Date.now() - lastSw > 400) { lastSw = Date.now(); show(cur + (d < 0 ? 1 : -1)); } });
   stage.addEventListener("pointercancel", () => { x0 = null; });
+  // dotyk: záloha k pointer událostem (na telefonu je prohlížeč může zrušit); dvojí posun hlídá lastSw
+  let tx0 = null, lastSw = 0;
+  stage.addEventListener("touchstart", e => { tx0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", e => { if (tx0 === null) return; const d = e.changedTouches[0].clientX - tx0; tx0 = null; if (Math.abs(d) > 40 && Date.now() - lastSw > 400) { lastSw = Date.now(); show(cur + (d < 0 ? 1 : -1)); } }, { passive: true });
 
   // Co jsme dělali: doslovný text klienta, jen rozčleněný (TOP-CR T1, T3).
   // Zbytky HTML ze starého webu (např. „<div“) se nikdy nevykreslí jako text.
