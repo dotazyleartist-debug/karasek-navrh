@@ -7,3 +7,4 @@
 - Datum: 9. 12. 2026.
 
 - 9. 12. 2026 odpoledne: okraj vlasů dočištěn (barevná dekontaminace poloprůhledných pixelů, zpevnění alfy, morfologické otevření nad hlavami). Původní výřez: 05-realizace/2026-12-09-tradice/vyrez-v1-zaloha.png
+- 9. 12. 2026 16:40 nový výřez z originálu 6192 px: rembg birefnet-portrait (2000 px) + closed-form matting a odhad barvy popředí (pymatting), odříznuté světlé odstávající vlásky, odstraněná lišta za uchem otce, spodek měkce vybledá. Pracovní soubory: 05-realizace/2026-12-09-tradice/v4/
