@@ -179,7 +179,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
 @media (max-width:1180px){ .hd-nav{gap:16px} .hd .wrap{gap:14px} }
 @media (max-width:1100px){
   .hd .wrap{height:72px;gap:6px}
-  .hd-nav,.hd-tel,.hd>.wrap>.btn-red,.hd-mega{display:none!important}
+  .hd-nav,.hd-tel,.hd-in>.wrap>.btn-red,.hd-mega{display:none!important}
   .hd-m{display:flex;align-items:center;gap:6px;margin-left:auto}
   .hd-m a{display:inline-flex;align-items:center;gap:8px;min-width:48px;height:48px;padding:0 6px;border-radius:12px;color:var(--ink);text-decoration:none;font:700 17px/1 var(--f);white-space:nowrap}
   .hd-m a svg{width:22px;height:22px;flex:none}
@@ -231,7 +231,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
 }
 /* 821–1100 px: PC hlavička s tlačítkem poptávky vedle telefonu a Menu (dřív tu poptávka chyběla) */
 @media (min-width:821px) and (max-width:1100px){
-  .hd>.wrap>.btn-red{display:inline-flex!important;margin-left:auto;padding:12px 18px;font-size:16px;white-space:nowrap}
+  .hd-in>.wrap>.btn-red{display:inline-flex!important;margin-left:auto;padding:12px 18px;font-size:16px;white-space:nowrap}
   .hd-m{margin-left:0}
 }
 @media (max-width:820px){
@@ -261,6 +261,34 @@ body:has(.hd-menu.open) .bn{display:none!important}
   .ft .slib li{white-space:nowrap}
   .ft .low{margin-top:32px;font-size:15px}
 }
+
+
+/* bod 6 (9. 12.): hlavička na dva řádky, jen PC (od 1101 px, níž je mobilní menu). Nahoře tenký řádek s kontakty a poptávkou,
+   pod ním logo a menu. Po scrollu > 80 px jeden kompaktní řádek (80 px, logo 62 px). Výšku drží .hd (136 px), .hd-in je fixed,
+   takže obsah při změně nikdy neskáče. Pod 1101 px beze změny. */
+.hd-top{display:none}
+.hd-konf[hidden]{display:none!important}
+@media (min-width:1101px){
+  .hd{position:relative;height:136px;background:transparent;border-bottom:0}
+  .hd-in{position:fixed;top:0;left:0;right:0;z-index:60;background:#fff;border-bottom:1px solid var(--line)}
+  .hd-top{display:block;height:44px;overflow:hidden;background:var(--modra-50);border-bottom:1px solid var(--line);transition:height .25s ease,visibility 0s}
+  .hd .hd-tw{display:flex;align-items:center;justify-content:space-between;gap:24px;height:44px;font-size:16px}
+  .hd-tl{color:var(--muted);font-weight:600;white-space:nowrap}
+  .hd-tr{display:flex;align-items:center;gap:28px}
+  .hd-tr a:not(.btn){display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .hd-tr a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--modra);text-decoration-thickness:2px;text-underline-offset:5px}
+  .hd-tr svg{width:18px;height:18px;flex:none}
+  .hd .hd-tr .btn{min-height:34px!important;height:34px;padding:0 16px!important;border-radius:var(--r-btn,8px)!important;font-size:16px!important;line-height:1!important;margin:0!important;display:inline-flex;align-items:center}
+  .hd-in>.wrap{height:92px;transition:height .25s ease}
+  .hd-logo img{height:72px;transition:height .25s ease}
+  .hd:not(.hd-s) .hd-tel,.hd:not(.hd-s) .hd-in>.wrap>.btn-red{display:none}
+  .hd.hd-s .hd-top{height:0;border-bottom-width:0;visibility:hidden;transition:height .25s ease,visibility 0s .25s}
+  .hd.hd-s .hd-in>.wrap{height:80px}
+  .hd.hd-s .hd-logo img{height:62px}
+  .hd.hd-s .hd-tel,.hd.hd-s .hd-in>.wrap>.btn-red{animation:hdIn .25s ease both}
+  @keyframes hdIn{from{opacity:0}to{opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){ .hd-top,.hd-in>.wrap,.hd-logo img{transition:none!important} .hd-tel,.hd-in>.wrap>.btn-red{animation:none!important} }
 /* blok důvěry (loga registrací a PR články), sdílený úvod + O nás */
 .duv{padding:56px 0;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .duv h2{font-size:28px;line-height:1.15;font-weight:600;margin:0 0 8px}
@@ -288,7 +316,16 @@ body:has(.hd-menu.open) .bn{display:none!important}
     hd.className = "hd";
     const ca = c => cur(c);
     const realiz = page === "realizace" || page === "stavba" ;
-    hd.innerHTML = `<div class="wrap">
+    hd.innerHTML = `<div class="hd-in"><div class="hd-top"><div class="wrap hd-tw">
+  <span class="hd-tl">Showroom v Českých Budějovicích · Po–Pá 8–16</span>
+  <div class="hd-tr">
+    <a href="tel:+420777727328" aria-label="Zavolat +420 777 727 328">${TEL}+420&nbsp;777&nbsp;727&nbsp;328</a>
+    <a href="mailto:sekretarka@karasek.cz"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>sekretarka@karasek.cz</a>
+    <!-- konfigurátor – v přípravě: místo je připravené, na webu se neukazuje; zapnout odstraněním atributu hidden -->
+    <button type="button" class="btn btn-line hd-konf" hidden data-konfigurator>Konfigurátor</button>
+    <a class="btn btn-red" href="${ask}" data-hd-ask>Nezávazná poptávka</a>
+  </div>
+</div></div><div class="wrap">
   <a class="hd-logo" href="index.html" aria-label="Karásek s.r.o. – úvod"><img src="../assets/logo.svg?v=20261209a" alt="Karásek" width="104" height="52"></a>
   <nav class="hd-nav" aria-label="Hlavní menu">
     <button type="button" class="hd-sl${["kategorie", "produkt", "sluzby", "region"].includes(page) ? " cur" : ""}" aria-expanded="false" aria-controls="hdMega">Služby</button>
@@ -328,7 +365,10 @@ body:has(.hd-menu.open) .bn{display:none!important}
     <li><a href="${P.onas}"${ca(page === "onas")}>O nás${SIP}</a></li>
   </ul>
   <p class="hm-adr">Showroom: <a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a> · Po–Pá 8–16</p>
-</div>`;
+</div></div>`;
+    /* kompaktní stav po scrollu (hystereze 40/80 px, aby hlavička neblikala) */
+    const hdS = () => { const y = scrollY, on = hd.classList.contains("hd-s"); if (!on && y > 80) hd.classList.add("hd-s"); else if (on && y < 40) hd.classList.remove("hd-s"); };
+    addEventListener("scroll", hdS, { passive: true }); hdS();
     const sl = hd.querySelector(".hd-sl"), mega = hd.querySelector(".hd-mega");
     let t;
     const setM = on => { clearTimeout(t); mega.classList.toggle("open", on); sl.setAttribute("aria-expanded", String(on)); };
@@ -369,6 +409,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
   const SLIB = ["Cenová nabídka zdarma", "Pevná cena ve smlouvě", "Montáž obvykle 1–3 dny", "Showroom v Českých Budějovicích"];
   const slibHtml = () => `<ul class="slib" aria-label="Co vám slibujeme">${SLIB.map(t => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".14"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}</li>`).join("")}</ul>`;
   document.querySelectorAll("[data-slib]").forEach(el => { el.classList.add("slib-pas"); el.innerHTML = `<div class="wrap">${slibHtml()}</div>`; });
+
 
   /* blok důvěry: jedno místo pro úvod i O nás (prvek [data-duvera]); loga bez úprav, jen odkazy na program/profil; žádná loga výrobců a firem */
   const DUV_L = [
