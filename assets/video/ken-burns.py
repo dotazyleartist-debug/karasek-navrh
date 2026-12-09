@@ -16,10 +16,11 @@ mode = sys.argv[1] if len(sys.argv) > 1 else "pc"
 W, H = (1920, 1080) if mode == "pc" else (720, 1280)
 # 28. 11. 2026 (design-eye kolo 2): prolnutí 1 s působilo jako dvojexpozice → 0,4 s, střed prolnutí v 4i − 0,5 s,
 # kdy JS v index.html mění slovo (i = floor((t + 0,5) / 4))
-FPS, STEP, FADE = 30, 4.0, 0.4
-SEG = STEP + FADE                    # záběr začíná každé 4 s
+# 9. 12. 2026 (klient: popisek se přepnul dřív, než ho člověk dočetl): záběr 6 s, smyčka 24 s
+FPS, STEP, FADE = 30, 6.0, 0.4
+SEG = STEP + FADE                    # záběr začíná každé STEP s
 OFS = FADE + 0.3                     # záběr i je celý vidět od 4i − 0,3 s
-DUR = STEP * len(FOTO)               # 16 s, kruhová smyčka
+DUR = STEP * len(FOTO)               # 24 s, kruhová smyčka
 N = int(round(DUR * FPS))
 imgs = [cv2.imread(os.path.join(here, "..", "foto", f + ".jpg")).astype(np.float32) for f in FOTO]
 
