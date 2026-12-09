@@ -466,6 +466,17 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
 .pc .body h3::after{content:"";display:block;width:36px;height:3px;border-radius:2px;background:var(--kc,var(--modra));margin-top:12px}
 .pc .go a.lnk{text-decoration-color:var(--kc,var(--modra));text-decoration-thickness:1.5px;text-underline-offset:5px}
 
+.trad{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);align-items:center;gap:24px 64px;margin-bottom:-48px}
+.trad-f{margin:0;position:relative}
+.trad-f img{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.trad-f figcaption{margin-top:-6px;text-align:center;color:var(--muted);font-size:16px}
+.trad-f figcaption b{color:var(--ink);font-weight:700}
+.trad-t{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding-bottom:28px}
+.trad-logo{display:block;width:min(100%,380px);height:auto;margin-bottom:10px}
+.trad-t .od{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.trad-t h2{font-size:44px}
+.trad-t p{margin:0;max-width:34em;color:var(--muted);font-size:18px}
+@media (max-width:820px){.trad{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:-20px}.trad-t{align-items:center;text-align:center;gap:12px;padding:20px 0 0}.trad-logo{width:min(62%,240px);margin-bottom:4px}.trad-t h2{font-size:30px}.trad-t p{font-size:16px}.trad-f figcaption{font-size:15px}}
 .hist{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:24px 40px;align-items:start;margin-top:36px;padding:32px 36px;border-radius:var(--r-card);background:var(--soft)}
 .hist b{display:block;font-size:22px;letter-spacing:-.01em;margin-bottom:6px}
 .hist p{margin:0;color:var(--muted);font-size:17px}
@@ -637,6 +648,18 @@ footer .low{margin-top:48px;padding-top:22px;border-top:1px solid #2c353c;displa
           <a class="btn btn-line" href="tel:+420777727328">Domluvit termín</a>
           <a class="btn btn-line" href="showroom.html">Jak to u nás vypadá</a>
         </div>
+      </div>
+    </div>
+    <div class="trad">
+      <figure class="trad-f">
+        <img src="../assets/tradice/viktor-a-rostislav-karaskovi.webp" width="900" height="771" alt="Viktor Karásek a jeho otec Rostislav Karásek, zakladatel firmy" loading="lazy" decoding="async">
+        <figcaption><b>Viktor Karásek</b> a <b>Rostislav Karásek</b>, zakladatel&nbsp;firmy</figcaption>
+      </figure>
+      <div class="trad-t">
+        <img class="trad-logo" src="../assets/logo.svg?v=20261209a" width="380" height="190" alt="Logo Karásek s.r.o." loading="lazy" decoding="async">
+        <span class="od">Rodinná firma od roku 1995</span>
+        <h2>Rostislav a Viktor Karáskovi</h2>
+        <p>Firmu v Českých Budějovicích založil Rostislav Karásek. Vedení od něj postupně přebírá syn Viktor, jméno na logu zůstává v rodině.</p>
       </div>
     </div>
     <div class="hist">
