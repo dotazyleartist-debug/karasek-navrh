@@ -274,8 +274,6 @@ body:has(.hd-menu.open) .bn{display:none!important}
   .hd-top{display:block;height:52px;overflow:hidden;background:var(--modra-50);border-bottom:1px solid var(--line);transition:height .25s ease,visibility 0s}
   .hd .hd-tw{display:flex;align-items:center;justify-content:space-between;gap:24px;height:52px;font-size:16px}
   .hd-tl{color:var(--muted);font-weight:600;white-space:nowrap}
-  .hd-blog{margin-left:28px;padding-left:28px;border-left:1px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none}
-  .hd-blog:hover{text-decoration:underline;text-decoration-color:var(--modra);text-decoration-thickness:2px;text-underline-offset:5px}
   .hd-tr{display:flex;align-items:center;gap:28px}
   .hd-tr a:not(.btn){display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
   .hd-tr a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--modra);text-decoration-thickness:2px;text-underline-offset:5px}
@@ -319,7 +317,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
     const ca = c => cur(c);
     const realiz = page === "realizace" || page === "stavba" ;
     hd.innerHTML = `<div class="hd-in"><div class="hd-top"><div class="wrap hd-tw">
-  <span class="hd-tl">Showroom v Českých Budějovicích · Po–Pá 8–16<a class="hd-blog" href="https://karasek.cz/blog/" target="_blank" rel="noopener">Blog</a></span>
+  <span class="hd-tl">Showroom v Českých Budějovicích · Po–Pá 8–16</span>
   <div class="hd-tr">
     <a href="tel:+420777727328" aria-label="Zavolat +420 777 727 328">${TEL}+420&nbsp;777&nbsp;727&nbsp;328</a>
     <a href="mailto:sekretarka@karasek.cz"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>sekretarka@karasek.cz</a>
@@ -335,6 +333,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
     <a href="${P.postup}"${ca(page === "postup")}>Jak to probíhá</a>
     <a href="${P.showroom}"${ca(page === "showroom")}>Showroom</a>
     <a href="${P.onas}"${ca(page === "onas")}>O nás</a>
+    <a href="https://karasek.cz/blog/" target="_blank" rel="noopener">Blog</a>
     <a href="${P.kontakt}"${ca(page === "kontakt")}>Kontakt</a>
   </nav>
   <a class="hd-tel" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328">${TEL}<span>+420&nbsp;777&nbsp;727&nbsp;328</span></a>
@@ -365,6 +364,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
     <li><a href="${P.postup}"${ca(page === "postup")}>Jak to probíhá${SIP}</a></li>
     <li><a href="${P.recenze}"${ca(page === "recenze")}>Recenze${SIP}</a></li>
     <li><a href="${P.onas}"${ca(page === "onas")}>O nás${SIP}</a></li>
+    <li><a href="https://karasek.cz/blog/" target="_blank" rel="noopener">Blog${SIP}</a></li>
   </ul>
   <p class="hm-adr">Showroom: <a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a> · Po–Pá 8–16</p>
 </div></div>`;
