@@ -216,7 +216,7 @@ window.KR = (() => {
 /* Načtení všech realizací jen tam, kde jsou potřeba (výpis, detail, regiony). Synchronně přes document.write, aby data byla
    hotová dřív než skripty stránky; funguje i při otevření ze souboru. Ostatní stránky zůstávají lehké (jen 32 staveb). */
 if (typeof document !== "undefined" && document.currentScript) {
-  const V = "20261130a", soubor = location.pathname.split("/").pop().replace(/\.html$/, "");
-  if (["realizace", "stavba", "region"].includes(soubor)) document.write(`<script src="realizace-vse.js?v=${V}"><\/script>`);
+  const V = "20261218a", soubor = location.pathname.split("/").pop().replace(/\.html$/, "");
+  if (["realizace", "stavba", "region", "produkt", "index"].includes(soubor)) document.write(`<script src="realizace-vse.js?v=${V}"><\/script>`);
   /* detail stavby (realizace/<id>.js) dotahuje až realizace-vse.js – jen pro id, ke kterým detail existuje (žádné 404) */
 }

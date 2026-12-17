@@ -410,7 +410,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
   }
 
   /* bod 4: pruh slibu – úvod (prvek [data-slib]) a patička */
-  const SLIB = ["Cenová nabídka zdarma", "Pevná cena ve smlouvě", "Montáž obvykle 1–3 dny", "Showroom v Českých Budějovicích"];
+  const SLIB = ["Cenová nabídka zdarma", "Pevná cena ve smlouvě", "Montáž obvykle 1 den, zimní zahrady 1–3 dny", "Showroom v Českých Budějovicích"];
   const slibHtml = () => `<ul class="slib" aria-label="Co vám slibujeme">${SLIB.map(t => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".14"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}</li>`).join("")}</ul>`;
   document.querySelectorAll("[data-slib]").forEach(el => { el.classList.add("slib-pas"); el.innerHTML = `<div class="wrap">${slibHtml()}</div>`; });
 
@@ -764,7 +764,7 @@ a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{
     const H = o.h || "h3";
     return `<article class="card rk"><div class="ph"><img src="../assets/foto/${s.id}.jpg" alt="${esc(nm)}" loading="lazy" width="944" height="708">${stitek ? `<span class="rk-b">${stitek}</span>` : ""}</div>
 <div class="tx"><p class="meta">${meta}</p><${H}><a href="stavba.html?id=${s.id}">${esc(nm)}</a></${H}></div>
-<div class="go"><button type="button" class="lnk" data-poptat="${s.id}" aria-label="Chci podobnou realizaci: ${esc(nm)}">Chci podobnou${SIP}</button></div></article>`;
+</article>`;
   };
   /* Kde montujeme (spec 1.9): jeden řádek se špendlíkem; typy jen pro Jižní Čechy podle spec, ostatní celá ČR */
   const JEN_JC = ["markyzy", "zaluzie", "vnitrni", "screen", "latkove", "site", "velux"]; // samostatné stínění jen Jižní Čechy (klient 7. 12. 2026)
@@ -960,7 +960,7 @@ a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{
     const jm = [...new Set([...prvni.filter(j => CIT[j]), ...Object.keys(CIT)])];
     sek.classList.add("rvs"); sek.classList.add("soft");
     sek.innerHTML = `<div class="wrap">
-    <div class="head"><h2>Co říkají zákazníci</h2><p>Citace jsou doslova z recenzí. <a class="lnk" href="recenze.html">Všechny recenze</a></p></div>
+    <div class="head"><h2>Co říkají zákazníci</h2></div>
     <div class="sum">
       <div class="sum-i"><b>4,9</b><span><span class="stars" role="img" aria-label="Hodnocení 4,9 z 5">${STAR.repeat(5)}</span>Google, ze 110 recenzí</span></div>
       <div class="sum-i"><b>98,9 %</b><span>Firmy.cz, z 38 hodnocení</span></div>
@@ -975,7 +975,8 @@ a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{
         <div class="quotes" role="region" aria-label="Citace z recenzí" tabindex="0">${jm.map(j => `<blockquote class="q"><p>„${esc(CIT[j])}“</p><div class="qa"><i aria-hidden="true">${esc(j[0])}</i><cite>${esc(j)}</cite></div></blockquote>`).join("")}</div>
         <div class="qnav" aria-hidden="true"><span class="dots"></span><span class="cnt">1 / ${jm.length}</span></div>
       </div>
-    </div></div>`;
+    </div>
+    <div class="rv-cta"><a class="btn btn-line" href="recenze.html">Další recenze</a></div></div>`;
     sek.querySelector(".play").addEventListener("click", e => {
       const box = e.currentTarget.closest(".vid"), f = document.createElement("iframe");
       f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;

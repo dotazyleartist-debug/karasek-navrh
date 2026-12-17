@@ -66,7 +66,7 @@ window.KRobsah = (() => {
           a: "Jednou částkou to říct nejde. Cenu tvoří typ systému (rámový, nebo bezrámový), typ bezpečnostního skla, rozměry, sklon střechy a atypické tvary, případné pomocné profily a náročnost montáže. Rámový systém je ekonomicky výhodnější, bezrámový má vyšší pořizovací náklady. Cenu spočítáme na základě hrubých rozměrů a podkladů zdarma.",
           zdroj: B.cenaZas },
         { q: "Rámové, nebo bezrámové zasklení?",
-          a: "Obecně nelze říct, který je lepší. Rámový systém je těsnější pro zimní období a levnější, bezrámový je tu pro nerušený výhled. Všechny naše systémy jsou atestované a velmi odolné větru. Konkrétní typ doporučíme podle vaší poptávky.",
+          a: "Obecně nelze říct, který je lepší. Rámový systém je těsnější pro zimní období a levnější, bezrámový je tu pro nerušený výhled. Všechny naše systémy jsou atestované a velmi odolné větru. Pro temperované prostory je určený rámový systém Combi IZO s izolačním dvojsklem 16 mm. Konkrétní typ doporučíme podle vaší poptávky.",
           zdroj: ZAS },
         { q: "Co vydrží bezpečnostní sklo?",
           a: "Bezrámové zasklení Patio Living Move nese kalené bezpečnostní sklo ESG o tloušťce 8–12 mm. Jak sklo ESG obstojí v zátěžové zkoušce, ukazuje náš test ve videu.",
@@ -120,10 +120,10 @@ window.KRobsah = (() => {
         nadpis: "Jakou střechu pro pergolu",
         sloupce: ["Typ pergoly", "Střecha", "Konstrukce a rozměry", "Co nabízí"],
         radky: [
-          ["Se skleněnou střechou", "Lepené bezpečnostní sklo Connex 3.3.2 (6,8 mm)", "Skrytý žlab, stojiny 110 × 110 mm, hloubka max. 600 cm, sklon 4–12°", "Čistý vzhled a výhled; vyšší hmotnost, statiku je potřeba připravit"],
-          ["S polykarbonátem", "Polykarbonát LEXAN 16 mm, čirý, mléčný nebo bronzový", "I s přesahem střechy 5–80 cm, hloubka max. 600 cm, sklon 5–35°", "Nízká hmotnost, příjemná akustika při dešti"],
+          ["Se skleněnou střechou", "Lepené bezpečnostní sklo Connex 3.3.2 (6,8 mm)", "Skrytý žlab, stojiny 110 × 110 mm, hloubka max. 450 cm, sklon 4–12°", "Čistý vzhled a výhled; vyšší hmotnost, statiku je potřeba připravit"],
+          ["S polykarbonátem", "Polykarbonát LEXAN 16 mm, čirý nebo mléčný", "Skrytý žlab, stojiny 110 × 110 mm, hloubka max. 600 cm podle sněhové oblasti, sklon 4–12°", "Nízká hmotnost, příjemná akustika při dešti"],
           ["Lamelová bioklimatická", "Elektricky naklápěcí lamely, u některých modelů odsunutelné ke straně", "Mezi zdi, samostatně stojící, na stěnu nebo dvojmodul; lamely XL až 645 × 470 cm v jednom modulu", "Regulace světla i odvodu vody, zavřená chrání před deštěm i sněhem"],
-          ["S látkovou střechou", "Markýzová látka (pergola ZEN, Veranda Box)", "ZEN max. 500 × 500 cm, i s motorem", "Stínění tam, kde nejde o celoroční použití; látku lze úplně odsunout"]
+          ["S látkovou střechou", "Markýzová látka", "Rozměr podle návrhu a aktuální dostupnosti výrobků, některé typy až 7 × 5 m, i s motorem", "Stínění tam, kde nejde o celoroční použití; látku lze úplně odsunout"]
         ],
         zdroj: [S.sklo, S.pc, S.bio, S.latka, B.cenaPer]
       }

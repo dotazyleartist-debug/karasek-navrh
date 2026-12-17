@@ -32,11 +32,13 @@ window.KRkatalog2026 = {
       n: "Sezónní zimní zahrada na míru",
       par: [
         ["Šířka konstrukce", "neomezená, stojiny v rozestupech cca 300–450 cm"],
+        ["Hloubka", "max. 550 cm"],
         ["Zastřešení", "bezpečnostní sklo Connex 3.3.2 (čiré nebo mléčné) nebo dutinkový polykarbonát Lexan 16 mm (čirý nebo mléčný)"],
         ["Boční zasklení", "rámové posuvné systémy nebo bezrámové systémy"],
         ["Barvy", "RAL 7016 antracit struktura, RAL 9006SP stříbrná, RAL 8017 hnědá jemná struktura, RAL 9010C bílá pololesk, další RAL na zakázku"],
-        ["Odvod vody", "skrytý, uvnitř 1 nebo 2 předních stojin; neviditelné kování"],
-        ["Doplňky", "integrované LED osvětlení, markýzy a rolety na střechu nebo stěny"]
+        ["Odvod vody", "skrytý, uvnitř 1 nebo 2 předních stojin"],
+        ["Kování a kotvení", "neviditelné"],
+        ["Doplňky", "integrované LED osvětlení, markýzy a rolety na střechu nebo stěny, protisluneční sklo"]
       ],
       vyhody: [
         "Čistá estetika a skrytý odvod vody.",
@@ -128,12 +130,13 @@ window.KRkatalog2026 = {
   },
 
   "zaskleni/izolacni": {
-    uvod: "Patio Living Therm je rámový zasklívací systém z hliníkových profilů s drážkou pro izolační dvojsklo 24 mm. Má přerušený tepelný most a je určený pro temperované prostory. Nabízí dvou- i třídílné sestavy.",
+    uvod: "Patio Living Therm je rámový zasklívací systém z hliníkových profilů s drážkou pro izolační dvojsklo 24 mm. Má přerušený tepelný most a je určený pro temperované prostory. Nabízí dvou- i třídílné sestavy a jejich násobky, šířka otvoru až 600 cm.",
     zdroj: ["PATIO LIVING THERM"],
     systemy: [{
       n: "PATIO LIVING THERM",
       par: [
         ["Provedení", "dvou- nebo třídílný systém, dvou- a trojkolejnice; u třídílného až 2/3 otevřeného prostoru"],
+        ["Šířka otvoru", "dvou- i třídílné sestavy a jejich násobky, šířka otvoru až 600 cm"],
         ["Therm Fix", "pevná stěna, případně nadsvětlík"],
         ["Otevíratelné prvky", "okna či dveře v systému 70 mm"],
         ["Dvojsklo", "24 mm (4/16/4): Float 4 mm / 16 mm plastový rámeček / Float 4 mm, pokovení a argon; na přání matovaná, ornamentní, zrcadlová skla"],
@@ -252,7 +255,7 @@ window.KRkatalog2026 = {
       h: "Boční uzavření a doplňky",
       p: "Boky pergoly lze uzavřít navazujícími systémy: sklem, svislými roletami ZIP nebo posuvnými lamelovými stěnami. Na této realizaci je rámové zasklení Combi.",
       par: [["Zasklení", "skleněné výplně rámové i bezrámové"],
-        ["Rolety ZIP", "svislé motorické rolety; Screen Zip Lamelovka má šířku pole až 6 m a výšku až 3,5 m"],
+        ["Rolety ZIP", "svislé motorické rolety; Screen ZIP do lamelové pergoly má šířku pole až 6 m a výšku až 3,5 m"],
         ["Lamelové stěny", "boční posuvné panely Patio Living Tilt k pergole Panorama 2.0"],
         ["Stínění střechy", "markýzy a rolety na střechu a boční stěny"],
         ["Dekorativní lamely", "svislé lamely Patio Living Pillar s LED podsvícením"]],
@@ -382,13 +385,13 @@ window.KRkatalog2026 = {
   },
 
   "stineni/screen": {
-    uvod: "Screen Zip je svislá kazetová markýza se ZIP systémem, který drží potah napnutý a zajistí ho proti vytržení i za silného větru. Bez mezer u kolejnice slouží spuštěná markýza zároveň jako ochrana proti hmyzu. Zvláštní provedení Screen Zip Lamelovka uzavírá bok bioklimatické pergoly.",
+    uvod: "Screen Zip je svislá kazetová markýza se ZIP systémem, který drží potah napnutý a zajistí ho proti vytržení i za silného větru. Bez mezer u kolejnice slouží spuštěná markýza zároveň jako ochrana proti hmyzu.",
     zdroj: ["SCREEN ZIP", "SCREEN ZIP LAMELOVKA"],
     systemy: [{
       n: "SCREEN ZIP – svislá kazetová markýza",
       par: [
         ["Kazety", "95, 105 a 125 mm hranaté a zkosené s lištou (k dispozici i 120 mm); 150 mm hranatá s lištou"],
-        ["Konstrukce", "celohliníková, dvoudílná kazeta chrání navíjecí válec"],
+        ["Konstrukce", "celohliníková, dvoudílná kazeta chrání navíjecí válec; maximální šířka 600 cm"],
         ["Montáž", "čelně na fasádu, do ostění nebo na rám okna"],
         ["Potah", "technická tkanina (skleněná nebo polyesterová vlákna) s přivařeným zipem vedeným v hliníkové kolejnici"],
         ["Sestavení", "modulární (např. dvoumodul) pro větší plochy"],
@@ -401,7 +404,7 @@ window.KRkatalog2026 = {
         "Bez mezer mezi látkou a kolejnicí, funguje i jako síť proti hmyzu."
       ]
     }, {
-      n: "SCREEN ZIP LAMELOVKA – k bioklimatické pergole",
+      n: "SCREEN ZIP do lamelové pergoly",
       par: [
         ["MODEL 105", "Ø hřídele 70 mm, max. plocha 10 m², šířka 800–4 500 mm, výška 500–3 000 mm"],
         ["MODEL 130", "Ø hřídele 78 mm, max. plocha 21 m², šířka 800–6 000 mm, výška 500–3 500 mm"],
@@ -435,8 +438,8 @@ window.KRkatalog2026["zahrada/sezonni"].srovnani = window.KRkatalog2026["zahrada
     ["Konstrukce", "hliník, přední profil slouží jako nosník i žlab", "pohledové lepené dřevo BSH s CNC opracováním"],
     ["Střecha", "bezpečnostní sklo Connex 3.3.2, nebo polykarbonát Lexan 16 mm", "bezpečnostní izolační dvojsklo 44.2 / 16 / ESG 6 mm s argonem, U = 1,1"],
     ["Boční stěny", "rámové posuvné systémy (ekonomická varianta), nebo bezrámové (nejčistší výhled)", "posuvné Patio Living Therm s izolačním dvojsklem a přerušeným tepelným mostem, konstrukce se nerosí"],
-    ["Rozměry", "šířka neomezená, vyložení až 550 cm", "návrh na míru podle zaměření"],
-    ["Doplňky", "LED osvětlení, markýzy a rolety na střechu nebo stěny", "markýzy či rolety na střechu i boky, LED osvětlení, protisluneční sklo Stopsol"]
+    ["Rozměry", "šířka neomezená, hloubka až 550 cm", "návrh na míru podle zaměření"],
+    ["Doplňky", "LED osvětlení, markýzy a rolety na střechu nebo stěny, protisluneční sklo", "markýzy či rolety na střechu i boky, LED osvětlení, protisluneční sklo Stopsol"]
   ],
   zdroj: ["Sezónní zimní zahrada na míru", "Dřevěná celoroční zimní zahrada"]
 };

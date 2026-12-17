@@ -3,7 +3,7 @@
 window.KRfaqStary = [
 ["Je to opravdu zakázková výroba?", "Námi nabízené výrobky jsou vyráběné na zakázku, dle zadaných rozměrů a dalších parametrů.", ""],
 ["Jaká je životnost?", "Životnost našich výrobků je přímo úměrná jejich použití. Vybrané výrobky jsou určené pro více generací s životností 40+ let.", ""],
-["Jak dlouho trvá montáž?", "Podle rozsahu zakázky 1-3 dny.", ""],
+["Jak dlouho trvá montáž?", "Obvykle 1 den, u zimních zahrad 1–3 dny.", ""],
 ["Jaká je odolnost sněhu?", "Různé výrobky mají různou nosnost a některé nejsou pro zimní provoz vhodné. Obecně pokud se jedná o pergoly a zimní zahrady, tak navrhujeme vždy na základě sněhové oblasti v místě instalace.", ""],
 ["Jaká je potřebná příprava pro instalaci?", "Záleží dle typu vybraného výrobku, stavební přípravu s vámi rádi probereme.", ""],
 ["Jaké používáme materiály?", "Kvalitní materiály, které vyznačují dlouhou životností. Jako například hliník, nerez, ocel apod.", ""],

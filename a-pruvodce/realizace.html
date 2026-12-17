@@ -7,7 +7,7 @@
 <title>Realizace zimních zahrad, zasklení a pergol | Karásek</title>
 <meta name="description" content="957 zveřejněných realizací z více než 6500 realizací. Filtrujte podle typu, systému, barvy a kraje, u každé realizace fotky a parametry.">
 <meta name="kr:cilova-url" content="https://karasek.cz/realizace/">
-<script src="seo.js?v=20261209m" defer></script>
+<script src="seo.js?v=20261218a" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;subset=latin-ext&amp;display=swap" rel="stylesheet">
@@ -214,8 +214,8 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
   <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Realizace</span></nav>
   <div class="phd-g">
   <div class="phd-t">
-    <h1>Naše realizace</h1>
-    <p class="phd-lead">Skutečné realizace, které jsme navrhli a namontovali. Vyberte typ, systém nebo barvu a u každé pošlete poptávku na podobnou.</p>
+    <h1>Zde najdete naše realizace</h1>
+    <p class="phd-lead">Skutečné realizace, které jsme navrhli a namontovali. Vyberte typ, systém nebo barvu.</p>
     <div class="phd-a"><button type="button" class="btn btn-red" data-poptat="">Nezávazná poptávka</button><a class="lnk" href="radce.html">Jak vybrat<svg class="arr" aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     <ul class="cisla3 phd-x" aria-label="Hodnocení a počet realizací">
       <li><b class="cn"><span class="cs" aria-hidden="true">★</span> 4,9</b><span class="cl">110 recenzí Google</span></li>
@@ -254,15 +254,15 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
   <div class="vice" id="vice" hidden><button type="button" class="btn btn-line" id="viceBtn"></button></div>
 </section>
 <section class="dalsi" aria-labelledby="h-dalsi"><div class="wrap dalsi-g">
-  <div><h2 id="h-dalsi">Líbí se vám některá realizace? Pošlete poptávku na podobnou.</h2><p>Pošlete rozměry a pár fotek místa. Poradíme se systémem i postupem.</p></div>
+  <div><h2 id="h-dalsi">Nezávazná poptávka</h2><p>Pošlete rozměry a pár fotek místa. Poradíme se systémem i postupem.</p></div>
   <div class="dalsi-a"><button type="button" class="btn btn-red" data-poptat="">Nezávazná poptávka</button><a class="btn btn-line" href="tel:+420777727328">777 727 328</a>
   <p class="dalsi-x">Infolinka Po–Pá 8–16 · Showroom Nemanická 5, České Budějovice</p></div>
 </div></section>
 </main>
 
 <footer id="kontakt"></footer>
-<script src="web.js?v=20261217a"></script>
-<script src="realizace-data.js?v=20261209a"></script>
+<script src="web.js?v=20261218a"></script>
+<script src="realizace-data.js?v=20261218a"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -288,7 +288,7 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
       <h2>Této kombinaci žádná zveřejněná realizace neodpovídá</h2>
       <p>Uvolněte jednu z voleb, ukážeme nejbližší realizace.</p>
       <div class="relax">${on.map(k => `<button type="button" class="btn btn-line" data-drop="${k}">Bez „${esc(D.label[k][f[k]])}“</button>`).join("")}<button type="button" class="btn btn-line" data-drop="*">Zrušit všechny filtry</button></div>
-      <div class="alt"><p>Nebo nám napište, co hledáte. Podobný výrobek navrhneme na míru.</p><button type="button" class="btn btn-red" data-poptat="" data-oblast="${f.typ}">Napsat poptávku</button></div>
+      <div class="alt"><p>Nebo nám napište, co hledáte. Výrobek navrhneme na míru.</p><button type="button" class="btn btn-red" data-poptat="" data-oblast="${f.typ}">Napsat poptávku</button></div>
     </div>`;
   }
 

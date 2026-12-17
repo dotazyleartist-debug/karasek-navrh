@@ -39,7 +39,6 @@ window.KRvidea = [["bezramovy-system-patio-living-move-3-0-s-moznosti-motoru","B
 ["hlinikovy-altan-s-bezramovym-systemem-patio-living-move-a-led-osvetlenim","Hliníkový altán s bezrámovým systémem Patio Living Move a LED osvětlením","0qjqXDhHYu8","Bezrámové zasklení teras a pergol","2022-11-15",""],
 ["karasek-showroom-stinici-techniky","Karásek – Showroom stínící techniky","SgzJygARP_w","Markýzy a stínící technika","2022-11-15",""],
 ["karasek-cz-terasove-stineni-latin-pergola","Karásek.cz – Terasové stínění Latin Pergola","DrLpZClmb6o","Markýzy a stínící technika","2022-11-15",""],
-["karasek-posuvny-system-patio-living-strong","Karásek – Posuvný systém Patio Living Strong","11jeJj3qmzQ","Zasklívání pergol a teras","2022-11-15",""],
 ["karasek-hlinikova-pergola-na-miru","Karásek – hliníková pergola na míru","9EtMwXeQjXI","Hliníkové pergoly a zimní zahrady","2022-11-15",""],
 ["karasek-cz-terasova-markyza-veranda-box","Karásek.cz – Terasová markýza Veranda Box","XaM3rLFqkro","Markýzy a stínící technika","2022-11-15",""],
 ["vyklopne-bezramove-zaskleni-pergoly-patio-living-pure","Výklopné bezrámové zasklení pergoly PATIO LIVING PURE","b5yBCPDqZbg","Bezrámové zasklení teras a pergol","2022-11-15",""],

@@ -81,8 +81,7 @@ body .kd .kd-a .kd-o a,body .kd .kd-a .kd-o button{color:var(--ink,#0f1418);text
 <ul class="kd-g" aria-labelledby="kd-h-${oblast}">${K.map(p => {
       const q = p.f ? "realizace.html?" + new URLSearchParams(p.f) : "";
       return `<li class="kd-c" id="k-${esc(p.k)}"><h3>${esc(p.n)}</h3><p>${esc(p.t)}</p><div class="kd-a"><a class="kd-b" href="produkt.html?o=${oblast}&p=${esc(p.k)}">Detail typu<span class="sr"> – ${esc(p.n)}</span></a><span class="kd-o">${q ? `<a href="${q}">Hotové realizace<span class="sr"> – ${esc(p.n)}</span></a>` : ""}<button type="button" data-k="${esc(p.k)}">Poptat<span class="sr"> ${esc(p.n)}</span></button></span></div></li>`;
-    }).join("")}</ul></details>
-<p class="kd-src">Zdroj popisů: <a href="https://karasek.cz/produkty/" target="_blank" rel="noopener">karasek.cz/produkty</a></p></div>`;
+    }).join("")}</ul></details></div>`;
     el.querySelectorAll(".kd-a button").forEach(b => b.addEventListener("click", () => {
       const p = K.find(x => x.k === b.dataset.k); poptat({ tema: p.n, oblast });
     }));
@@ -124,8 +123,7 @@ body .kd .kd-a .kd-o a,body .kd .kd-a .kd-o button{color:var(--ink,#0f1418);text
 <table class="ks-t"><thead><tr>${S.sloupce.map(s => `<th scope="col">${esc(s)}</th>`).join("")}</tr></thead>
 <tbody>${S.radky.map(r => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c => `<td>${v(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
 <ul class="ks-m">${S.radky.map(r => `<li><h3>${esc(r[0])}</h3><dl>${r.slice(1).map((c, i) => `<div><dt>${esc(S.sloupce[i + 1])}</dt><dd>${v(c)}</dd></div>`).join("")}</dl></li>`).join("")}</ul>
-<div class="ks-e"><p>Nevíte, co vybrat? Poradíme.</p><button type="button" class="btn btn-red">Poradit s výběrem</button></div>
-<p class="kd-src">Zdroj: ${zdroje(S.zdroj).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">karasek.cz</a>`).slice(0, 1).join("")}</p></div>`;
+<div class="ks-e"><p>Nevíte, co vybrat? Poradíme.</p><button type="button" class="btn btn-red">Poradit s výběrem</button></div></div>`;
     el.querySelector(".ks-e .btn").addEventListener("click", () => poptat({ tema: "Co vybrat", oblast }));
   };
 })();
