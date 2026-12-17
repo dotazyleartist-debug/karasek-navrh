@@ -10,7 +10,7 @@
   var CFG = {
     api: "https://script.google.com/macros/s/AKfycbw3NcRRKRpVHUs3v_VdGVikEipfzWhBU98VKBqE0mPO9jiULmBUIemxmjDMvOuNzoe48Q/exec", // URL webové aplikace Apps Script (…/exec); prázdné = ukázkový režim
     snimekLib: "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
-    verze: "20261208e"
+    verze: "20261217a"
   };
   /* jen pro místní test: napodobený Apps Script na 127.0.0.1 (na Pages se nikdy nepoužije) */
   try { var apiTest = localStorage.getItem("kr-pripominky-api"); if (apiTest && /^http:\/\/127\.0\.0\.1:\d+\//.test(apiTest) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) CFG.api = apiTest; } catch (e) {}
@@ -19,8 +19,14 @@
     nove: { nazev: "Čeká na opravu", znak: "", tr: "krp-s-nove", barva: "#4f5a63" },
     rozp: { nazev: "Pracujeme na tom", znak: "⏳", tr: "krp-s-rozp", barva: "#b45309" },
     hotovo: { nazev: "Opraveno", znak: "✓", tr: "krp-s-hotovo", barva: "#15803d" },
-    dotaz: { nazev: "Otázka pro vás", znak: "?", tr: "krp-s-dotaz", barva: "#1d4ed8" }
+    dotaz: { nazev: "Otázka pro vás", znak: "?", tr: "krp-s-dotaz", barva: "#1d4ed8" },
+    /* schvalování (17. 12. 2026): opravu klient potvrdí, teprve pak zmizí ze stránky do záznamu */
+    kontrola: { nazev: "Opraveno – zkontrolujte prosím", znak: "✓", tr: "krp-s-kontrola", barva: "#15803d" },
+    vraceno: { nazev: "Vráceno k opravě", znak: "↺", tr: "krp-s-vraceno", barva: "#9a3412" },
+    archiv: { nazev: "Schváleno", znak: "✓", tr: "krp-s-archiv", barva: "#4f5a63" }
   };
+  /* starší opravy (✓ v tabulce před zavedením schvalování) se berou jako uzavřené a na stránce už nepřekáží */
+  var SCHVALOVANI_OD = new Date("2026-12-17T00:00:00+01:00");
   var CERVENA = "#D22630";
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -340,7 +346,26 @@
     ".krp-s-rozp{background:#b45309}.krp-s-dotaz{background:#1d4ed8}", // bílé písmo na stavu: kontrast AA
     "[data-pripom] [hidden],.krp-prehled [hidden]{display:none!important}",
     ".krp-p-nadpis{margin:8px 0 14px;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.01em}",
-    "@media (max-width:820px){.krp-p-nadpis{font-size:21px}}"
+    "@media (max-width:820px){.krp-p-nadpis{font-size:21px}}",
+    /* schvalování oprav */
+    ".krp-s-kontrola{background:#15803d}.krp-s-vraceno{background:#9a3412}.krp-s-archiv{background:#4f5a63}",
+    ".krp-p-karta.krp-p-kontrola{border-left-color:#15803d;box-shadow:0 1px 2px rgba(15,20,24,.06),inset 0 0 0 2px #15803d}.krp-p-karta.krp-p-vraceno{border-left-color:#9a3412}",
+    ".krp-polozka .krp-ver{grid-column:2}",
+    ".krp-ver{margin:6px 0 0;padding:12px;border-radius:12px;background:#ecfdf3}",
+    ".krp-ver-otazka{margin:0 0 10px!important;font-size:16px;font-weight:700;color:#14532d}",
+    ".krp-ver-tl{display:flex;flex-wrap:wrap;gap:8px}",
+    ".krp-ano,.krp-ne{min-height:48px;padding:0 18px;border:0;border-radius:12px;font:700 16px/1 \"Plus Jakarta Sans\",system-ui,sans-serif;cursor:pointer}",
+    ".krp-ano{background:#15803d;color:#fff}.krp-ano:hover{background:#166534}.krp-ano[disabled]{opacity:.6;cursor:wait}",
+    ".krp-ne{background:#fff;color:#0f1418;box-shadow:inset 0 0 0 1.5px #8a949b}.krp-ne:hover{box-shadow:inset 0 0 0 2px #0f1418}",
+    ".krp-ano:focus-visible,.krp-ne:focus-visible{outline:3px solid #0f1418;outline-offset:2px}",
+    ".krp-ver-form{display:block!important;margin:12px 0 0;padding:0;background:none;box-shadow:none;max-width:none}.krp-ver-form[hidden]{display:none!important}",
+    ".krp-ver-form label{display:block;margin:0 0 6px;font-weight:700;font-size:15px}",
+    ".krp-ver-form textarea,.krp-ver-form input{width:100%;box-sizing:border-box;border:1.5px solid #8a949b;border-radius:12px;padding:10px 12px;font:500 17px/1.4 \"Plus Jakarta Sans\",system-ui,sans-serif;background:#fff;margin:0 0 10px}",
+    ".krp-ver-form .krp-chyba{margin:0 0 10px;color:#b51f28;font-weight:700;font-size:15px}",
+    ".krp-ver-uvod{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#ecfdf3;color:#14532d;font-size:16px;line-height:1.45}",
+    ".krp-vraceno-txt{background:#fff1e8!important;color:#7c2d12}",
+    ".krp-tab-kontrola b{background:#15803d;color:#fff}",
+    ".krp-fab2:not(.krp-ma-otazky) .krp-pocet{min-width:22px;height:22px;margin-left:6px;padding:0 6px;border-radius:11px;background:#15803d;color:#fff;font-size:13px;display:inline-grid;place-items:center}"
   ].join("\n");
   document.head.appendChild(el("style", { "data-pripom": "" }, STYL));
 
@@ -348,7 +373,99 @@
   var RE_ODP = /^Odpověď na (?:otázku|dotaz) č\. ?(\d+)/;
   function jeOtazka(i) { return stavKlic(i.stav) === "dotaz" || /\(dotaz\)/i.test(String(i.kdo || "")); }
   function jeOdpoved(i) { return RE_ODP.test(String(i.prvek || "")); }
-  function jeKlientova(i) { return !jeOtazka(i) && !jeOdpoved(i); }
+  /* řádky schvalování (backend se nemění, jsou to obyčejné řádky tabulky):
+     „Opraveno: připomínka č. N“ (Mark, text = co se změnilo), „Schváleno: …“ a „Neopraveno: …“ (klient) */
+  var RE_VER = /^(Opraveno|Schváleno|Neopraveno): připomínka č\. ?(\d+)/;
+  function jeVerdikt(i) { return RE_VER.test(String(i.prvek || "")); }
+  function jeKlientova(i) { return !jeOtazka(i) && !jeOdpoved(i) && !jeVerdikt(i); }
+  function tcas(d) { var x = new Date(d); return isNaN(x) ? 0 : +x; }
+  function verdikty() {
+    var m = {};
+    polozky.forEach(function (i) { var x = RE_VER.exec(String(i.prvek || "")); if (x) (m[x[2]] = m[x[2]] || []).push({ druh: x[1], i: i }); });
+    for (var k in m) m[k].sort(function (a, b) { return tcas(a.i.datum) - tcas(b.i.datum) || (+a.i.c || 0) - (+b.i.c || 0); });
+    return m;
+  }
+  /* skutečný stav pro klienta: nove | rozp | kontrola | vraceno | archiv (otázky mají svůj „dotaz“) */
+  function stavEf(i, mv) {
+    var k = stavKlic(i.stav);
+    if (jeOtazka(i) || jeOdpoved(i) || jeVerdikt(i)) return k;
+    var v = (mv || verdikty())[i.c] || [], last = v[v.length - 1], hot = k === "hotovo", hd = tcas(i.hotovo);
+    if (last && last.druh === "Schváleno") return "archiv";
+    if (last && last.druh === "Neopraveno") return hot && hd > tcas(last.i.datum) ? "kontrola" : "vraceno";
+    if (last && last.druh === "Opraveno") return "kontrola";
+    if (hot) return hd && hd < +SCHVALOVANI_OD ? "archiv" : "kontrola";
+    return k === "rozp" ? "rozp" : "nove";
+  }
+  function coSeZmenilo(i, mv) { // poslední popis opravy od Marka (řádek Opraveno), jinak poznámka z tabulky
+    var v = ((mv || verdikty())[i.c] || []).filter(function (x) { return x.druh === "Opraveno"; });
+    return v.length ? String(v[v.length - 1].i.text || "") : String(i.poznamka || "");
+  }
+  function vraceniText(i, mv) {
+    var v = ((mv || verdikty())[i.c] || []).filter(function (x) { return x.druh === "Neopraveno"; });
+    return v.length ? String(v[v.length - 1].i.text || "") : "";
+  }
+  function datumSchvaleni(i, mv) {
+    var v = ((mv || verdikty())[i.c] || []).filter(function (x) { return x.druh === "Schváleno"; });
+    return v.length ? v[v.length - 1].i.datum : i.hotovo;
+  }
+  /* karta „Opraveno – zkontrolujte“: dvě tlačítka, u „Ještě ne“ krátký text */
+  function verdiktHtml(i) {
+    var c = esc(i.c), jm = lsGet(LS_JMENO);
+    return '<div class="krp-ver" data-c="' + c + '">' +
+      '<p class="krp-ver-otazka">Je to opravené, jak jste chtěli?</p>' +
+      '<div class="krp-ver-tl"><button type="button" class="krp-ano" data-v="ano">✓ Ano, schvaluji</button>' +
+      '<button type="button" class="krp-ne" data-v="ne">Ještě ne</button></div>' +
+      '<form class="krp-ver-form" data-c="' + c + '" hidden novalidate>' +
+      '<label class="krp-ver-ne" for="krp-ver-' + c + '">Co tam ještě není v pořádku?</label>' +
+      '<textarea class="krp-ver-ne" id="krp-ver-' + c + '" name="text" maxlength="3000" rows="3"></textarea>' +
+      (jm ? "" : '<label for="krp-ver-' + c + '-j">Vaše jméno</label><input type="text" id="krp-ver-' + c + '-j" name="kdo" maxlength="80" autocomplete="name">') +
+      '<p class="krp-chyba" role="alert" hidden></p>' +
+      '<button type="submit" class="krp-odp-poslat">Odeslat</button></form></div>';
+  }
+  function poslatVerdikt(i, ano, text, kdo) {
+    var c = String(i.c);
+    var data = { stranka: i.stranka || "index.html", prvek: (ano ? "Schváleno" : "Neopraveno") + ": připomínka č. " + c,
+      text: ano ? "Ano, opraveno." : text, kdo: kdo, geo: { t: "stránka", s: i.stranka || "index.html", w: window.innerWidth }, snimek: "",
+      sirka: window.innerWidth, prohlizec: navigator.userAgent.slice(0, 160) };
+    return ulozit(data).then(function (r) {
+      if (!r || !r.ok) throw new Error(r && r.chyba === "klic" ? "klic" : "x");
+      pridatMistne(r.c, data);
+      toast(ano ? "Děkujeme, připomínka č. " + c + " je schválená a ze stránky zmizí." : "Děkujeme, připomínka č. " + c + " se vrací Markovi k opravě.");
+      prekreslitVse();
+      return nacist().then(function () { prekreslitVse(); });
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".krp-ver [data-v]"); if (!b) return;
+    e.stopPropagation();
+    var box = b.closest(".krp-ver"), c = box.getAttribute("data-c"), f = box.querySelector(".krp-ver-form");
+    var i = polozky.filter(function (x) { return String(x.c) === c; })[0]; if (!i) return;
+    var ano = b.getAttribute("data-v") === "ano", jm = lsGet(LS_JMENO);
+    f.setAttribute("data-v", ano ? "ano" : "ne");
+    f.querySelectorAll(".krp-ver-ne").forEach(function (n) { n.hidden = ano; });
+    if (ano && jm) {
+      b.disabled = true; b.textContent = "Ukládám…";
+      poslatVerdikt(i, true, "", jm).catch(function () { b.disabled = false; b.textContent = "✓ Ano, schvaluji"; toast("Nepodařilo se uložit. Zkuste to prosím znovu."); });
+      return;
+    }
+    f.hidden = false;
+    var pole = f.querySelector(ano ? "input" : "textarea"); if (pole) pole.focus();
+  }, true);
+  document.addEventListener("submit", function (e) {
+    var f = e.target; if (!f || !f.classList || !f.classList.contains("krp-ver-form")) return;
+    e.preventDefault();
+    var c = f.getAttribute("data-c"), i = polozky.filter(function (x) { return String(x.c) === c; })[0]; if (!i) return;
+    var ano = f.getAttribute("data-v") === "ano", chyba = f.querySelector(".krp-chyba"), btn = f.querySelector("[type=submit]");
+    var text = f.text.value.trim(), kdo = f.kdo ? f.kdo.value.trim() : (lsGet(LS_JMENO) || "");
+    if (!ano && !text) { chyba.textContent = "Napište prosím pár slov, co ještě chybí."; chyba.hidden = false; return f.text.focus(); }
+    if (!kdo) { chyba.textContent = "Napište prosím své jméno."; chyba.hidden = false; return f.kdo && f.kdo.focus(); }
+    chyba.hidden = true; lsSet(LS_JMENO, kdo); btn.disabled = true; btn.textContent = "Odesílám…";
+    poslatVerdikt(i, ano, text, kdo).catch(function (err) {
+      btn.disabled = false; btn.textContent = "Odeslat";
+      chyba.textContent = err && err.message === "klic" ? "Odkaz už neplatí. Dejte prosím vědět Markovi." : "Nepodařilo se odeslat. Zkuste to prosím znovu, text zůstal vyplněný.";
+      chyba.hidden = false;
+    });
+  }, true);
   function odpovedi() {
     var m = {};
     polozky.forEach(function (i) { var x = RE_ODP.exec(String(i.prvek || "")); if (x) (m[x[1]] = m[x[1]] || []).push(i); });
@@ -441,7 +558,12 @@
   }
   function stavText(i) {
     var k = stavKlic(i.stav);
-    if (jeOdpoved(i)) return k === "hotovo" ? "✓ Vyřízeno" : "Odesláno";
+    if (jeOdpoved(i) || jeVerdikt(i)) return k === "hotovo" ? "✓ Vyřízeno" : "Odesláno";
+    if (jeKlientova(i)) {
+      var e = stavEf(i);
+      if (e === "archiv") { var ds = datumSchvaleni(i); return "✓ Schváleno" + (ds ? " " + datum(ds) : ""); }
+      return (STAVY[e].znak ? STAVY[e].znak + " " : "") + STAVY[e].nazev;
+    }
     if (k === "hotovo") return "✓ Opraveno" + (i.hotovo ? " " + datum(i.hotovo) : "");
     return (STAVY[k].znak ? STAVY[k].znak + " " : "") + STAVY[k].nazev;
   }
@@ -468,11 +590,15 @@
 
   var prehled = document.getElementById("krp-prehled");
   if (prehled) {
-    var filtr = /^#(ceka|hotovo)$/.test(location.hash) ? location.hash.slice(1) : "vse", nacitam = false, cas = null;
-    var FILTRY = [["vse", "Vše"], ["ceka", "Čeká na opravu"], ["hotovo", "Opraveno"]];
-    var vyhovuje = function (i, f) { var h = stavKlic(i.stav) === "hotovo"; return f === "vse" || (f === "hotovo" ? h : !h); };
+    var filtr = /^#(kontrola|ceka|archiv)$/.test(location.hash) ? location.hash.slice(1) : null, nacitam = false, cas = null;
+    var FILTRY = [["kontrola", "Ke schválení"], ["ceka", "Čeká na opravu"], ["archiv", "Schválené (záznam)"]];
+    var skupina = function (e) { return e === "kontrola" ? "kontrola" : e === "archiv" ? "archiv" : "ceka"; };
+    var vyhovuje = function (i, f) { return skupina(i._ef) === f; };
     var kresliPrehled = function () {
+      var mv = verdikty();
       var list = polozky.filter(jeKlientova).sort(function (a, b) { return (+b.c || 0) - (+a.c || 0); });
+      list.forEach(function (i) { i._ef = stavEf(i, mv); });
+      if (!filtr) filtr = list.some(function (i) { return i._ef === "kontrola"; }) ? "kontrola" : "ceka";
       var html = "";
       if (chybaNacteni) html += '<p class="krp-p-chyba" role="alert">' + esc(chybaNacteni) + ' <button type="button" data-a="obnovit">Zkusit znovu</button></p>';
       if (!CFG.api) html += '<p class="krp-ukazka">Ukázkový režim: vidíte jen připomínky uložené v tomto prohlížeči.</p>';
@@ -485,26 +611,32 @@
         '<p class="krp-p-cas">' + (nacitam ? "Načítám…" : cas ? "Aktuální k " + cas.getHours() + ":" + ("0" + cas.getMinutes()).slice(-2) : "") +
         ' <button type="button" data-a="obnovit"' + (nacitam ? " disabled" : "") + ">Obnovit</button></p></div>";
       if (list.length) {
-        var hot = list.filter(function (i) { return stavKlic(i.stav) === "hotovo"; }).length;
-        html += '<p class="krp-p-souhrn"><span>Opraveno <b>' + hot + "</b> z <b>" + list.length + "</b></span>" +
+        var hot = list.filter(function (i) { return i._ef === "archiv"; }).length;
+        html += '<p class="krp-p-souhrn"><span>Schváleno <b>' + hot + "</b> z <b>" + list.length + "</b></span>" +
           '<span class="krp-p-pruh" aria-hidden="true"><i style="width:' + Math.round(hot / list.length * 100) + '%"></i></span></p>';
       }
+      if (filtr === "kontrola" && list.some(function (i) { return i._ef === "kontrola"; }))
+        html += '<p class="krp-ver-uvod">Tyto připomínky jsme opravili. Otevřete odkaz, podívejte se a odklikněte <b>✓ Ano, schvaluji</b>. Schválené zmizí ze stránek a zůstanou jen v záznamu.</p>';
       var vyber = list.filter(function (i) { return vyhovuje(i, filtr); });
       if (!vyber.length && !chybaNacteni && cas) {
-        html += '<p class="krp-p-prazdne">' + (filtr === "hotovo" && list.length ? "Zatím není nic opravené." : filtr === "ceka" && list.length ? "Všechno je opravené." :
+        html += '<p class="krp-p-prazdne">' + (filtr === "kontrola" && list.length ? "Teď nemáte nic ke schválení." : filtr === "archiv" && list.length ? "Zatím jste nic neschválili." : filtr === "ceka" && list.length ? "Nic nečeká na opravu." :
           "Zatím jste nenapsali žádnou připomínku. Na kterékoli stránce návrhu stačí červené tlačítko „Napsat připomínku“ vlevo dole.") + "</p>";
       }
       html += '<ul class="krp-p-seznam">' + vyber.map(function (i) {
-        var k = stavKlic(i.stav), s = STAVY[k];
+        var e = i._ef, s = STAVY[e], hot = e === "archiv" || e === "kontrola";
         var misto = String(i.prvek || "").replace(/^celá stránka$/, "Připomínka k celé stránce");
-        return '<li class="krp-p-karta krp-p-' + k + '">' +
-          '<div class="krp-p-top"><span class="krp-p-box" role="img" aria-label="' + (k === "hotovo" ? "Zaškrtnuto: opraveno" : "Nezaškrtnuto: zatím neopraveno") + '">' + (k === "hotovo" ? "✓" : "") + "</span>" +
+        var zmena = hot ? coSeZmenilo(i, mv) : "", vr = e === "vraceno" ? vraceniText(i, mv) : "";
+        return '<li class="krp-p-karta krp-p-' + (e === "archiv" ? "hotovo" : e) + '">' +
+          '<div class="krp-p-top"><span class="krp-p-box" role="img" aria-label="' + (e === "archiv" ? "Zaškrtnuto: schváleno" : "Nezaškrtnuto") + '">' + (e === "archiv" ? "✓" : "") + "</span>" +
           '<span class="krp-c ' + s.tr + '" aria-label="Připomínka číslo ' + esc(i.c) + '">' + esc(i.c) + "</span>" +
           '<span class="krp-stav ' + s.tr + '">' + esc(stavText(i)) + "</span></div>" +
-          '<p class="krp-p-data"><span>Napsáno <b>' + esc(datum(i.datum) || "–") + "</b></span><span>Opraveno <b>" +
-          (k === "hotovo" ? esc(datum(i.hotovo) || "–") : "zatím ne") + "</b></span></p>" +
+          '<p class="krp-p-data"><span>Napsáno <b>' + esc(datum(i.datum) || "–") + "</b></span><span>" + (e === "archiv" ? "Schváleno" : "Opraveno") + " <b>" +
+          (e === "archiv" ? esc(datum(datumSchvaleni(i, mv)) || "dříve") : e === "kontrola" ? esc(datum(i.hotovo) || "ano") : "zatím ne") + "</b></span></p>" +
           '<p class="krp-p-text">' + esc(i.text) + "</p>" +
-          (i.poznamka ? '<p class="krp-odpoved"><b>Odpověď:</b> ' + esc(i.poznamka) + "</p>" : "") +
+          (zmena ? '<p class="krp-odpoved"><b>Co jsme změnili:</b> ' + esc(zmena) + "</p>" : "") +
+          (vr ? '<p class="krp-odpoved krp-vraceno-txt"><b>Vrátili jste:</b> ' + esc(vr) + "</p>" : "") +
+          (!hot && i.poznamka ? '<p class="krp-odpoved"><b>Odpověď:</b> ' + esc(i.poznamka) + "</p>" : "") +
+          (e === "kontrola" ? verdiktHtml(i) : "") +
           '<p class="krp-p-kde"><a href="' + esc(i.stranka || "index.html") + "#pripominka-" + esc(i.c) + '">' + esc(nazevStranky(i.stranka, i)) + " – ukázat na stránce →</a></p>" +
           (misto ? '<p class="krp-p-misto">' + esc(misto) + "</p>" : "") +
           '<p class="krp-meta">' + (i.kdo ? "Napsal(a) " + esc(i.kdo) : "") + zarizeni(i).replace(/^ · /, i.kdo ? " · " : "") + "</p></li>";
@@ -580,37 +712,45 @@
   function mojePolozky() { return polozky.filter(function (i) { return i.stranka === STRANKA; }); }
   function vykreslitTlacitko() {
     var n = otevreneOtazky().length;
-    fab2.innerHTML = IK.seznam + '<span class="krp-dl">Moje připomínky</span><span class="krp-kr">Seznam</span>';
-    fab2.setAttribute("aria-label", "Moje připomínky");
+    var mv = verdikty(), nK = mojePolozky().filter(function (i) { return jeKlientova(i) && stavEf(i, mv) === "kontrola"; }).length;
+    fab2.innerHTML = IK.seznam + '<span class="krp-dl">' + (nK ? "Ke schválení" : "Moje připomínky") + '</span><span class="krp-kr">' + (nK ? "Schválit" : "Seznam") + "</span>" + (nK ? '<span class="krp-pocet">' + nK + "</span>" : "");
+    fab2.setAttribute("aria-label", nK ? "Na této stránce čeká " + nK + " oprav na vaše schválení. Otevřít seznam" : "Moje připomínky");
     fab4.hidden = !(n > 0);
     fab4.innerHTML = '<span class="krp-dl">Otázky na vás</span><span class="krp-kr">Otázky</span><span class="krp-pocet">' + n + "</span>";
     fab4.setAttribute("aria-label", "Máme na vás " + otazekText(n) + ". Otevřít otázky");
   }
-  var filtrTab = "vse";
-  document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest(".krp-tab"); if (t && panel.contains(t)) { filtrTab = t.getAttribute("data-tab"); vykreslitSeznam(); } });
+  var filtrTab = null, panelRucne = false;
+  document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest(".krp-tab"); if (t && panel.contains(t)) { filtrTab = t.getAttribute("data-tab"); panelRucne = true; vykreslitSeznam(); } });
   function vykreslitSeznam(zvyraznit) {
-    var vse = mojePolozky().filter(function (i) { return !jeOtazka(i); });
-    var nHotovo = vse.filter(function (i) { return stavKlic(i.stav) === "hotovo"; }).length;
-    var tabyDef = [["vse", "Všechny", vse.length], ["ceka", "Čeká", vse.length - nHotovo], ["hotovo", "Hotovo", nHotovo]];
+    var mv = verdikty();
+    var vse = mojePolozky().filter(jeKlientova);
+    vse.forEach(function (i) { i._ef = stavEf(i, mv); });
+    var sk = function (e) { return e === "kontrola" ? "kontrola" : e === "archiv" ? "archiv" : "ceka"; };
+    var pocet = function (g) { return vse.filter(function (i) { return sk(i._ef) === g; }).length; };
+    if (!filtrTab || (filtrTab === "kontrola" && !pocet("kontrola") && !panelRucne)) filtrTab = pocet("kontrola") ? "kontrola" : "ceka";
+    var tabyDef = [["kontrola", "Schválit", pocet("kontrola")], ["ceka", "Čeká", pocet("ceka")], ["archiv", "Schválené", pocet("archiv")]];
     panel.querySelector(".krp-taby").innerHTML = tabyDef.map(function (t) {
-      return '<button type="button" role="tab" class="krp-tab" data-tab="' + t[0] + '" aria-selected="' + (filtrTab === t[0]) + '">' + t[1] + ' <b>' + t[2] + "</b></button>";
+      return '<button type="button" role="tab" class="krp-tab' + (t[0] === "kontrola" && t[2] ? " krp-tab-kontrola" : "") + '" data-tab="' + t[0] + '" aria-selected="' + (filtrTab === t[0]) + '">' + t[1] + ' <b>' + t[2] + "</b></button>";
     }).join("");
-    var list = vse.filter(function (i) { var h = stavKlic(i.stav) === "hotovo"; return filtrTab === "vse" || (filtrTab === "hotovo" ? h : !h); });
+    var list = vse.filter(function (i) { return sk(i._ef) === filtrTab; });
     list.sort(function (a, b) { return (+b.c || 0) - (+a.c || 0); });
-    panel.querySelector(".krp-h3").textContent = "Na této stránce (" + vse.length + ")";
+    panel.querySelector(".krp-h3").textContent = "Na této stránce (" + (vse.length - pocet("archiv")) + " otevřených)";
     var html = "";
     if (chybaNacteni) html += '<li class="krp-prazdne">' + esc(chybaNacteni) + "</li>";
     else if (!nacteno) html += '<li class="krp-prazdne">Načítám…</li>';
-    else if (!list.length) html += '<li class="krp-prazdne">' + (vse.length ? "V této záložce nic není." : "K této stránce jste zatím nic nenapsali.") + "</li>";
+    else if (!list.length) html += '<li class="krp-prazdne">' + (filtrTab === "kontrola" ? "Na této stránce nemáte nic ke schválení." : filtrTab === "archiv" ? "Zatím tu nic schválené není." : vse.length ? "Na této stránce nic nečeká na opravu." : "K této stránce jste zatím nic nenapsali.") + "</li>";
+    else if (filtrTab === "kontrola") html += '<li class="krp-prazdne krp-ver-uvod">Podívejte se na označené místo a odklikněte <b>✓ Ano, schvaluji</b>. Schválené ze stránky zmizí.</li>';
     list.forEach(function (i) {
-      var k = stavKlic(i.stav), s = STAVY[k];
+      var e = i._ef, s = STAVY[e], zmena = e === "kontrola" || e === "archiv" ? coSeZmenilo(i, mv) : "", vr = e === "vraceno" ? vraceniText(i, mv) : "";
       html += '<li class="krp-polozka" data-c="' + esc(i.c) + '" tabindex="0" aria-label="Připomínka ' + esc(i.c) + ", " + esc(stavText(i)) + '">' +
         '<span class="krp-c ' + s.tr + '" aria-hidden="true">' + esc(i.c) + "</span>" +
         '<p class="krp-text">' + esc(i.text) + "</p>" +
-        (jeOdpoved(i) ? '<p class="krp-misto">' + esc(i.prvek) + "</p>" : "") +
         '<p class="krp-meta">' + esc(i.kdo || "") + (i.kdo ? " · " : "") + esc(datum(i.datum)) + zarizeni(i) + "</p>" +
         '<span class="krp-stav ' + s.tr + '">' + esc(stavText(i)) + "</span>" +
-        (i.poznamka ? '<p class="krp-odpoved"><b>Odpověď:</b> ' + esc(i.poznamka) + "</p>" : "") +
+        (zmena ? '<p class="krp-odpoved"><b>Co jsme změnili:</b> ' + esc(zmena) + "</p>" : "") +
+        (vr ? '<p class="krp-odpoved krp-vraceno-txt"><b>Vrátili jste:</b> ' + esc(vr) + "</p>" : "") +
+        (!zmena && i.poznamka ? '<p class="krp-odpoved"><b>Odpověď:</b> ' + esc(i.poznamka) + "</p>" : "") +
+        (e === "kontrola" ? verdiktHtml(i) : "") +
         "</li>";
     });
     prekreslitSOdpovedmi(panel, function () {
@@ -646,12 +786,12 @@
     var de = document.documentElement, maxX = Math.max(de.clientWidth - (w || 0), 0);
     return [Math.min(Math.max(x, 0), maxX), Math.max(y, 0)];
   }
-  function znacka(i) { var k = stavKlic(i.stav); return (k === "hotovo" ? "✓" : jeOtazka(i) ? "?" : "") + i.c; }
+  function znacka(i) { var k = jeKlientova(i) ? stavEf(i) : stavKlic(i.stav); return (k === "hotovo" || k === "kontrola" ? "✓" : jeOtazka(i) ? "?" : "") + i.c; }
   function popisek(uzel, i, s, x) { // štítek vedle značky: stav + začátek textu (celý text je v seznamu)
-    var t = String(i.text || "").replace(/\s+/g, " ").trim(), k = stavKlic(i.stav);
+    var t = String(i.text || "").replace(/\s+/g, " ").trim(), k = jeKlientova(i) ? stavEf(i) : stavKlic(i.stav);
     if (t.length > 70) t = t.slice(0, 68).replace(/\s+\S*$/, "") + "…";
     var sp = el("span", { class: "krp-popisek" + (k === "hotovo" ? " krp-popisek-hotovo" : ""), "aria-hidden": "true" });
-    sp.innerHTML = '<i style="color:' + s.barva + '">' + esc(jeOtazka(i) && k !== "hotovo" ? "Otázka pro vás:" : stavText(i)) + "</i> " + esc(t);
+    sp.innerHTML = '<i style="color:' + s.barva + '">' + esc(jeOtazka(i) && k !== "hotovo" ? "Otázka pro vás:" : k === "kontrola" ? "Opraveno – zkontrolujte:" : stavText(i)) + "</i> " + esc(t);
     if (x > document.documentElement.clientWidth - (window.innerWidth > 820 ? 250 : 175)) uzel.classList.add("krp-vlevo");
     uzel.appendChild(sp);
   }
@@ -661,12 +801,16 @@
     vrstva.innerHTML = "";
     if (!zapnuto) return;
     vrstva.hidden = false;
+    var mv = verdikty();
     mojePolozky().forEach(function (i) {
       var g = geoZ(i);
       if (!g || !g.t || g.t === "stránka") return;
-      if (jeOdpoved(i)) return; // odpověď sedí na místě otázky, značku má otázka
+      if (jeOdpoved(i) || jeVerdikt(i)) return; // odpověď sedí na místě otázky, značku má otázka
+      var ef = jeKlientova(i) ? stavEf(i, mv) : stavKlic(i.stav);
+      if (ef === "archiv") return; // schválené na stránce nepřekáží, zůstávají jen v záznamu
+      if (ef === "hotovo" && jeOtazka(i)) return; // vyřízená otázka taky ne
       var pts = rozkodovat(g); if (!pts || !pts.length) return;
-      var s = STAVY[stavKlic(i.stav)], label = "Připomínka " + i.c + " (" + stavText(i) + "): " + String(i.text || "").slice(0, 80);
+      var s = STAVY[ef] || STAVY[stavKlic(i.stav)], label = "Připomínka " + i.c + " (" + stavText(i) + "): " + String(i.text || "").slice(0, 80);
       if (g.t === "pin") {
         var q = omezit(pts[0][0], pts[0][1]);
         var p = pinUzel(q[0], q[1], s.barva, znacka(i), label); p.dataset.c = i.c; p.id = "krp-z-" + i.c;

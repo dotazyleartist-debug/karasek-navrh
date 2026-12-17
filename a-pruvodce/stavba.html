@@ -351,7 +351,7 @@ const STAV = (() => {
 document.body.dataset.oblast = STAV.s ? STAV.s.typ[0] : "zaskleni";
 document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
 </script>
-<script src="web.js?v=20261209m"></script>
+<script src="web.js?v=20261217a"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -561,6 +561,6 @@ document.body.dataset.stavba = STAV.s ? STAV.s.id : "";
   $("#moreF").href = "realizace.html?typ=" + o; $("#moreF").textContent = `Všechny realizace: ${oPl.toLowerCase()}`;
 })();
 </script>
-<script src="pripominky.js?v=20261209a" defer></script>
+<script src="pripominky.js?v=20261217a" defer></script>
 </body>
 </html>

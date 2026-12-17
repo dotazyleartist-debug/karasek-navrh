@@ -120,7 +120,8 @@ section.sec{padding:96px 0}
 /* lidé */
 .lh{margin-bottom:32px}
 .lh p{margin-top:8px;color:var(--muted)}
-.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
+.team-ph{display:grid;place-items:center;aspect-ratio:3/4;border-radius:var(--r-card);background:var(--soft);color:#8a949b;font-size:44px;font-weight:800}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;max-width:1040px;margin:0;padding:0;list-style:none}
 .team figure{margin:0}
 .team img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:var(--r-card);background:var(--soft)}
 .team b{display:block;margin-top:12px;font-size:18px;line-height:1.3}
@@ -149,7 +150,7 @@ section.sec{padding:96px 0}
   .box{padding:20px 16px 18px}
   .dl{grid-template-columns:110px minmax(0,1fr)}
   .team{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
-  .team li:last-child{grid-column:1/-1;max-width:calc(50% - 7px)}
+  
   .firm{grid-template-columns:minmax(0,1fr);gap:32px}
 }
 .docs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -219,6 +220,7 @@ section.sec{padding:96px 0}
 
 
 /* mapa: statický obrázek (OSM) + špendlík uprostřed; celý obrázek je odkaz na trasu */
+.kmap-g .kmap-if{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .kmap{position:relative;margin:0;border-radius:var(--r-card,16px);overflow:hidden;background:#e8edf0;box-shadow:0 0 0 1px var(--line,#dde2e5)}
 .kmap-a{position:absolute;inset:0;display:block;color:var(--ink);text-decoration:none}
 .kmap picture,.kmap img{display:block;width:100%;height:100%}
@@ -342,7 +344,7 @@ main>section.oc+section:not(.soft):not(.dark){padding-top:0!important}
   <div class="wrap">
     <ul class="cis cis-k">
       <li><b>Po–Pá 8–16</b><span>infolinka i showroom</span></li>
-      <li><b><a href="#mapa">Nemanická 5</a></b><span>showroom</span></li>
+      <li><b><a href="#mapa">Nemanická 5</a></b><span>showroom, České Budějovice</span></li>
       <li><b><a href="mailto:sekretarka@karasek.cz">sekretarka@karasek.cz</a></b><span>e-mail</span></li>
     </ul>
   </div>
@@ -352,7 +354,7 @@ main>section.oc+section:not(.soft):not(.dark){padding-top:0!important}
   <div class="wrap m2">
     <div>
       <h2 id="h-mapa">Kde nás najdete</h2>
-      <address class="m2-adr">Nemanická 5, Areál Řempa<span>370 10 České Budějovice</span></address>
+      <address class="m2-adr">Nemanická 5, České Budějovice<span>Areál Řempa, 370 10</span></address>
       <dl class="dl">
         <dt>Otevřeno</dt><dd>Po–Pá 8–16</dd>
         <dt>Parkování</dt><dd>zdarma u showroomu</dd>
@@ -361,15 +363,7 @@ main>section.oc+section:not(.soft):not(.dark){padding-top:0!important}
       </dl>
       <div class="m2-b"><a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener">Navigovat (Google)</a><a class="btn btn-line" href="https://mapy.cz/?q=Nemanick%C3%A1%205%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener">Otevřít v Mapy.cz</a></div>
     </div>
-    <figure class="kmap m2-map">
-  <a class="kmap-a" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Mapa: showroom Karásek, Nemanická 5, České Budějovice. Otevřít trasu v Mapách Google">
-    <picture><source srcset="../assets/mapa-showroom.webp" type="image/webp"><img src="../assets/mapa-showroom.jpg" alt="" width="1600" height="1000" decoding="async" loading="lazy"></picture>
-    <span class="kmap-l" aria-hidden="true">Karásek · showroom<small>Nemanická 5, Areál Řempa</small></span>
-    <svg class="kmap-pin" aria-hidden="true" viewBox="0 0 40 52" width="40" height="52"><path d="M20 1C9.5 1 1 9.3 1 19.6 1 33.5 20 51 20 51s19-17.5 19-31.4C39 9.3 30.5 1 20 1z" fill="currentColor" stroke="#fff" stroke-width="2"/><circle cx="20" cy="19.5" r="7" fill="#fff"/></svg>
-    <span class="kmap-go" aria-hidden="true">Naplánovat trasu<svg class="arr" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </a>
-  <small class="kmap-c">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">přispěvatelé OpenStreetMap</a></small>
-</figure>
+    <figure class="kmap kmap-g m2-map"><iframe class="kmap-if" src="https://www.google.com/maps?q=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice&amp;hl=cs&amp;z=15&amp;output=embed" title="Mapa Google: showroom Karásek, Nemanická 5, České Budějovice" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></figure>
   </div>
 </section>
 
@@ -405,6 +399,8 @@ main>section.oc+section:not(.soft):not(.dark){padding-top:0!important}
         <p class="pr"><a href="tel:+420777141490">+420 777 141 490</a><br><a href="mailto:sauer@karasek.cz">sauer@karasek.cz</a></p></li>
       <li><figure><img decoding="async" src="../assets/lide/sperl.jpg" alt="Bc. Vojtěch Šperl" width="710" height="900"><figcaption><b>Bc. Vojtěch Šperl</b><span>obchodně-technický specialista</span></figcaption></figure>
         <p class="pr"><a href="tel:+420603471313">+420 603 471 313</a><br><a href="mailto:sperl@karasek.cz">sperl@karasek.cz</a></p></li>
+      <li><figure><div class="team-ph" role="img" aria-label="Petr Šošolík, fotka bude doplněna">PŠ</div><figcaption><b>Petr Šošolík</b><span>obchodně-technický specialista</span></figcaption></figure>
+        <p class="pr" style="color:var(--muted)">telefon a e-mail doplníme</p></li>
       <li><figure><img decoding="async" src="../assets/lide/pohanova.jpg" alt="Jana Pohanová" width="900" height="900"><figcaption><b>Jana Pohanová</b><span>sekretariát</span></figcaption></figure>
         <p class="pr"><a href="tel:+420777727328">+420 777 727 328</a><br><a href="mailto:sekretarka@karasek.cz">sekretarka@karasek.cz</a></p></li>
     </ul>
@@ -440,7 +436,7 @@ main>section.oc+section:not(.soft):not(.dark){padding-top:0!important}
 <footer id="kontakt"></footer>
 
 <script src="realizace-data.js?v=20261209a"></script>
-<script src="web.js?v=20261209m"></script>
+<script src="web.js?v=20261217a"></script>
 <script>
 (() => {
   const h = document.getElementById("fH"), l = document.getElementById("fL"), el = document.getElementById("fForm");
@@ -450,6 +446,6 @@ main>section.oc+section:not(.soft):not(.dark){padding-top:0!important}
   if (window.KRkde && document.getElementById("kdeP")) { const p = document.getElementById("kdeP"), r = window.KRkde("", ""); if (typeof r === "string") p.innerHTML = r; else if (r && r.nodeType) p.replaceChildren(r); }
 })();
 </script>
-<script src="pripominky.js?v=20261209a" defer></script>
+<script src="pripominky.js?v=20261217a" defer></script>
 </body>
 </html>

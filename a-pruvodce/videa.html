@@ -77,6 +77,32 @@ section.sec{padding:96px 0}
   .dalsi-a .btn{width:100%}
 }
 .phd-v>img{object-position:50% 50%}
+/* úvod Videa: rodinná firma (Eva 17. 12. 2026) */
+.vrod{padding-bottom:64px;background:linear-gradient(180deg,#fff 0,var(--soft,#f3f5f6) 100%)}
+.vrod-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px 56px;align-items:end}
+.vrod-t{padding:24px 0 8px}
+.vrod-od{display:block;margin-bottom:12px;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red,#D22630)}
+.vrod-kdo{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;max-width:560px}
+.vrod-kdo li{display:grid;gap:2px;padding:14px 18px;border-radius:var(--r-card,16px);background:#fff;box-shadow:inset 4px 0 0 var(--modra,#0869eb),0 0 0 1px var(--line,#dde2e5)}
+.vrod-kdo li:first-child{box-shadow:inset 4px 0 0 #8a949b,0 0 0 1px var(--line,#dde2e5)}
+.vrod-kdo b{font-size:18px}
+.vrod-kdo span{font-size:17px;line-height:1.5;color:var(--muted)}
+.vrod .btn svg{width:14px;height:14px}
+.vrod-f{margin:0}
+.vrod-f img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.vrod-f figcaption{margin-top:-4px;text-align:center;font-size:16px;color:var(--muted)}
+.vrod-f figcaption b{color:var(--ink)}
+.vrod+.vsec{padding-top:56px}
+@media (max-width:820px){
+  .vrod{padding-bottom:40px}
+  .vrod-g{grid-template-columns:minmax(0,1fr);gap:8px}
+  .vrod-f{order:-1}
+  .vrod-f img{max-width:340px}
+  .vrod-t{padding-top:8px}
+  .vrod-kdo{margin-top:20px}
+  .vrod-kdo span{font-size:16px}
+  .vrod+.vsec{padding-top:40px}
+}
 .fl{display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
 .fl button{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border:1px solid #c3cad0;border-radius:999px;background:#fff;font:600 16px/1.2 var(--f);color:var(--ink);cursor:pointer;white-space:nowrap}
 .fl button:hover{border-color:var(--ink)}
@@ -135,20 +161,27 @@ section.sec{padding:96px 0}
 <header id="hd"></header>
 
 <main id="obsah">
-<section class="phd">
+<section class="phd vrod" aria-labelledby="h1">
   <div class="wrap">
     <nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Úvod</a><span aria-hidden="true">/</span><span aria-current="page">Videa</span></nav>
-    <div class="phd-g">
-      <div class="phd-t">
-        <h1 id="h1">Videa z realizací</h1>
-        <p class="phd-lead">Přes 80 videí přímo z realizací a ze showroomu. Vyberte oblast, která vás zajímá.</p>
+    <div class="vrod-g">
+      <div class="vrod-t">
+        <span class="vrod-od">Rodinná firma od roku 1995</span>
+        <h1 id="h1">Videa z našich realizací</h1>
+        <p class="phd-lead">Jsme rodinná firma z Českých Budějovic. Zakladatel Rostislav Karásek postupně předává vedení synovi Viktorovi, a stejně se předávají i naše videa.</p>
+        <ol class="vrod-kdo">
+          <li><b>Rostislav Karásek</b><span>zakladatel firmy. Natáčel první videa z realizací a ze showroomu.</span></li>
+          <li><b>Viktor Karásek</b><span>syn, který dnes firmu vede. Je tváří našich nových videí.</span></li>
+        </ol>
         <div class="phd-a">
-          <button type="button" class="btn btn-red" data-poptat="">Nezávazná poptávka</button>
-          <a class="lnk" href="realizace.html">Prohlédnout realizace</a>
+          <button type="button" class="btn btn-red" id="hPlay"><svg aria-hidden="true"><use href="#i-play"/></svg>Pustit video s Rostislavem</button>
+          <a class="lnk" href="o-nas.html">Celý příběh firmy</a>
         </div>
-        <p class="phd-x"><span class="kr-hv" aria-hidden="true">★★★★★</span> 4,9 z&nbsp;5 na Googlu · 110 recenzí</p>
       </div>
-      <figure class="phd-v"><img decoding="async" src="../assets/video/video-therm-zimni-zahrada.jpg" alt="Rostislav Karásek v temperované zimní zahradě, snímek z videa" width="1280" height="460"><button type="button" class="play" id="hPlay"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>Pustit video</button></figure>
+      <figure class="vrod-f">
+        <img src="../assets/tradice/viktor-a-rostislav-karaskovi.webp?v=20261209n" width="900" height="771" alt="Viktor Karásek a jeho otec Rostislav Karásek, zakladatel firmy" decoding="async" fetchpriority="high">
+        <figcaption><b>Viktor</b> a <b>Rostislav</b> Karáskovi</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -249,7 +282,7 @@ section.sec{padding:96px 0}
 
 <script src="videa-data.js?v=20261209a"></script>
 <script src="realizace-data.js?v=20261209a"></script>
-<script src="web.js?v=20261209m"></script>
+<script src="web.js?v=20261217a"></script>
 <script>
 (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -319,6 +352,6 @@ section.sec{padding:96px 0}
 })();
 </script>
 
-<script src="pripominky.js?v=20261209a" defer></script>
+<script src="pripominky.js?v=20261217a" defer></script>
 </body>
 </html>

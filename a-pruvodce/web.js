@@ -334,6 +334,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
     <a href="${P.postup}"${ca(page === "postup")}>Jak to probíhá</a>
     <a href="${P.showroom}"${ca(page === "showroom")}>Showroom</a>
     <a href="${P.onas}"${ca(page === "onas")}>O nás</a>
+    <a href="${P.videa}"${ca(page === "videa")}>Videa</a>
     <a href="blog.html"${ca(blog)}>Blog</a>
     <a href="${P.kontakt}"${ca(page === "kontakt")}>Kontakt</a>
   </nav>
@@ -365,6 +366,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
     <li><a href="${P.postup}"${ca(page === "postup")}>Jak to probíhá${SIP}</a></li>
     <li><a href="${P.recenze}"${ca(page === "recenze")}>Recenze${SIP}</a></li>
     <li><a href="${P.onas}"${ca(page === "onas")}>O nás${SIP}</a></li>
+    <li><a href="${P.videa}"${ca(page === "videa")}>Videa${SIP}</a></li>
     <li><a href="blog.html"${ca(blog)}>Blog${SIP}</a></li>
   </ul>
   <p class="hm-adr">Showroom: <a class="kr-trasa" href="https://www.google.com/maps/dir/?api=1&destination=Kar%C3%A1sek%20s.r.o.%2C%20Nemanick%C3%A1%20437%2F5%2C%20%C4%8Cesk%C3%A9%20Bud%C4%9Bjovice" target="_blank" rel="noopener" aria-label="Trasa do showroomu v Mapách Google">Nemanická 5, České Budějovice</a> · Po–Pá 8–16</p>
