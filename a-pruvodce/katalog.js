@@ -24,10 +24,10 @@ window.KRkatalog = (() => {
       k("podlahy", "Terasové podlahy – dřevo a dřevoplast", "Podlahy k hliníkovým konstrukcím a zasklení teras či pergol: tepelně upravené dřevo ThermoWood nebo dřevoplastové podlahy WPC.", P("zaskleni-pergol-a-teras/podlahy-termowood-a-wpc"), null, "ThermoWood a WPC")
     ],
     pergola: [
-      k("sklo", "Pergoly se skleněnou střechou", "Hliníkové pergoly se skrytým žlabem a střechou z lepeného bezpečnostního skla Connex 3.3.2. Bez typizovaných rozměrů, s výpočtem nosnosti na sníh.", P("pergoly/pergoly-se-sklenenou-strechou"), { typ: "pergola", system: "connex" }, "Střecha z lepeného skla Connex 3.3.2"),
+      k("sklo", "Pergoly se skleněnou střechou", "Hliníkové pergoly s integrovaným žlabem a střechou z lepeného bezpečnostního skla Connex 3.3.2. Bez typizovaných rozměrů, s výpočtem nosnosti na sníh.", P("pergoly/pergoly-se-sklenenou-strechou"), { typ: "pergola", system: "connex" }, "Střecha z lepeného skla Connex 3.3.2"),
       k("polykarbonat", "Pergoly s polykarbonátem", "Střecha z polykarbonátu LEXAN 16 mm v čirém nebo mléčném provedení.", P("pergoly/pergoly-s-polykarbonatem"), { typ: "pergola", system: "pcd" }, "Polykarbonát LEXAN 16 mm"),
       k("bioklima", "Bioklimatická pergola s otočnými lamelami", "Místo pevné střechy elektricky naklápěcí lamely: v horku teplo odejde stropem, zavřené chrání před deštěm i sněhem. Doplnit jde zasklení nebo rolety ZIP.", P("pergoly/lamelove-bioklimaticke-pergoly"), null, "Lamelová pergola Panorama 2.0"),
-      k("carporty", "Carport – přístřešek pro auto", "Parkovací stání pro jedno či více aut ze systému pergol se skrytým žlabem. Lze osadit i fotovoltaické panely, výpočet nosnosti je součástí.", P("pergoly/parkovaci-stani-carporty"), null, "Hliníkové parkovací stání"),
+      k("carporty", "Carport – přístřešek pro auto", "Parkovací stání pro jedno či více aut ze systému pergol s integrovaným žlabem. Lze osadit i fotovoltaické panely, výpočet nosnosti je součástí.", P("pergoly/parkovaci-stani-carporty"), null, "Hliníkové parkovací stání"),
       k("latkova", "Pergoly s látkovou střechou", "Hliníková konstrukce se zastíněním pro terasy, kde nejde o celoroční použití a kde chcete látku úplně odsunout.", P("pergoly/pergoly-s-latkovou-strechou"))
     ],
     stineni: [

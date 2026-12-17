@@ -10,7 +10,7 @@
   var CFG = {
     api: "https://script.google.com/macros/s/AKfycbw3NcRRKRpVHUs3v_VdGVikEipfzWhBU98VKBqE0mPO9jiULmBUIemxmjDMvOuNzoe48Q/exec", // URL webové aplikace Apps Script (…/exec); prázdné = ukázkový režim
     snimekLib: "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
-    verze: "20261217b"
+    verze: "20261217c"
   };
   /* jen pro místní test: napodobený Apps Script na 127.0.0.1 (na Pages se nikdy nepoužije) */
   try { var apiTest = localStorage.getItem("kr-pripominky-api"); if (apiTest && /^http:\/\/127\.0\.0\.1:\d+\//.test(apiTest) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) CFG.api = apiTest; } catch (e) {}
@@ -82,7 +82,7 @@
     seznam: ikona('<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.5" fill="currentColor"/><circle cx="4.5" cy="12" r="1.5" fill="currentColor"/><circle cx="4.5" cy="18" r="1.5" fill="currentColor"/>'),
     x: ikona('<path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>', "0 0 10 10")
   };
-  var DOTYK = !!(window.matchMedia && matchMedia("(pointer:coarse)").matches);
+  var DOTYK = !!(window.matchMedia && (matchMedia("(pointer:coarse)").matches || (matchMedia("(any-pointer:coarse)").matches && !matchMedia("(any-pointer:fine)").matches)));
   var KLEPNETE = DOTYK ? "Klepněte" : "Klikněte";
 
   /* stránka = soubor + parametry, které určují obsah (id stavby, článku…), bez sledovacích */
@@ -1013,9 +1013,10 @@
     var bk = lista.querySelector('[data-a="kruh"]');
     if (bk) bk.addEventListener("click", function () {
       kruh = !kruh; bk.setAttribute("aria-pressed", kruh);
-      chytac.classList.toggle("krp-spendlik", !kruh);
+      chytac.classList.toggle("krp-spendlik", !kruh); // špendlík = vrstva je průchozí, stránka se posouvá i klepe normálně
       lista.querySelector("small").textContent = kruh ? "Přejeďte prstem kolem místa. Posouvat se teď nedá." : "Stránkou můžete normálně posouvat.";
     });
+    document.addEventListener("click", klepnuti, true); // dotyk: klepnutí zachytí až samotný click, vrstva nad stránkou nic neblokuje
     chytac.addEventListener("pointerdown", dolu);
     chytac.addEventListener("pointermove", pohyb);
     chytac.addEventListener("pointerup", nahoru);
@@ -1024,11 +1025,18 @@
     lista.querySelector(".krp-zrusit").focus({ preventScroll: true });
   }
   function vypnoutRezim() {
+    document.removeEventListener("click", klepnuti, true);
     [chytac, lista, obrys].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
     chytac = lista = obrys = null; rezim = null; tah = null;
     stavDoku();
   }
+  function klepnuti(e) {
+    if (rezim !== "misto" || kruh || !e.detail || nase(e.target)) return;
+    e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    hotovyTvar("pin", [[e.clientX + sx(), e.clientY + sy()]], prvekNa(e.clientX, e.clientY));
+  }
   function dolu(e) {
+    if (!kruh && e.pointerType !== "mouse") return; // prst mimo kreslení: nic nezachytávat, nic neblokovat
     if (e.button !== undefined && e.button !== 0) return;
     tah = { id: e.pointerId, body: [[e.clientX, e.clientY]], start: [e.clientX, e.clientY], posun: false };
     if (kruh) { e.preventDefault(); try { chytac.setPointerCapture(e.pointerId); } catch (x) {} }

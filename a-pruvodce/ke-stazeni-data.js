@@ -10,7 +10,7 @@ window.KRkestazeni = [
 ["Patio Living Therm", "assets/ke-stazeni/PL-Therm-2025.pdf", 871, "", "2024-12-13"],
 ["Dřevěná celoroční zimní zahrada (lepené dřevo BSH)", "assets/ke-stazeni/Drevena-celorocni-zimni-zahrada.pdf", 1904, "", "2026-11-26"],
 ["Výklopný Patio Living Pure", "assets/ke-stazeni/KARASEK_PATIO-LIVING-PURE.pdf", 688, "", "2022-10-17"],
-["Veranda Box pro zimní zahrady", "assets/ke-stazeni/Veranda-Box.pdf", 437, "", "2022-10-17"],
+["Zimní zahrada s látkovou střechou – katalog", "assets/ke-stazeni/Veranda-Box.pdf", 437, "", "2022-10-17"],
 ["Stobag Targa PS6000", "assets/ke-stazeni/Stobag-Targa-PS6000.pdf", 290, "", "2022-10-17"],
 ["Stobag Arnex", "assets/ke-stazeni/STOBAG-Arnex.pdf", 1334, "", "2022-10-17"],
 ["Stobag Airomatic PS4000", "assets/ke-stazeni/Stobag-Airomatic-PS4000.pdf", 345, "", "2022-10-17"],
@@ -28,7 +28,7 @@ window.KRkestazeni = [
 ["Stobag markýzy", "https://karasek.cz/ke-stazeni/stobag-markyzy/", 9378, "", "2022-09-12"],
 ["Sirius", "assets/ke-stazeni/Sirius.pdf", 255, "", "2022-09-12"],
 ["Rimini Plus", "assets/ke-stazeni/Rimini-Plus.pdf", 275, "", "2022-09-12"],
-["Pergola ZEN", "assets/ke-stazeni/Pergola-ZEN.pdf", 501, "", "2022-09-12"],
+["Pergola s látkovou střechou – katalog", "assets/ke-stazeni/Pergola-ZEN.pdf", 501, "", "2022-09-12"],
 ["Baldachýnové zastínění", "assets/ke-stazeni/Baldachyn-Karasek-2021.pdf", 2242, "", "2022-09-12"],
 ["Arkobox", "assets/ke-stazeni/Arkobox.pdf", 261, "", "2022-09-12"],
 ["Aresbox", "assets/ke-stazeni/Aresbox.pdf", 279, "", "2022-09-12"]

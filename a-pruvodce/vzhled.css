@@ -105,7 +105,8 @@ footer .low,.ft .low{border-top-color:rgba(255,255,255,.16)!important}
 main p a:not([class]),main li > a:not([class]):not(:has(img)):not(.khero *):not(nav *){color:var(--modra)}
 main p a:not([class]):hover{color:var(--modra-h)}
 .khero a,.khero p a{color:inherit!important}
-.card:hover,.pick:hover,.oc:hover,.mt:hover,.mt[aria-current]{box-shadow:0 0 0 1px var(--modra),0 14px 32px rgba(11,58,82,.12)!important}
+section.oc:hover{box-shadow:none!important;transform:none!important}
+.card:hover,.pick:hover,a.oc:hover,.mt:hover,.mt[aria-current]{box-shadow:0 0 0 1px var(--modra),0 14px 32px rgba(11,58,82,.12)!important}
 :focus-visible{outline:3px solid var(--modra)!important;outline-offset:2px}
 
 /* 9. Po design-eye 26. 11.: modrá viditelná už v první obrazovce, fotky dál bez nádechu */

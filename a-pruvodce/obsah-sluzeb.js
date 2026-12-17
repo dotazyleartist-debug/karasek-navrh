@@ -120,8 +120,8 @@ window.KRobsah = (() => {
         nadpis: "Jakou střechu pro pergolu",
         sloupce: ["Typ pergoly", "Střecha", "Konstrukce a rozměry", "Co nabízí"],
         radky: [
-          ["Se skleněnou střechou", "Lepené bezpečnostní sklo Connex 3.3.2 (6,8 mm)", "Skrytý žlab, stojiny 110 × 110 mm, hloubka max. 450 cm, sklon 4–12°", "Čistý vzhled a výhled; vyšší hmotnost, statiku je potřeba připravit"],
-          ["S polykarbonátem", "Polykarbonát LEXAN 16 mm, čirý nebo mléčný", "Skrytý žlab, stojiny 110 × 110 mm, hloubka max. 600 cm podle sněhové oblasti, sklon 4–12°", "Nízká hmotnost, příjemná akustika při dešti"],
+          ["Se skleněnou střechou", "Lepené bezpečnostní sklo Connex 3.3.2 (6,8 mm)", "Integrovaný žlab, stojiny 110 × 110 mm, hloubka max. 450 cm, sklon 4–12°", "Čistý vzhled a výhled; vyšší hmotnost, statiku je potřeba připravit"],
+          ["S polykarbonátem", "Polykarbonát LEXAN 16 mm, čirý nebo mléčný", "Integrovaný žlab, stojiny 110 × 110 mm, hloubka max. 600 cm podle sněhové oblasti, sklon 4–12°", "Nízká hmotnost, příjemná akustika při dešti"],
           ["Lamelová bioklimatická", "Elektricky naklápěcí lamely, u některých modelů odsunutelné ke straně", "Mezi zdi, samostatně stojící, na stěnu nebo dvojmodul; lamely XL až 645 × 470 cm v jednom modulu", "Regulace světla i odvodu vody, zavřená chrání před deštěm i sněhem"],
           ["S látkovou střechou", "Markýzová látka", "Rozměr podle návrhu a aktuální dostupnosti výrobků, některé typy až 7 × 5 m, i s motorem", "Stínění tam, kde nejde o celoroční použití; látku lze úplně odsunout"]
         ],
