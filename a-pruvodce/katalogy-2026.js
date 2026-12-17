@@ -267,7 +267,7 @@ window.KRkatalog2026 = {
       par: [
         ["Provedení", "samostatně stojící nebo kotvená ke stěně; více modulů lze propojit; varianta s pevnou střechou z kompozitního materiálu nebo kombinace pevné části a pohyblivých lamel"],
         ["Šířka jednoho modulu", "až 645 cm"],
-        ["Délka lamel / vyložení", "až 470 cm"],
+        ["Délka lamel / hloubka", "až 470 cm"],
         ["Barvy", "konstrukce i lamely v libovolném odstínu RAL, mohou mít odlišnou barvu"]
       ],
       vyhody: [
@@ -364,7 +364,7 @@ window.KRkatalog2026 = {
       n: "BALDACHÝN S MARKÝZOVOU LÁTKOU",
       par: [
         ["Maximální šířka modulu", "6 000 mm"],
-        ["Maximální vyložení", "6 000 mm"],
+        ["Maximální hloubka", "6 000 mm"],
         ["Rozměr profilu", "40 × 40 mm"],
         ["Rozteč vodicích kolejnic", "max. 4 000 mm"],
         ["Přesah profilu přes kolejnici", "max. 1 000 mm"],

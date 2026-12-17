@@ -891,7 +891,7 @@ body{font-size:18px}
     "Systém FIX": { t: "Systém Fix", v: "Pevné zasklení a atypická řešení: světlíky, rohové sestavy, pevná pole." },
     "Společné parametry všech systémů": { c: [["Pojezdová kolejnice", "17 mm", "výška kolejnice, lze zapustit"], ["Životnost", "min. 20 let", "životnost"]] },
     "PANORAMA 2.0 – lamelová pergola": { t: "Panorama 2.0", v: "Lamelová pergola s elektricky natáčecími lamelami, po zavření nepropustí vodu.",
-      c: [["Šířka jednoho modulu", "až 645 cm", "šířka modulu"], ["Délka lamel / vyložení", "až 470 cm", "vyložení"]] },
+      c: [["Šířka jednoho modulu", "až 645 cm", "šířka modulu"], ["Délka lamel / hloubka", "až 470 cm", "hloubka"]] },
     "PATIO LIVING PILLAR – doplněk: svislé dekorativní lamely s LED": { t: "Patio Living Pillar", v: "Doplněk k pergole: svislé dekorativní lamely s LED podsvícením.",
       c: [["Rozměr lamely", "60 × 120 mm", "rozměr lamely"], ["Standardní rozteč", "120 mm", "rozteč lamel"]] },
     "ANCONA – STŘEŠNÍ MARKÝZA": { t: "Ancona", v: "Střešní markýza pod skleněnou střechu, nebo nad ni na krokve.",
@@ -907,7 +907,7 @@ body{font-size:18px}
     "Sezónní zimní zahrada na míru": { v: "Hliníková konstrukce na míru pro využití od jara do podzimu.", c: [["Šířka konstrukce", "neomezená", "šířka konstrukce"], ["Šířka konstrukce", "300–450 cm", "rozestup stojin"], ["Hloubka", "max. 550 cm", "hloubka konstrukce"]] },
     "PATIO LIVING THERM": { t: "Patio Living Therm", v: "Rámové zasklení s izolačním dvojsklem pro temperované prostory, které slouží i v zimě.", c: [["Maximální rozměr panelu", "2 200 × 2 600 mm", "max. rozměr panelu"], ["Maximální hmotnost křídla", "100 kg", "max. hmotnost křídla"], ["Dvojsklo", "24 mm", "izolační dvojsklo"]] },
     "PATIO LIVING TILT": { t: "Patio Living Tilt", v: "Boční posuvné lamelové panely k pergole Panorama 2.0 nebo ke carportu.", c: [["Otvor k vyplnění", "1 000–7 000 mm", "šířka otvoru"], ["Otvor k vyplnění", "550–2 700 mm", "výška otvoru"], ["Jednotlivý panel", "500–1 250 mm", "šířka panelu"]] },
-    "BALDACHÝN S MARKÝZOVOU LÁTKOU": { t: "Baldachýn s markýzovou látkou", v: "Zastíní pergolu nebo zimní zahradu zespodu, ovládá se šňůrou a kladkami.", c: [["Maximální šířka modulu", "6 000 mm", "max. šířka modulu"], ["Maximální vyložení", "6 000 mm", "max. vyložení"], ["Výška nábalu vč. kolejnice", "40 cm", "výška nábalu"], ["Rozteč vodicích kolejnic", "4 000 mm", "max. rozteč kolejnic"]] } };
+    "BALDACHÝN S MARKÝZOVOU LÁTKOU": { t: "Baldachýn s markýzovou látkou", v: "Zastíní pergolu nebo zimní zahradu zespodu, ovládá se šňůrou a kladkami.", c: [["Maximální šířka modulu", "6 000 mm", "max. šířka modulu"], ["Maximální hloubka", "6 000 mm", "max. hloubka"], ["Výška nábalu vč. kolejnice", "40 cm", "výška nábalu"], ["Rozteč vodicích kolejnic", "4 000 mm", "max. rozteč kolejnic"]] } };
   const X = '<div class="sk-x"></div>', fajf = v => v.length ? `<ul class="sk-v">${v.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
   const rSlug = window.KRradaSlug || (t => t); /* kotva řady pro odkazy z panelu služby (katalog.js KRrady) */
   const karta = s => { const n = s.h || s.n, y = SY[n] || {}, r = s.d || s.par || [], f = PI[n], t = y.t || nh(n);
