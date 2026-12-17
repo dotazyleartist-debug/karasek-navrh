@@ -8,17 +8,24 @@ window.KR = (() => {
     ["pergola", "Pergola", "Pergoly"],
     ["stineni", "Stínění", "Stínění"]
   ];
+  /* pořadí podle četnosti v datech (doplnění 17. 12. 2026: Pure, ZIP, markýzy, lamely; barvy elox, bílá, šedá, černá, dřevodekor) */
   const systemy = [
-    ["Zasklení", [["move", "Bezrámové Patio Living Move"], ["combi", "Rámové Combi"], ["plus", "Rámové Plus"], ["therm", "Patio Living Therm"]]],
-    ["Sklo a střecha", [["esg", "Kalené sklo ESG"], ["connex", "Sklo Connex"], ["pcd", "Polykarbonát"], ["dvojsklo", "Dvojsklo"]]],
-    ["Stínění a ovládání", [["baldachyn", "Baldachýn"], ["rolety", "Rolety a žaluzie"], ["somfy", "Motory Somfy"]]]
+    ["Zasklení", [["combi", "Rámové Combi"], ["move", "Bezrámové Patio Living Move"], ["plus", "Rámové Plus"], ["pure", "Patio Living Pure"], ["therm", "Patio Living Therm"]]],
+    ["Sklo a střecha", [["esg", "Kalené sklo ESG"], ["connex", "Sklo Connex"], ["pcd", "Polykarbonát"], ["dvojsklo", "Dvojsklo"], ["lamely", "Lamelová střecha"]]],
+    ["Stínění a ovládání", [["rolety", "Rolety a žaluzie"], ["markyza", "Markýzy"], ["somfy", "Motory Somfy"], ["baldachyn", "Baldachýn"], ["zip", "Screen ZIP"]]]
   ];
   const barvy = [
+    ["elox", "Elox, stříbrná", "linear-gradient(135deg,#e4e7e9,#b3bac0 55%,#d6dadd)"],
     ["antracit", "Antracit (RAL 7016)", "#383e42"],
-    ["hneda", "Hnědá RAL 8017", "#45322e"],
-    ["ral8003", "RAL 8003", "#734222"],
+    ["hneda", "Hnědá (RAL 8017 a podobné)", "#45322e"],
+    ["bila", "Bílá (RAL 9010, 9016)", "#f5f5f1"],
     ["alinox", "Alinox, imitace nerezu", "linear-gradient(135deg,#eef1f3,#9aa3a9 55%,#dfe3e6)"],
-    ["svetla", "Světlá RAL", "#e6e1d6"]
+    ["drevodekor", "Dřevodekor", "#a37548"],
+    ["cerna", "Černá (RAL 9005, 9011)", "#1c1d1f"],
+    ["ral8003", "RAL 8003", "#734222"],
+    ["svetla", "Světlá RAL", "#e6e1d6"],
+    ["seda", "Šedá (RAL 7035 a podobné)", "#8c9296"],
+    ["ostatni", "Ostatní RAL odstíny", "conic-gradient(#b5483a,#d9a441,#5b8c5a,#3f6fa3,#b5483a)"]
   ];
   /* lokality doplní klientka – zatím jen to, co je v textech staveb */
   const lokality = [
@@ -65,7 +72,7 @@ window.KR = (() => {
     ["24164","Combi izo – RAL 7016 sezonní dvojsklo","2025-10",["zaskleni"],["combi","dvojsklo"],"antracit","",
      "Do dřevěné pergoly jsme instalovali Combi IZO v antracitu se dvěma systémy po čtyřech panelech. … Díky tomu je pergola komfortní a využitelná po celý rok.",
      "https://karasek.cz/reference/combi-izo-ral-7016-sezonni-dvojsklo/"],
-    ["23329","Hliníková pergola se skrytým žlabem a Screen rolety","2025-09",["pergola","stineni"],["pcd","somfy","rolety"],"","",
+    ["23329","Hliníková pergola se skrytým žlabem a Screen rolety","2025-09",["pergola","stineni"],["pcd","somfy","rolety","zip"],"","",
      "Tato realizace představuje hliníkovou pergolu se skrytým žlabem, která kombinuje moderní design s vysokou odolností. … Ovládání je zajištěno technologií Somfy IO s možností plného propojení do mobilní aplikace.",
      "https://karasek.cz/reference/hlinikova-pergola-se-skrytym-zlabem-a-screen-rolety/"],
     ["23293","Sezonní zimní zahrada, RAL 7016, 4×3 + baldachýn","2025-09",["zahrada","stineni"],["connex","baldachyn"],"antracit","",
@@ -86,13 +93,13 @@ window.KR = (() => {
     ["22207","Posuvné zasklení antracit, kalené sklo","2025-07",["zaskleni"],["combi","esg"],"antracit","",
      "Instalace přímo mezi sloupky dřevěné pergoly, ideálně připravené. … Instalace rámového posuvného zasklení typu COMBI v oblíbeném antracitu. Samozřejmostí kalené bezpečnostní sklo ESG.",
      "https://karasek.cz/reference/posuvne-zaskleni-antracit-kalene-sklo/"],
-    ["21506","Zasklení terasy a pergoly Combi + hliníkové žaluzie","2025-06",["zaskleni","stineni"],["combi","esg","rolety"],"antracit","",
+    ["21506","Zasklení terasy a pergoly Combi + hliníkové žaluzie","2025-06",["zaskleni","stineni"],["combi","esg","rolety","lamely"],"antracit","",
      "Na zasklení terasy u rodinného domu si zákazník vybral náš hliníkový rámový systém Combi. … Jako vnitřní stínění jsme instalovali hliníkové žaluzie s lamelou do tvaru písmena L.",
      "https://karasek.cz/reference/zaskleni-terasy-combi-hlinikove-zaluzie/"],
     ["21454","Baldachýn do zimní zahrady – béžový dekor a antracitové kolejnice","2025-06",["stineni"],["baldachyn"],"","",
      "Rádi Vám dodáme zastínění baldachýnem do Vaší zimní zahrady. … Systém je pojezdový na ložiskových kolečkách, které jezdí v hliníkové kolejnici.",
      "https://karasek.cz/reference/baldachyn-do-zimni-zahrady-bezovy-dekor-a-antracitove-kolejnice/"],
-    ["18873","Zasklená bioklimatická pergola – RAL 7016","2025-03",["pergola","zaskleni"],["combi","somfy"],"antracit","",
+    ["18873","Zasklená bioklimatická pergola – RAL 7016","2025-03",["pergola","zaskleni"],["combi","somfy","lamely"],"antracit","",
      "Bioklimatická pergola s inteligentně ovládanou střechou a rámovým zasklením Combi je ideálním řešením pro každého, kdo chce maximální ochranu, moderní design a variabilní využití prostoru.",
      "https://karasek.cz/reference/zasklena-bioklimaticka-pergola-ral-7016-pohodli-v-kazdem-rocnim-obdobi/"],
     ["18034","Bezrámové zasklení rohu zahradního domku – Patio Living Move","2025-01",["zaskleni"],["move","esg"],"antracit","jih",
@@ -148,7 +155,7 @@ window.KR = (() => {
   };
   /* krátké vysvětlení systému do filtru a parametrů (zdroj: slovníček MAPA/spec 1.8, katalogy; znění potvrdí klient, O-UX-11) */
   const systemPopis = {
-    move: "Bezrámové Patio Living Move (sklo bez rámů)", combi: "Rámové Combi (posuvné, do 3 m)", plus: "Rámové Plus (úzký rám)",
+    move: "Bezrámové Patio Living Move (sklo bez rámů)", pure: "Patio Living Pure", markyza: "Markýzy (stínění terasy a pergoly)", zip: "Screen ZIP (venkovní zip roleta)", lamely: "Lamelová střecha (natáčecí lamely)", combi: "Rámové Combi (posuvné, do 3 m)", plus: "Rámové Plus (úzký rám)",
     therm: "Patio Living Therm (izolační dvojsklo)", esg: "Kalené sklo ESG (bezpečnostní)", connex: "Sklo Connex (vrstvené, bezpečnostní)",
     pcd: "Polykarbonát (lehká střecha)", dvojsklo: "Izolační dvojsklo (lépe drží teplo)", baldachyn: "Baldachýn (látkové stínění pod střechou)",
     rolety: "Rolety a žaluzie", somfy: "Motory Somfy (dálkové ovládání)"
@@ -216,7 +223,7 @@ window.KR = (() => {
 /* Načtení všech realizací jen tam, kde jsou potřeba (výpis, detail, regiony). Synchronně přes document.write, aby data byla
    hotová dřív než skripty stránky; funguje i při otevření ze souboru. Ostatní stránky zůstávají lehké (jen 32 staveb). */
 if (typeof document !== "undefined" && document.currentScript) {
-  const V = "20261218a", soubor = location.pathname.split("/").pop().replace(/\.html$/, "");
+  const V = "20261218b", soubor = location.pathname.split("/").pop().replace(/\.html$/, "");
   if (["realizace", "stavba", "region", "produkt", "index"].includes(soubor)) document.write(`<script src="realizace-vse.js?v=${V}"><\/script>`);
   /* detail stavby (realizace/<id>.js) dotahuje až realizace-vse.js – jen pro id, ke kterým detail existuje (žádné 404) */
 }

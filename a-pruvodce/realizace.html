@@ -79,7 +79,7 @@ p{margin:0}
 .ddf b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ddf::after{content:"";flex:none;width:7px;height:7px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-left:4px}
 .ddf[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
-.pop{display:none;position:absolute;right:0;top:calc(100% + 8px);width:340px;max-height:min(70vh,520px);overflow-y:auto;background:#fff;border-radius:14px;box-shadow:var(--shadow),0 0 0 1px var(--line);padding:8px;z-index:5}
+.pop{display:none;position:absolute;right:0;top:calc(100% + 8px);width:340px;max-height:max(180px,min(calc(100vh - 210px),520px));overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:14px;box-shadow:var(--shadow),0 0 0 1px var(--line);padding:8px;z-index:5}
 .dd.open .pop{display:block}
 .pop .sub{display:block;font-size:14px;font-weight:700;color:var(--muted);padding:10px 12px 4px}
 .opt{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 12px;border:0;border-radius:10px;background:none;font:600 16px/1.25 var(--f);color:var(--ink);cursor:pointer;text-align:left}
@@ -138,7 +138,7 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
   .proof{font-size:14px;gap:6px 14px}
   .fbar{top:64px}
   .fb-in{gap:8px;min-height:60px;padding-right:12px}
-  .tabs{overflow-x:auto;scrollbar-width:none;flex:1;margin-left:-16px;padding-left:12px;gap:0}
+  .tabs{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;flex:1;margin-left:-16px;padding-left:12px;gap:0}
   .tabs::-webkit-scrollbar{display:none}
   .tab{padding:0 10px;font-size:16px}
   .tab span{display:none}
@@ -148,7 +148,7 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
   .fopen .badge{min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:#fff;font-size:14px;display:inline-grid;place-items:center;padding:0 6px}
   .fopen .badge:empty{display:none}
   /* filtr = spodní list */
-  .fx{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:130;max-height:88vh;overflow-y:auto;display:block;margin:0;background:#fff;border-radius:20px 20px 0 0;padding:0 16px;transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s;box-shadow:0 -12px 40px rgba(0,0,0,.22)}
+  .fx{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:130;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;display:block;margin:0;background:#fff;border-radius:20px 20px 0 0;padding:0 16px;transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s;box-shadow:0 -12px 40px rgba(0,0,0,.22)}
   .fx.open{transform:none;visibility:visible;transition:transform .25s ease}
   .sheet-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;background:#fff;padding:14px 0 12px;border-bottom:1px solid var(--line)}
   .sheet-head h2{font-size:24px}
@@ -195,7 +195,7 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
   .cisla3 .cl{font-size:14px}
 }
 </style>
-<link rel="stylesheet" href="vzhled.css?v=20261209a">
+<link rel="stylesheet" href="vzhled.css?v=20261217c">
 </head>
 <body data-page="realizace" class="rytmus">
 <a class="skip" href="#vysledky">Přeskočit na výsledky</a>
@@ -262,7 +262,7 @@ body.rytmus #vysledky{padding-top:24px;padding-bottom:var(--sek-y)}
 
 <footer id="kontakt"></footer>
 <script src="web.js?v=20261218a"></script>
-<script src="realizace-data.js?v=20261218a"></script>
+<script src="realizace-data.js?v=20261218b"></script>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
