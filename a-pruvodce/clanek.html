@@ -157,6 +157,11 @@ body.rytmus #obsah>section.clsec{padding-top:0}
 .bk:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 @media (max-width:1023px){ .sou ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .sou li:nth-child(3){display:none} }
 @media (max-width:820px){ .sou{padding-top:56px} .sou-h h2{font-size:24px} .sou ul{grid-template-columns:minmax(0,1fr);gap:32px} .sou li:nth-child(3){display:block} }
+.tx .cl-cta{margin:28px 0}
+.tx .garant{margin:40px 0 8px;padding:22px 24px;border-radius:var(--r-card);background:var(--soft);font-size:16px;line-height:1.55}
+.tx .garant h3{margin:0 0 8px;font-size:18px}
+.tx .garant p{margin:0 0 6px}
+.tx .garant + hr,.tx hr:has(+ .garant){display:none}
 @media (max-width:1100px){ .cl{grid-template-columns:minmax(0,1fr);gap:32px} .side{display:none} } /* pod 1100 px by boční box stál hned nad .dalsi = dvě stejné výzvy za sebou; .dalsi stačí */
 @media (max-width:820px){
   .cl{padding:12px 0 0}
@@ -181,7 +186,6 @@ body.rytmus #obsah>section.clsec{padding-top:0}
       <h1 id="h1">Článek</h1>
       <p class="meta" id="meta"></p>
       <div class="tx" id="tx"><p>Načítáme článek…</p></div>
-      <p class="src" id="src"></p>
     </article>
     <aside class="side" aria-labelledby="h-side">
       <h2 id="h-side">Chcete to spočítat pro váš dům?</h2>
@@ -231,7 +235,18 @@ body.rytmus #obsah>section.clsec{padding-top:0}
     $("#h1").textContent = a.n;
     const tem = (row ? window.KRtema(row) : []).filter(k => k !== "ostatni");
     $("#meta").innerHTML = `<time datetime="${esc(a.d)}">${datum(a.d)}</time>` + tem.map(k => ` · <a href="blog.html?tema=${k}">${esc(TN[k])}</a>`).join("");
-    $("#tx").innerHTML = (a.hl ? `<img class="hl" src="../assets/blog/${a.hl.replace(/\.\w+$/, "")}.webp" alt="" width="1200" height="750" decoding="async" fetchpriority="high">` : "") + a.h;
+    /* Shortcode tlačítka poptávky (jako ve WordPressu starého webu, klient 17. 12. 2026):
+       [poptavka_tlacitko text="Chci nezávaznou nabídku"] → červené tlačítko, které otevře formulář; bez text = „Nezávazná poptávka“.
+       Řádky „👉 …“ jsou bývalá tlačítka, která převod ze starého webu změnil na text → zase tlačítka. */
+    const Q = "\"“”„'";
+    const tl = t => `<p class="cl-cta"><button type="button" class="btn btn-red" data-poptat="">${esc((t || "").trim() || "Nezávazná poptávka")}</button></p>`;
+    let h = String(a.h || "")
+      .replace(new RegExp(`\\[poptavka_tlacitko(?:\\s+text\\s*=\\s*[${Q}]([^${Q}\\]]*)[${Q}])?\\s*\\]`, "g"), (m, t) => tl(t))
+      .replace(/(^|\n|<br\s*\/?>)\s*👉\s*([^\n<]{3,120})/g, (m, z, t) => z + tl(t));
+    /* Odborný garant (E-E-A-T): články bez vlastního medailonku dostanou jednotný box */
+    if (!/O autorovi|Odborný garant/i.test(h)) h += `<aside class="garant" aria-label="Odborný garant"><h3>O autorovi / Odborný garant</h3><p><strong>Tým specialistů Karásek s.r.o.</strong> – rodinná firma z Českých Budějovic, od roku 1995 navrhujeme a montujeme zimní zahrady, zasklení teras, pergoly a stínění po celé ČR. Odborně za obsah ručí jednatel <strong>Viktor Karásek</strong>. <a href="o-nas.html">Více o nás</a></p></aside>`;
+    $("#tx").innerHTML = (a.hl ? `<img class="hl" src="../assets/blog/${a.hl.replace(/\.\w+$/, "")}.webp" alt="" width="1200" height="750" decoding="async" fetchpriority="high">` : "") + h;
+    $("#tx").querySelectorAll("h3").forEach(e => { if (/O autorovi|Odborný garant/i.test(e.textContent) && !e.closest(".garant")) { const box = document.createElement("aside"); box.className = "garant"; e.before(box); let n = e; const stop = []; while (n && !(n !== e && /^(H2|H3|HR)$/.test(n.tagName))) { stop.push(n); n = n.nextElementSibling; } stop.forEach(x => box.appendChild(x)); } });
     /* rozbité HTML starého webu: po odstraněné galerii zůstaly samostatné <br> a prázdné odstavce, které dělaly díru v textu */
     [...$("#tx").children].forEach(e => { if (e.tagName === "BR" || (/^(P|DIV|SPAN)$/.test(e.tagName) && !e.textContent.trim() && !e.querySelector("img,iframe,video,table"))) e.remove(); });
     $("#tx").querySelectorAll("p").forEach(p => { while (p.lastElementChild && p.lastElementChild.tagName === "BR" && !(p.lastChild.nodeType === 3 && p.lastChild.textContent.trim())) p.lastElementChild.remove(); });
@@ -248,7 +263,6 @@ body.rytmus #obsah>section.clsec{padding-top:0}
       /* hlavní fotka: když chybí WebP, zkusit původní JPG, teprve pak schovat */
       if (i.classList.contains("hl") && !i.dataset.z) { i.dataset.z = 1; i.src = `../assets/clanky/${a.hl}`; } else i.remove();
     }));
-    $("#src").innerHTML = `Článek převzatý ze stávajícího webu: <a href="${esc(a.odkaz)}" target="_blank" rel="noopener">karasek.cz</a>.`;
     /* 3 související: stejné hlavní téma, nejbližší datem; když jich je málo, doplnit z příbuzných témat */
     const ja = row ? window.KRtema(row) : [], dn = s => Date.parse(s), d0 = dn(a.d);
     const kand = L.filter(r => r[0] !== a.c && !window.KRblogSkryt.includes(r[0]));
@@ -268,6 +282,6 @@ body.rytmus #obsah>section.clsec{padding-top:0}
   document.body.appendChild(s);
 })();
 </script>
-<script src="pripominky.js?v=20261217a" defer></script>
+<script src="pripominky.js?v=20261217b" defer></script>
 </body>
 </html>

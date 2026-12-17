@@ -10,7 +10,7 @@
   var CFG = {
     api: "https://script.google.com/macros/s/AKfycbw3NcRRKRpVHUs3v_VdGVikEipfzWhBU98VKBqE0mPO9jiULmBUIemxmjDMvOuNzoe48Q/exec", // URL webové aplikace Apps Script (…/exec); prázdné = ukázkový režim
     snimekLib: "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
-    verze: "20261217a"
+    verze: "20261217b"
   };
   /* jen pro místní test: napodobený Apps Script na 127.0.0.1 (na Pages se nikdy nepoužije) */
   try { var apiTest = localStorage.getItem("kr-pripominky-api"); if (apiTest && /^http:\/\/127\.0\.0\.1:\d+\//.test(apiTest) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) CFG.api = apiTest; } catch (e) {}
@@ -191,6 +191,12 @@
           if (!/^[\w\-%]+\.html/.test(String(i.stranka || "")) && g && g.s) i.stranka = g.s;
           return i;
         });
+        /* schválení čekající ve frontě prohlížeče platí hned (jinak by se oprava po obnovení stránky vrátila) */
+        var znamky = {}; polozky.forEach(function (i) { if (i.geo && i.geo.u) znamky[i.geo.u] = 1; });
+        fronta().forEach(function (d) {
+          if (!d.geo || znamky[d.geo.u] || !RE_VER.test(String(d.prvek || ""))) return;
+          polozky.push({ c: "f-" + d.geo.u, datum: new Date().toISOString(), kdo: d.kdo, stranka: d.stranka, prvek: d.prvek, text: d.text, stav: "☐ Nové", hotovo: "", poznamka: "", geo: d.geo });
+        });
         nacteno = true; chybaNacteni = ""; return polozky;
       })
       .catch(function (e) { chybaNacteni = e && e.message && e.message.indexOf("Odkaz") === 0 ? e.message : "Připomínky se teď nepodařilo načíst. Zkuste to prosím za chvíli."; nacteno = true; return polozky; });
@@ -204,11 +210,78 @@
       try { localStorage.setItem(LS_UKAZKA, JSON.stringify(all)); } catch (e) { delete item.snimek; lsSet(LS_UKAZKA, JSON.stringify(all)); }
       return Promise.resolve({ ok: true, c: c });
     }
-    return fetch(CFG.api, {
-      method: "POST", credentials: "omit",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(Object.assign({ k: klic, akce: "pridat" }, data))
-    }).then(function (r) { return r.json(); });
+    /* Odolné odeslání (17. 12.: Google občas neodpoví → klient viděl „nepodařilo se odeslat“).
+       Každý záznam nese v geo vlastní značku u; před dalším pokusem se ověří, jestli už v tabulce není,
+       takže opakování nikdy nevytvoří dvojitý řádek. */
+    data = Object.assign({}, data);
+    data.geo = Object.assign({}, data.geo || {});
+    if (!data.geo.u) data.geo.u = novyId();
+    var u = data.geo.u, telo = JSON.stringify(Object.assign({ k: klic, akce: "pridat" }, data)), pokus = 0;
+    function jednou() {
+      return casovac(fetch(CFG.api, {
+        method: "POST", credentials: "omit",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: telo
+      }), 30000).then(function (r) { return r.text(); }).then(function (t) {
+        try { return JSON.parse(t); } catch (e) { throw new Error("sit"); }
+      });
+    }
+    function zkus() {
+      return jednou().catch(function (err) {
+        pokus++;
+        if (pokus >= 3) throw err;
+        return cekej(1500 * pokus).then(function () { return najitPodleZnacky(u); })
+          .then(function (c) { return c ? { ok: true, c: c } : zkus(); });
+      });
+    }
+    return zkus();
+  }
+  function novyId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function cekej(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  function casovac(p, ms) {
+    return Promise.race([p, new Promise(function (o, ne) { setTimeout(function () { ne(new Error("sit")); }, ms); })]);
+  }
+  /* číslo řádku, který už nese značku u (odeslání prošlo, jen odpověď se ztratila) */
+  function najitPodleZnacky(u) {
+    return casovac(fetch(CFG.api + "?k=" + encodeURIComponent(klic) + "&_=" + Date.now(), { method: "GET", credentials: "omit" }), 30000)
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var hit = ((d && d.items) || []).filter(function (i) { return i.geo && i.geo.u === u; })[0];
+        return hit ? hit.c : null;
+      }).catch(function () { return null; });
+  }
+  /* Fronta v prohlížeči: když Google neodpoví ani na třetí pokus, záznam se neztratí
+     a odešle se sám při dalším otevření stránky / návratu do záložky / obnovení sítě. */
+  var LS_FRONTA = "krp-fronta";
+  function fronta() { try { return JSON.parse(lsGet(LS_FRONTA) || "[]"); } catch (e) { return []; } }
+  function ulozFrontu(f) { try { localStorage.setItem(LS_FRONTA, JSON.stringify(f)); } catch (e) { f.forEach(function (x) { delete x.snimek; }); lsSet(LS_FRONTA, JSON.stringify(f)); } }
+  function doFronty(data) {
+    var d = Object.assign({}, data); d.geo = Object.assign({}, d.geo || {});
+    if (!d.geo.u) d.geo.u = novyId();
+    if (d.snimek && d.snimek.length > 400000) d.snimek = "";
+    var f = fronta(); f.push(d); ulozFrontu(f);
+    return d;
+  }
+  var odesilamFrontu = false;
+  function odeslatFrontu() {
+    var f = fronta();
+    if (!CFG.api || !f.length || odesilamFrontu) return Promise.resolve(0);
+    odesilamFrontu = true;
+    var hotovo = 0;
+    return f.reduce(function (p, d) {
+      return p.then(function () {
+        return ulozit(d).then(function (r) {
+          if (r && (r.ok || r.chyba === "prazdne" || r.chyba === "data")) {
+            hotovo++;
+            ulozFrontu(fronta().filter(function (x) { return !(x.geo && x.geo.u === d.geo.u); }));
+          }
+        }).catch(function () {});
+      });
+    }, Promise.resolve()).then(function () {
+      odesilamFrontu = false;
+      if (hotovo) { toast(hotovo === 1 ? "Uložená připomínka je odeslaná." : "Uložené připomínky (" + hotovo + ") jsou odeslané."); nacist().then(prekreslitVse); }
+      return hotovo;
+    });
   }
   /* položka, kterou jsme právě uložili, hned do seznamu (než přijde nové načtení z tabulky) */
   function pridatMistne(c, data) {
@@ -284,7 +357,7 @@
     ".krp-dok .krp-fab:hover{background:var(--krp-red-h)}",
     ".krp-dok .krp-fab svg{width:22px;height:22px}",
     ".krp-fab2{display:inline-flex;align-items:center;gap:8px;height:58px;padding:0 20px 0 16px;border:0;border-radius:999px;background:#fff;color:#0f1418;font:700 17px/1 \"Plus Jakarta Sans\",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 28px rgba(15,20,24,.22),inset 0 0 0 2px #c3cad0}",
-    ".krp-skryt{position:fixed;right:20px;bottom:20px;z-index:96;height:48px;box-shadow:0 8px 24px rgba(15,20,24,.28),inset 0 0 0 2px #0f1418}@media (max-width:820px){.krp-skryt{bottom:84px;right:12px}}",
+    ".krp-skryt{position:fixed;right:20px;bottom:20px;z-index:96;height:48px;box-shadow:0 8px 24px rgba(15,20,24,.28),inset 0 0 0 2px #0f1418}@media (max-width:820px){.krp-skryt{bottom:calc(14px + env(safe-area-inset-bottom));right:12px;height:44px}body.s-bn .krp-skryt,body:has(.mbar) .krp-skryt{bottom:calc(146px + env(safe-area-inset-bottom))}}",
     ".krp-fab2:hover{box-shadow:0 10px 28px rgba(15,20,24,.22),inset 0 0 0 2px #0f1418}",
     ".krp-fab2 svg{width:22px;height:22px;flex:none}",
     ".krp-fab2.krp-ma-otazky{background:#1d4ed8;color:#fff;box-shadow:0 10px 28px rgba(29,78,216,.35)}",
@@ -427,12 +500,20 @@
     var data = { stranka: i.stranka || "index.html", prvek: (ano ? "Schváleno" : "Neopraveno") + ": připomínka č. " + c,
       text: ano ? "Ano, opraveno." : text, kdo: kdo, geo: { t: "stránka", s: i.stranka || "index.html", w: window.innerWidth }, snimek: "",
       sirka: window.innerWidth, prohlizec: navigator.userAgent.slice(0, 160) };
+    data.geo.u = novyId();
+    function hotovo(cislo, poznamka) {
+      try { pridatMistne(cislo, data); prekreslitVse(); } catch (x) {}
+      toast((ano ? "Děkujeme, připomínka č. " + c + " je schválená a ze stránky zmizí." : "Děkujeme, připomínka č. " + c + " se vrací Markovi k opravě.") + (poznamka || ""));
+    }
     return ulozit(data).then(function (r) {
       if (!r || !r.ok) throw new Error(r && r.chyba === "klic" ? "klic" : "x");
-      pridatMistne(r.c, data);
-      toast(ano ? "Děkujeme, připomínka č. " + c + " je schválená a ze stránky zmizí." : "Děkujeme, připomínka č. " + c + " se vrací Markovi k opravě.");
-      prekreslitVse();
-      return nacist().then(function () { prekreslitVse(); });
+      hotovo(r.c);
+      nacist().then(function () { try { prekreslitVse(); } catch (x) {} });
+    }, function (err) {
+      if (err && err.message === "klic") throw err;
+      doFronty(data); // schválení se neztratí, odešle se samo
+      hotovo("f-" + data.geo.u, " Do tabulky se zapíše, jakmile naskočí spojení.");
+      setTimeout(odeslatFrontu, 20000);
     });
   }
   document.addEventListener("click", function (e) {
@@ -903,7 +984,7 @@
     napoveda.innerHTML = '<h2 id="krp-nap-t">Jak napsat připomínku</h2><ol>' +
       "<li>" + KLEPNETE + " na místo na stránce, které chcete změnit.</li>" +
       "<li>Napište, co chcete jinak, a odešlete.</li>" +
-      "<li>Mark to uvidí. Co je opravené, má zelenou fajfku ✓.</li></ol>" +
+      "<li>Mark ji opraví a označí. Vy pak jen kliknete „✓ Ano, schvaluji“, nebo ji vrátíte.</li></ol>" +
       (n ? '<p class="krp-nap-otazky">Máme na vás také ' + otazekText(n) + ". Najdete je pod modrým tlačítkem „Otázky“.</p>" : "") +
       '<div class="krp-tlac"><button type="button" class="krp-odeslat" data-a="zacit">Rozumím, začít</button><button type="button" class="krp-storno" data-a="zavrit">Zavřít</button></div>';
     napoveda.hidden = false; stavDoku();
@@ -1029,7 +1110,7 @@
         '<p class="krp-chyba" role="alert" hidden></p>' +
         '<div class="krp-tlac"><button type="submit" class="krp-odeslat">Odeslat</button><button type="button" class="krp-storno">Zrušit</button></div></form>' +
         '<div class="krp-diky" hidden tabindex="-1"><span class="krp-ok" aria-hidden="true">✓</span><h2 class="krp-diky-t">Děkujeme, připomínka je odeslaná.</h2>' +
-        "<p>Mark ji uvidí a pustí se do ní. Až bude opravená, uvidíte u ní zelenou fajfku ✓.</p>" +
+        "<p>Mark ji uvidí a pustí se do ní. Až bude opravená, najdete ji v záložce „Ke schválení“.</p>" +
         '<div class="krp-tlac"><button type="button" class="krp-odeslat" data-a="dalsi">Napsat další</button><button type="button" class="krp-storno" data-a="hotovo">Zavřít</button></div></div>';
       document.body.appendChild(okenko);
       okenko.querySelector(".krp-storno").addEventListener("click", zrusitOkenko);
@@ -1102,24 +1183,36 @@
     var geo = k.typ === "stránka" ? { t: "stránka", w: window.innerWidth, n: titulek() } : zakodovat(k.typ, k.pts, k.kotva);
     geo.s = STRANKA; // záloha: sloupec Stránka v tabulce může obsahovat odkaz/vzorec místo názvu souboru
     var data = { stranka: STRANKA, prvek: k.typ === "stránka" ? "celá stránka" : ({ pin: "Špendlík", "ovál": "Zakroužkováno", "obdélník": "Označená oblast", "čára": "Čára" }[k.typ] || k.typ) + ": " + popis(k.cil), text: text, kdo: kdo, geo: geo };
-    var snimek = snimekSlib || Promise.resolve(null);
-    snimek.then(function (s) {
-      return ulozit(Object.assign({ snimek: s || "", sirka: window.innerWidth, prohlizec: navigator.userAgent.slice(0, 160) }, data));
-    }).then(function (r) {
-      if (!r || !r.ok) throw new Error(r && r.chyba === "klic" ? "klic" : "x");
-      koncept = null; snimekSlib = null; posledniC = r.c;
-      pridatMistne(r.c, data);
-      vykreslitSeznam(); vykreslitZnacky();
+    data.geo.u = novyId();
+    var snimek = snimekSlib || Promise.resolve(null), plna = null;
+    function diky(t) {
+      koncept = null; snimekSlib = null;
       f.hidden = true;
       var d = okenko.querySelector(".krp-diky");
-      d.querySelector(".krp-diky-t").textContent = "Děkujeme, připomínka č. " + r.c + " je odeslaná.";
+      d.querySelector(".krp-diky-t").textContent = t;
       d.hidden = false; d.focus({ preventScroll: true });
-      var z = document.getElementById("krp-z-" + r.c); if (z) z.classList.add("krp-blik");
-      return nacist().then(function () { vykreslitSeznam(); vykreslitZnacky(); });
-    }).catch(function (err) {
+    }
+    snimek.then(function (s) {
+      plna = Object.assign({ snimek: s || "", sirka: window.innerWidth, prohlizec: navigator.userAgent.slice(0, 160) }, data);
+      return ulozit(plna);
+    }).then(function (r) {
+      if (!r || !r.ok) throw new Error(r && r.chyba === "klic" ? "klic" : "x");
+      posledniC = r.c;
+      diky("Děkujeme, připomínka č. " + r.c + " je odeslaná.");
+      try { // vykreslení už nesmí hlásit „nepodařilo se odeslat“ – připomínka je uložená
+        pridatMistne(r.c, data); vykreslitSeznam(); vykreslitZnacky();
+        var z = document.getElementById("krp-z-" + r.c); if (z) z.classList.add("krp-blik");
+      } catch (x) {}
+      nacist().then(function () { try { vykreslitSeznam(); vykreslitZnacky(); } catch (x) {} });
+    }, function (err) {
       odes.disabled = false; odes.textContent = "Odeslat";
-      chyba.textContent = err && err.message === "klic" ? "Odkaz už neplatí, připomínka se neuložila. Dejte prosím vědět Markovi." : "Připomínku se nepodařilo odeslat. Zkuste to prosím znovu, text zůstal vyplněný.";
-      chyba.hidden = false;
+      if (err && err.message === "klic") {
+        chyba.textContent = "Odkaz už neplatí, připomínka se neuložila. Dejte prosím vědět Markovi."; chyba.hidden = false; return;
+      }
+      doFronty(plna || data);
+      diky("Spojení s tabulkou teď vypadlo, ale připomínku jsme si uložili v tomto prohlížeči. Odešle se sama, jakmile to půjde – nemusíte nic dělat ani psát znovu.");
+      try { vykreslitZnacky(); stavDoku(); } catch (x) {}
+      setTimeout(odeslatFrontu, 20000);
     });
   }
 
@@ -1138,13 +1231,16 @@
       zapnuto = true;
       vykreslitSeznam(); vykreslitZnacky();
       if (hash) ukazPripominku(hash[1]);
+      odeslatFrontu();
     });
+    window.addEventListener("online", function () { odeslatFrontu(); });
+    setInterval(function () { if (fronta().length) odeslatFrontu(); }, 90000);
     window.addEventListener("hashchange", function () { // odkaz #pripominka-N v rámci téže stránky
       var h = /^#pripominka-(\d+)$/.exec(location.hash);
       if (h) nacist().then(function () { ukazPripominku(h[1]); });
     });
     document.addEventListener("visibilitychange", function () { // návrat do záložky: Mark mezitím mohl něco opravit
-      if (document.visibilityState === "visible" && zapnuto) nacist().then(function () { vykreslitSeznam(); vykreslitZnacky(); });
+      if (document.visibilityState === "visible" && zapnuto) nacist().then(function () { vykreslitSeznam(); vykreslitZnacky(); odeslatFrontu(); });
     });
     window.addEventListener("resize", prekreslitPozdeji);
     window.addEventListener("load", prekreslitPozdeji);
