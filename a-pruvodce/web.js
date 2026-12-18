@@ -776,9 +776,10 @@ a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{
   window.KRkde = (oblast, typ) => `<span class="kde">${PIN}${JEN_JC.includes(typ) ? JC : CELA + (typ === "" ? " " + JC : "")}</span>`;
   window.KRkdy = kdy;
   /* klient 7. 12. 2026 (č. 17): místo cen „schody“ – sezonní < temperovaná < celoroční, symbol penízků (1–3 ze 3) */
-  const MINCE = { sezonni: [1, "nejnižší z našich zimních zahrad"], temperovana: [2, "střední"], celorocni: [3, "nejvyšší z našich zimních zahrad"] };
+  const MINCE = { zahrada: { sezonni: [1, "nejnižší z našich zimních zahrad"], temperovana: [2, "střední"], celorocni: [3, "nejvyšší z našich zimních zahrad"] },
+    zaskleni: { ramove: [1, "nejnižší z našeho zasklení"], bezramove: [2, "střední"], izolacni: [3, "nejvyšší z našeho zasklení"] } };
   const coin = on => `<svg class="mc-c${on ? " on" : ""}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.2" class="in"/></svg>`;
-  window.KRmince = (oblast, typ) => { const m = oblast === "zahrada" && MINCE[typ]; return m ? { n: m[0], t: m[1], html: `<span class="mc" role="img" aria-label="Cenová úroveň: ${m[0]} ze 3, ${m[1]}">${[1, 2, 3].map(i => coin(i <= m[0])).join("")}</span>` } : null; };
+  window.KRmince = (oblast, typ) => { const m = MINCE[oblast] && MINCE[oblast][typ]; return m ? { n: m[0], t: m[1], html: `<span class="mc" role="img" aria-label="Cenová úroveň: ${m[0]} ze 3, ${m[1]}">${[1, 2, 3].map(i => coin(i <= m[0])).join("")}</span>` } : null; };
 
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-poptat]"); if (!b) return;
