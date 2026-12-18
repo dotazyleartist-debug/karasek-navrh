@@ -553,6 +553,8 @@ body{font-size:18px}
   .sk-c .sk-w2{grid-column:span 2}
 }
 [id^="r-"]{scroll-margin-top:100px}
+/* č. 274 (Viktor): „z toho 957 zveřejněných“ na mobilu max. 2 řádky popisku, ne 3 */
+@media (max-width:480px){ .pd span{font-size:14px} .pd li:nth-child(3) span{white-space:nowrap} }
 </style>
 <link rel="stylesheet" href="vzhled.css?v=20261217c">
 <script src="seo.js?v=20261218o6" defer></script>
@@ -602,8 +604,8 @@ body{font-size:18px}
       cena: ["rozměry a sněhová oblast (krokve 105, 130 nebo 150 mm)", "sklo, nebo polykarbonát na střechu", "rámové, nebo bezrámové boční zasklení", "barva mimo standard a doplňky (LED, stínění)"],
       m: 1, d: ["29570", "29555", "25190", "23293", "23300"],
       faq: ["zahrada.2", "zahrada.4", "zahrada.3", "zahrada.1", "zahrada.5"] },
-    /* klient 17. 12. (č. 277, 278): fotky z realizace 29500 (vypadá totožně), zatím bez odkazu na realizaci a bez popisu stavby */
-    "zahrada/temperovana": { h: "Temperované zimní zahrady", co: p.t, d: [], hf: ["29500", "Temperovaná hliníková zimní zahrada 7x4m s dvojsklem, bez PTM", 768, 1024],
+    /* klient 17. 12. (č. 277, 278): fotky z realizace 29500 (vypadá totožně), zatím bez odkazu na realizaci a bez popisu stavby; realizace = jen skutečně temperované (23344, 23338), jen = bez doplnění jinými typy */
+    "zahrada/temperovana": { h: "Temperované zimní zahrady", co: p.t, d: ["23344", "23338"], jen: 1, hf: ["29500", "Temperovaná hliníková zimní zahrada 7x4m s dvojsklem, bez PTM", 768, 1024],
       gal: ["29500", [1, 2, 5], "Temperovaná hliníková zimní zahrada 7x4m s dvojsklem, bez PTM"] },
     "zahrada/celorocni": { h: "Celoroční zimní zahrady", sys: "Lepené dřevo BSH, systém Patio Living Therm",
       co: "Zimní zahrada z lepeného dřeva BSH se střechou z izolačního dvojskla s argonem (U = 1,1) a posuvnými stěnami Patio Living Therm.",
@@ -851,7 +853,7 @@ body{font-size:18px}
   /* stavby: důkazy z mapy (pořadí = nejlepší první); filtr pro výpis realizací z katalog.js, jinak celá služba */
   const byId = id => KR.stavby.find(s => s.id === id);
   let S = (T.d || []).map(byId).filter(Boolean), pod = !!T.pod;
-  if (!S.length) S = KR.filter({ typ: o }).slice(0, 3);
+  if (!S.length && !T.jen) S = KR.filter({ typ: o }).slice(0, 3);
   const f = p.f && KR.filter(p.f).length ? p.f : { typ: o };
   const qs = "realizace.html?" + new URLSearchParams(f);
   const hero = S[0];
@@ -960,7 +962,7 @@ body{font-size:18px}
   /* ---------- TOP-CR balík A (28. 11. 2026, 05-realizace/2026-11-28-dostavba/TOP-CR.md) ---------- */
   /* pruh důkazů: Google 4,9/110 (snímek profilu od Marka 11. 11. 2026) a Firmy.cz 98,9 %/38 (firmy.cz/detail/185900, 11. 11. 2026)
      podle 02-navrhy/2026-11-17-redesign-d1/ZADANI.md ř. 12–13; 6500+ = údaj klienta, potvrzení O-FIR-7 */
-  const pdHtml = `<ul class="pd" aria-label="Hodnocení a fakta" data-blok="dukazy"><li><b>4,9</b><span class="kr-hv" aria-hidden="true">★★★★★</span><span>Google, ze 110 recenzí</span></li><li><b>98,9&nbsp;%</b><span>Firmy.cz, z 38 hodnocení</span></li><li><b>6500+</b><span>realizací celkem,<br>z toho ${KR.stavby.length > 32 ? KR.stavby.length : 957} zveřejněných</span></li><li><b>Showroom</b><span><a href="showroom.html">Nemanická 5, České Budějovice</a></span></li></ul>`;
+  const pdHtml = `<ul class="pd" aria-label="Hodnocení a fakta" data-blok="dukazy"><li><b>4,9</b><span class="kr-hv" aria-hidden="true">★★★★★</span><span>Google, ze 110 recenzí</span></li><li><b>98,9&nbsp;%</b><span>Firmy.cz, z 38 hodnocení</span></li><li><b>6500+</b><span>realizací celkem,<br>z&nbsp;toho ${KR.stavby.length > 32 ? KR.stavby.length : 957} zveřejněných</span></li><li><b>Showroom</b><span><a href="showroom.html">Nemanická 5, České Budějovice</a></span></li></ul>`;
 
   /* fotky ze stavby: galerie hlavní stavby typu (assets/foto/<id>-gN.jpg + náhled -gN-t.jpg); 18873 a 17372 staženy
      z veřejných referencí karasek.cz 28. 11. 2026, ostatní ze stavba.html */
@@ -1036,7 +1038,7 @@ ${t.f ? `<figure class="tm-f"><img src="../assets/foto/${t.f[0]}.jpg" alt="${esc
   }
 
   /* další stavby služby, když typ má méně než 3 vlastní (B1: bioklima → další pergoly) */
-  const dal = !pod && S.length < 3 ? KR.filter({ typ: o }).filter(x => !S.includes(x)).slice(0, 3) : [];
+  const dal = !pod && !T.jen && S.length < 3 ? KR.filter({ typ: o }).filter(x => !S.includes(x)).slice(0, 3) : [];
 
   /* recenze: sdílená sekce z web.js (KRrecenze), tytéž citace a vzhled jako na úvodu; 2 podle služby jdou první */
   const RVN = { tet: "Tetřevová", paj: "Pajdla", los: "Loška", pol: "Poláková", van: "Jakub Vaníček", wei: "Weidlichová" };
