@@ -569,7 +569,7 @@ body{font-size:18px}
 <script src="obsah-sluzeb.js?v=20261218o3"></script>
 <script src="katalogy-2026.js"></script>
 <script src="ke-stazeni-data.js?v=20261218o3"></script>
-<script src="web.js?v=20261218a"></script>
+<script src="web.js?v=20261218p9e"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -1098,7 +1098,7 @@ ${FQ.length ? `<section class="sec faq" aria-labelledby="hFaq" data-blok="otazky
 <ul class="sib">${sib.map(x => `<li><a href="produkt.html?o=${o}&amp;p=${x.k}"><b>${esc((TYP[o + "/" + x.k] || x).h || x.n)}</b><span>${NAZ[o]}</span></a></li>`).join("")}</ul>
 <p class="after"><a class="lnk" href="kategorie.html?oblast=${o}">Zobrazit vše: ${NAZ[o]}</a></p></div></section>
 <section class="dalsi" aria-labelledby="hCta" data-blok="cta-lista"><div class="wrap dalsi-g"><div><h2 id="hCta">${esc(H1.split(":")[0])}: poradíme a zaměříme</h2><p>Napište, co plánujete, přiložte fotku nebo nákres. Ozveme se vám a domluvíme zaměření.</p></div>
-<div class="dalsi-a"><button type="button" class="btn btn-red" id="ask2">Nezávazná poptávka<span class="sr">: ${esc(H1)}</span></button><a class="btn btn-line btn-tel" href="tel:+420777727328">${PH}777 727 328</a>
+<div class="dalsi-a"><button type="button" class="btn btn-red" id="ask2">Nezávazná poptávka<span class="sr">: ${esc(H1)}</span></button><a class="btn btn-line btn-tel" href="tel:+420777727328">${PH}+420&nbsp;777&nbsp;727&nbsp;328</a>
 <p class="dalsi-x">Vzorky si prohlédnete v <a href="showroom.html">showroomu v Nemanické 5, České Budějovice</a> (Po–Pá 8–16).</p></div></div></section>`;
   window.KRrecenze(main.querySelector("[data-blok='recenze']"), RV.map(k => RVN[k]));
   /* zkratky U, Ug, Uw (test zákazníků 1. 12.: zákazník neví, co znamenají): slovnik.js je nezná, proto věta vedle běžného slova pod bloky, kde stojí */

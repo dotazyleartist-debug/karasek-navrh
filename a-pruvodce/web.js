@@ -174,7 +174,9 @@ body:has(.hd-menu.open) .bn{display:none!important}
 .slib-pas{background:var(--modra-50,#eef7fc);padding:22px 0;margin-top:40px}
 .ft .slib{display:flex;gap:10px 36px;justify-content:flex-start;color:#d3d9dd;font-weight:600;font-size:16px;padding-bottom:32px;margin-bottom:40px;border-bottom:1px solid rgba(255,255,255,.16)}
 .ft .slib svg{color:#8fc7ee}
-@media (max-width:820px){ .slib{display:grid;grid-template-columns:1fr;gap:10px;font-size:16px;justify-content:start} .slib svg{width:20px;height:20px} .slib-pas{padding:20px 0;margin-top:28px} .ft .slib{display:grid;padding-bottom:24px;margin-bottom:28px} }
+@media (max-width:820px){ .slib{display:grid;grid-template-columns:100%;gap:10px;font-size:16px;justify-content:start} .slib svg{width:20px;height:20px} .slib-pas{padding:20px 0;margin-top:28px} .ft .slib{display:grid;padding-bottom:24px;margin-bottom:28px} }
+@media (max-width:560px){ .hd-m a .hd-mt{display:none} }
+@media (max-width:820px){ .slib li{min-width:0} }
 @media (max-width:1359px){ .hd-tel span{display:none} .hd-tel{padding-left:16px} }
 @media (max-width:1180px){ .hd-nav{gap:16px} .hd .wrap{gap:14px} }
 @media (max-width:1100px){
@@ -258,7 +260,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
   .ft .rc b{font-size:17px}
   .ft .rc .rl svg{width:18px;height:18px}
   .ft .slib{grid-template-columns:1fr;gap:8px;font-size:15px;padding-bottom:18px;margin-bottom:24px}
-  .ft .slib li{white-space:nowrap}
+  .ft .slib li{white-space:normal}
   .ft .low{margin-top:32px;font-size:15px}
 }
 
@@ -341,7 +343,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
   <a class="hd-tel" href="tel:+420777727328" aria-label="Zavolat +420 777 727 328">${TEL}<span>+420&nbsp;777&nbsp;727&nbsp;328</span></a>
   <a class="btn btn-red" href="${ask}" data-hd-ask>Nezávazná poptávka</a>
   <div class="hd-m">
-    <a href="tel:+420777727328" aria-label="Zavolat +420 777 727 328">${TEL}777&nbsp;727&nbsp;328</a>
+    <a href="tel:+420777727328" aria-label="Zavolat +420 777 727 328">${TEL}<span class="hd-mt">+420&nbsp;777&nbsp;727&nbsp;328</span></a>
     <button type="button" class="hd-mb" aria-expanded="false" aria-controls="hdMenu"><i aria-hidden="true"><b></b><b></b><b></b></i>Menu</button>
   </div>
 </div>
@@ -352,7 +354,7 @@ body:has(.hd-menu.open) .bn{display:none!important}
 <div class="hd-menu" id="hdMenu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="hm-top"><img src="../assets/logo.svg?v=20261209a" alt="Karásek" width="84" height="42"><button type="button" class="hm-x"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Zavřít</button></div>
   <div class="hm-c">
-    <a class="btn btn-line" href="tel:+420777727328">${TEL.replace("<svg", '<svg width="20" height="20"')}Zavolat 777&nbsp;727&nbsp;328</a>
+    <a class="btn btn-line" href="tel:+420777727328">${TEL.replace("<svg", '<svg width="20" height="20"')}Zavolat +420&nbsp;777&nbsp;727&nbsp;328</a>
     <div class="hm-q"><a href="${P.showroom}"${ca(page === "showroom")}>Showroom</a><a href="${P.kontakt}"${ca(page === "kontakt")}>Kontakt</a></div>
     <a class="btn btn-red" href="${ask}" data-hd-ask>Nezávazná poptávka</a>
   </div>
@@ -910,6 +912,8 @@ a.kr-trasa.kr-trasa:not(.btn):hover,a.kr-trasa.kr-trasa:not(.btn):focus-visible{
   const rvi = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; rvi.unobserve(e.target);
     const el = e.target; el.classList.add("ani-in"); setTimeout(() => el.classList.remove("ani-rv", "ani-in"), 600 + (parseFloat(el.style.getPropertyValue("--ani-d")) || 0) * 1000); }), { rootMargin: "0px 0px -6% 0px" });
   const odhal = (el) => { if (seen.has(el)) return; seen.add(el);
+    /* citace v recenzích mají vlastní posunutí sudých karet (translateY 36 px); reveal by je při dohrání animace škubl, proto se neodhalují */
+    if (el.matches(".q") && el.closest(".rvs")) return;
     const r = el.getBoundingClientRect(); if (!r.height || r.top < innerHeight || r.right < 0 || r.left > innerWidth) return;
     const sib = [...(el.parentElement ? el.parentElement.children : [])].filter(x => x.matches(RSEL)), i = sib.indexOf(el);
     if (i > 0) el.style.setProperty("--ani-d", Math.min(i, 5) * .06 + "s");
